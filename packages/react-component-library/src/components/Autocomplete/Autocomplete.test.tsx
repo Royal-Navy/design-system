@@ -1,4 +1,4 @@
-import { ColorDanger800, TypographyS } from '@royalnavy/design-tokens'
+import { color, TypographyS } from '@royalnavy/design-tokens'
 import React from 'react'
 
 import {
@@ -25,9 +25,10 @@ function renderOptions(count: number) {
   ))
 }
 
-const ERROR_BOX_SHADOW = `0 0 0 ${
-  BORDER_WIDTH[COMPONENT_SIZE.FORMS]
-} ${ColorDanger800.toUpperCase()}`
+const ERROR_BOX_SHADOW = `0 0 0 ${BORDER_WIDTH[COMPONENT_SIZE.FORMS]} ${color(
+  'danger',
+  '800'
+)}`
 
 describe('Autocomplete', () => {
   let onBlurSpy: jest.Mock
