@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.66.0](https://github.com/Royal-Navy/design-system/compare/4.65.0...4.66.0) (2026-12-01)
+
+### Features
+
+- **Toggle:** Add accessible Toggle component ([1367983](https://github.com/Royal-Navy/design-system/commit/136798343d5e3203d593c09ad492d2dd3de6bd11))
+
 # [4.65.0](https://github.com/Royal-Navy/design-system/compare/4.64.4...4.65.0) (2026-11-24)
 
 ### Bug Fixes
