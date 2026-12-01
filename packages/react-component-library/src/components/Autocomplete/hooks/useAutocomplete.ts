@@ -1,14 +1,14 @@
-import React, { useRef, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { useCombobox, UseComboboxStateChange } from 'downshift'
 
 import { findIndexOfInputValue } from '../helpers'
 import {
   ItemsMap,
   SelectBaseOptionAsStringProps,
-  SelectChildWithStringType,
+  SelectChildrenType,
 } from '../../SelectBase'
 
-export function useAutocomplete(children: SelectChildWithStringType[]): {
+export function useAutocomplete(children: SelectChildrenType): {
   filteredItems: React.ReactElement<SelectBaseOptionAsStringProps>[]
   hasError: boolean
   hasFilter: boolean
@@ -22,25 +22,30 @@ export function useAutocomplete(children: SelectChildWithStringType[]): {
   const inputRef = useRef<HTMLInputElement>(null)
   const [filterValue, setFilterValue] = useState<string>('')
 
-  const validChildren = React.Children.toArray(children).filter(
-    React.isValidElement<SelectBaseOptionAsStringProps>
-  )
+  const { itemsMap, validChildren } = useMemo(() => {
+    const valid = React.Children.toArray(children).filter(
+      React.isValidElement<SelectBaseOptionAsStringProps>
+    )
 
-  const filteredItems = validChildren.filter((child) => {
+    return {
+      itemsMap: Object.fromEntries(
+        valid.map((child) => [child.props.value, child])
+      ),
+      validChildren: valid,
+    }
+  }, [children])
+
+  const filteredItems = useMemo(() => {
     if (!filterValue) {
-      return true
+      return validChildren
     }
 
-    return (
-      (child.props.children || '')
-        .toLowerCase()
-        .indexOf(filterValue.toLowerCase()) > -1
-    )
-  })
+    const lowerCaseFilter = filterValue.toLowerCase()
 
-  const itemsMap = Object.fromEntries(
-    validChildren.map((child) => [child.props.value, child])
-  )
+    return validChildren.filter((child) =>
+      (child.props.children || '').toLowerCase().includes(lowerCaseFilter)
+    )
+  }, [filterValue, validChildren])
 
   function getHasError(inputValue: string | undefined): boolean {
     if (!inputValue) {
