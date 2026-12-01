@@ -3,14 +3,19 @@ import { fontSize } from '@royalnavy/design-tokens'
 
 import { COMPONENT_SIZE, ComponentSizeType } from '../../Forms'
 import { TEXT_INPUT_INPUT_HEIGHT } from '../../TextInput/partials/StyledInput'
+import {
+  OPTIONS_MAX_HEIGHT,
+  VIRTUALISED_OPTIONS_HEIGHT_PROPERTY,
+} from '../constants'
 import { StyledOption } from './StyledOption'
 
 interface StyledOptionsProps {
+  $isVirtualised?: boolean
   $size?: ComponentSizeType
 }
 
 export const StyledOptions = styled.ul<StyledOptionsProps>`
-  max-height: 230px;
+  max-height: ${OPTIONS_MAX_HEIGHT}px;
   overflow-y: auto;
   list-style-type: none;
   padding-left: 0;
@@ -26,6 +31,25 @@ export const StyledOptions = styled.ul<StyledOptionsProps>`
       ${StyledOption} {
         height: ${TEXT_INPUT_INPUT_HEIGHT[COMPONENT_SIZE.SMALL]};
         font-size: ${fontSize('base')};
+      }
+    `}
+
+  ${({ $isVirtualised }) =>
+    $isVirtualised &&
+    css`
+      position: relative;
+
+      &::before {
+        content: '';
+        display: block;
+        height: var(${VIRTUALISED_OPTIONS_HEIGHT_PROPERTY});
+      }
+
+      ${StyledOption} {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
       }
     `}
 `
