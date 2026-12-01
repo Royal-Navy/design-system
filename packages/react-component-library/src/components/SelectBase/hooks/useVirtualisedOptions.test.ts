@@ -8,6 +8,7 @@ const LARGE_COUNT = 10000
 
 interface RenderOptions {
   count?: number
+  disabledIndexes?: number[]
   highlightedIndex?: number
   isOpen?: boolean
   size?: ComponentSizeType
@@ -15,13 +16,14 @@ interface RenderOptions {
 
 function renderVirtualisedOptionsHook({
   count = LARGE_COUNT,
+  disabledIndexes = [],
   highlightedIndex = -1,
   isOpen = true,
   size = COMPONENT_SIZE.FORMS,
 }: RenderOptions = {}) {
   return renderHook(
     (props: Required<RenderOptions>) => useVirtualisedOptions(props),
-    { initialProps: { count, highlightedIndex, isOpen, size } }
+    { initialProps: { count, disabledIndexes, highlightedIndex, isOpen, size } }
   )
 }
 
@@ -34,6 +36,7 @@ function renderThenHighlight(highlightedIndex: number) {
 
   rerender({
     count: LARGE_COUNT,
+    disabledIndexes: [],
     highlightedIndex,
     isOpen: true,
     size: COMPONENT_SIZE.FORMS,
@@ -130,6 +133,26 @@ describe('useVirtualisedOptions', () => {
         optionProps: {
           style: { transform: `translateY(${highlightedIndex * 44}px)` },
         },
+      })
+    })
+
+    it('keeps disabled options and their neighbours mounted', () => {
+      const result = renderVirtualisedOptions({
+        disabledIndexes: [0, 500, 501, LARGE_COUNT - 1],
+      })
+      const indexes = getIndexes(result)
+
+      expect(indexes[0]).toBe(0)
+      expect(indexes.filter((index) => index > 100)).toEqual([
+        499,
+        500,
+        501,
+        502,
+        LARGE_COUNT - 2,
+        LARGE_COUNT - 1,
+      ])
+      expect(result.options.at(-1)?.optionProps.style).toEqual({
+        transform: `translateY(${(LARGE_COUNT - 1) * 44}px)`,
       })
     })
 

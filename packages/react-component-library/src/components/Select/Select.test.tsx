@@ -1,6 +1,13 @@
 import React from 'react'
 
-import { render, RenderResult, screen, waitFor } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  RenderResult,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { color, ColorDanger800 } from '@royalnavy/design-tokens'
 import {
@@ -15,6 +22,22 @@ import { Select } from '.'
 import { SelectOption } from './SelectOption'
 import { TEXT_INPUT_INPUT_HEIGHT } from '../TextInput/partials/StyledInput'
 import logger from '../../utils/logger'
+import { VIRTUALISATION_THRESHOLD } from '../SelectBase/constants'
+
+function renderOptions(
+  count: number,
+  isDisabled: (optionNumber: number) => boolean = () => false
+) {
+  return Array.from({ length: count }, (_, index) => (
+    <SelectOption
+      key={`option-${index + 1}`}
+      value={`option-${index + 1}`}
+      isDisabled={isDisabled(index + 1)}
+    >
+      {`Option ${index + 1}`}
+    </SelectOption>
+  ))
+}
 
 describe('Select', () => {
   let onChangeSpy: (value: string | null) => void
@@ -895,6 +918,205 @@ describe('Select', () => {
       expect(checkboxes[0]).toBeChecked()
       expect(checkboxes[1]).toBeChecked()
       expect(checkboxes[2]).not.toBeChecked()
+    })
+  })
+
+  describe('when the number of options is at the virtualisation threshold', () => {
+    beforeEach(async () => {
+      wrapper = render(
+        <Select id="select-id" label="Label">
+          {renderOptions(VIRTUALISATION_THRESHOLD)}
+        </Select>
+      )
+
+      await userEvent.click(wrapper.getByTestId('select-input'))
+    })
+
+    it('renders every option', () => {
+      expect(wrapper.getAllByTestId('select-option')).toHaveLength(
+        VIRTUALISATION_THRESHOLD
+      )
+    })
+
+    it('does not describe the position of the options', () => {
+      expect(
+        wrapper.getByRole('option', { name: 'Option 1' })
+      ).not.toHaveAttribute('aria-setsize')
+    })
+  })
+
+  describe('when there are more options than the virtualisation threshold', () => {
+    const optionCount = 1000
+
+    beforeEach(async () => {
+      onChangeSpy = jest.fn()
+
+      wrapper = render(
+        <Select id="select-id" label="Label" onChange={onChangeSpy}>
+          {renderOptions(optionCount)}
+        </Select>
+      )
+
+      await userEvent.click(wrapper.getByTestId('select-input'))
+    })
+
+    it('renders only the options in view', () => {
+      expect(wrapper.getAllByTestId('select-option').length).toBeLessThan(50)
+      expect(wrapper.getByText('Option 1')).toBeInTheDocument()
+      expect(wrapper.queryByText('Option 1000')).not.toBeInTheDocument()
+    })
+
+    it('sizes the list to fit every option', () => {
+      expect(
+        wrapper
+          .getByTestId('select-options')
+          .style.getPropertyValue('--rn-select-options-height')
+      ).toBe('44000px')
+    })
+
+    it('describes the position of each option within the full list', () => {
+      const option = wrapper.getByRole('option', { name: 'Option 3' })
+
+      expect(option).toHaveAttribute('aria-posinset', '3')
+      expect(option).toHaveAttribute('aria-setsize', `${optionCount}`)
+    })
+
+    describe('and the End key is pressed', () => {
+      beforeEach(async () => {
+        await userEvent.keyboard('{End}')
+      })
+
+      it('renders the highlighted last option', () => {
+        const option = wrapper.getByRole('option', { name: 'Option 1000' })
+
+        expect(option).toHaveAttribute('aria-selected', 'true')
+        expect(wrapper.getByRole('listbox')).toHaveAttribute(
+          'aria-activedescendant',
+          option.id
+        )
+      })
+    })
+
+    describe('and the list is scrolled', () => {
+      beforeEach(() => {
+        fireEvent.scroll(wrapper.getByTestId('select-options'), {
+          target: { scrollTop: 22000 },
+        })
+      })
+
+      it('renders the options at the new position', () => {
+        expect(wrapper.getByText('Option 501')).toBeInTheDocument()
+        expect(wrapper.queryByText('Option 1')).not.toBeInTheDocument()
+      })
+
+      describe('and an option is clicked', () => {
+        beforeEach(async () => {
+          await userEvent.click(wrapper.getByText('Option 501'))
+        })
+
+        it('sets the value', () => {
+          expect(wrapper.getByTestId('select-input')).toHaveValue('Option 501')
+        })
+
+        it('calls the `onChange` callback', () => {
+          expect(onChangeSpy).toHaveBeenCalledWith('option-501')
+        })
+
+        describe('and the menu is reopened', () => {
+          beforeEach(async () => {
+            await userEvent.click(wrapper.getByTestId('select-input'))
+          })
+
+          it('renders the highlighted selected option', () => {
+            expect(
+              wrapper.getByRole('option', { name: 'Option 501' })
+            ).toHaveAttribute('aria-selected', 'true')
+          })
+        })
+      })
+    })
+  })
+
+  describe('when a virtualised list has disabled options', () => {
+    it.each([
+      {
+        name: 'a run of disabled options longer than the rendered window',
+        isDisabled: (optionNumber: number) =>
+          optionNumber >= 2 && optionNumber <= 61,
+        keys: '{ArrowDown}{ArrowDown}',
+        expected: 62,
+      },
+      {
+        name: 'a run of disabled options above the highlighted option',
+        isDisabled: (optionNumber: number) =>
+          optionNumber >= 140 && optionNumber <= 199,
+        keys: '{End}{ArrowUp}',
+        expected: 139,
+      },
+      {
+        name: 'a disabled last option',
+        isDisabled: (optionNumber: number) => optionNumber === 200,
+        keys: '{End}',
+        expected: 199,
+      },
+    ])('skips $name', async ({ isDisabled, keys, expected }) => {
+      onChangeSpy = jest.fn()
+
+      wrapper = render(
+        <Select label="Label" onChange={onChangeSpy}>
+          {renderOptions(200, isDisabled)}
+        </Select>
+      )
+
+      await userEvent.click(wrapper.getByTestId('select-input'))
+      await userEvent.keyboard(keys)
+
+      expect(
+        wrapper.getByRole('option', { name: `Option ${expected}` })
+      ).toHaveAttribute('aria-selected', 'true')
+
+      await userEvent.keyboard('{Enter}')
+
+      expect(onChangeSpy).toHaveBeenCalledWith(`option-${expected}`)
+    })
+  })
+
+  describe('when isMulti with more options than the virtualisation threshold', () => {
+    let onChangeIsMultiSpy: (value: string[] | null) => void
+
+    beforeEach(async () => {
+      onChangeIsMultiSpy = jest.fn()
+
+      wrapper = render(
+        <Select
+          id="select-id"
+          label="Label"
+          isMulti
+          onChange={onChangeIsMultiSpy}
+        >
+          {renderOptions(1000)}
+        </Select>
+      )
+
+      await userEvent.click(wrapper.getByTestId('select-input'))
+
+      fireEvent.scroll(wrapper.getByTestId('select-options'), {
+        target: { scrollTop: 22000 },
+      })
+
+      await userEvent.click(wrapper.getByText('Option 501'))
+    })
+
+    it('calls onChange with an array of selections', () => {
+      expect(onChangeIsMultiSpy).toHaveBeenCalledWith(['option-501'])
+    })
+
+    it('keeps the selected option rendered and checked', () => {
+      expect(
+        within(wrapper.getByRole('option', { name: 'Option 501' })).getByRole(
+          'checkbox'
+        )
+      ).toBeChecked()
     })
   })
 })

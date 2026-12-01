@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback, useMemo, useRef } from 'react'
 import {
   defaultRangeExtractor,
   observeElementRect,
@@ -14,6 +14,8 @@ import { OPTIONS_MAX_HEIGHT, VIRTUALISATION_THRESHOLD } from '../constants'
 
 const OVERSCAN = 10
 
+const NO_INDEXES: number[] = []
+
 type OptionsVirtualizer = Virtualizer<HTMLUListElement, HTMLLIElement>
 
 export interface VirtualisedOption {
@@ -27,6 +29,7 @@ export interface VirtualisedOption {
 
 interface UseVirtualisedOptionsParams {
   count: number
+  disabledIndexes?: number[]
   highlightedIndex: number
   isOpen: boolean
   size: ComponentSizeType
@@ -43,18 +46,26 @@ function observeRectWithMinimumHeight(
   )
 }
 
-function withHighlightedIndex(
+function withNeighbours(indexes: number[]): number[] {
+  return indexes.flatMap((index) => [index - 1, index, index + 1])
+}
+
+function withMountedIndexes(
   indexes: number[],
-  highlightedIndex: number,
+  mountedIndexes: number[],
   count: number
 ): number[] {
-  const isHighlightable = highlightedIndex >= 0 && highlightedIndex < count
+  const missingIndexes = mountedIndexes.filter(
+    (index) => index >= 0 && index < count && !indexes.includes(index)
+  )
 
-  if (!isHighlightable || indexes.includes(highlightedIndex)) {
+  if (!missingIndexes.length) {
     return indexes
   }
 
-  return [...indexes, highlightedIndex].sort((a, b) => a - b)
+  return Array.from(new Set([...indexes, ...missingIndexes])).sort(
+    (a, b) => a - b
+  )
 }
 
 function getInitialOffset(
@@ -66,6 +77,7 @@ function getInitialOffset(
 
 export function useVirtualisedOptions({
   count,
+  disabledIndexes = NO_INDEXES,
   highlightedIndex,
   isOpen,
   size,
@@ -78,16 +90,22 @@ export function useVirtualisedOptions({
   const isVirtualised = isOpen && count > VIRTUALISATION_THRESHOLD
   const optionHeight = Number.parseInt(TEXT_INPUT_INPUT_HEIGHT[size], 10)
 
-  // Keeping the highlighted option mounted lets Downshift scroll it into view
-  // and keeps `aria-activedescendant` pointing at a real element.
+  // Downshift scrolls to the highlighted option and reads the disabled state
+  // from mounted elements, so the highlighted option stays mounted, as do
+  // disabled options and the options either side that navigation can land on.
+  const mountedIndexes = useMemo(
+    () => [highlightedIndex, ...withNeighbours(disabledIndexes)],
+    [disabledIndexes, highlightedIndex]
+  )
+
   const rangeExtractor = useCallback(
     (range: Range) =>
-      withHighlightedIndex(
+      withMountedIndexes(
         defaultRangeExtractor(range),
-        highlightedIndex,
+        mountedIndexes,
         range.count
       ),
-    [highlightedIndex]
+    [mountedIndexes]
   )
 
   const virtualizer = useVirtualizer<HTMLUListElement, HTMLLIElement>({

@@ -11,6 +11,7 @@ import {
 } from '../SelectBase'
 import { useExternalId } from '../../hooks/useExternalId'
 import { useMenuVisibility } from '../SelectBase/hooks/useMenuVisibility'
+import { useVirtualisedOptions } from '../SelectBase/hooks/useVirtualisedOptions'
 import { useSelectMenu } from './hooks/useSelectMenu'
 import { SelectOptionProps } from './SelectOption'
 import { useDropdownDirection } from './hooks/useDropdownDirection'
@@ -49,13 +50,22 @@ export const Select = (props: SelectProps) => {
   const id = useExternalId('select', externalId)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const filteredItems = React.Children.toArray(children).filter(
-    React.isValidElement<SelectOptionProps>
-  )
-  const items = filteredItems.map((child) => child.props.value)
-  const itemsMap = Object.fromEntries(
-    filteredItems.map((item) => [item.props.value, item])
-  )
+  const { disabledIndexes, filteredItems, items, itemsMap } = useMemo(() => {
+    const validChildren = React.Children.toArray(children).filter(
+      React.isValidElement<SelectOptionProps>
+    )
+
+    return {
+      disabledIndexes: validChildren.flatMap((child, index) =>
+        child.props.isDisabled ? [index] : []
+      ),
+      filteredItems: validChildren,
+      items: validChildren.map((child) => child.props.value),
+      itemsMap: Object.fromEntries(
+        validChildren.map((item) => [item.props.value, item])
+      ),
+    }
+  }, [children])
 
   const { selectedItems, setSelectedItems } = useMultiSelect({
     isMulti,
@@ -146,6 +156,14 @@ export const Select = (props: SelectProps) => {
     ...(isMulti ? isMultiHookOptions : isSingleHookOptions),
   })
 
+  const { menuRef, options, virtualisedHeight } = useVirtualisedOptions({
+    count: items.length,
+    disabledIndexes,
+    highlightedIndex,
+    isOpen,
+    size,
+  })
+
   const { triggerRef, popupPosition } = useDropdownDirection(230, isOpen)
 
   const { onInputFocusHandler } = useMenuVisibility(isOpen, openMenu)
@@ -194,6 +212,7 @@ export const Select = (props: SelectProps) => {
       isOpen={isOpen}
       menuProps={getMenuProps({
         onKeyDown: onMenuKeyDownHandler,
+        ref: menuRef,
       })}
       onClearButtonClick={handleClearButtonClick}
       toggleButtonProps={getToggleButtonProps()}
@@ -201,31 +220,33 @@ export const Select = (props: SelectProps) => {
       value={displayText}
       popupPosition={popupPosition}
       size={size}
+      virtualisedOptionsHeight={virtualisedHeight}
       {...{
         readOnly: true,
         ...rest,
       }}
     >
-      {isOpen &&
-        filteredItems.map((child, index) => {
-          const isSelected = isMulti
-            ? selectedItems.includes(child.props.value)
-            : selectedItem === child.props.value
+      {options.map(({ index, optionProps }) => {
+        const child = filteredItems[index]
+        const isSelected = isMulti
+          ? selectedItems.includes(child.props.value)
+          : selectedItem === child.props.value
 
-          return React.cloneElement(child, {
-            ...child.props,
-            ...getItemProps({
-              index,
-              disabled: child.props.isDisabled,
-              item: child.props.value,
-              key: `select-option-${child.props.value}`,
-            }),
-            isHighlighted: highlightedIndex === index,
-            isSelected,
-            showCheckbox: isMulti,
-            title: child.props.children,
-          })
-        })}
+        return React.cloneElement(child, {
+          ...child.props,
+          ...getItemProps({
+            index,
+            disabled: child.props.isDisabled,
+            item: child.props.value,
+            key: `select-option-${child.props.value}`,
+          }),
+          ...optionProps,
+          isHighlighted: highlightedIndex === index,
+          isSelected,
+          showCheckbox: isMulti,
+          title: child.props.children,
+        })
+      })}
     </SelectLayout>
   )
 }
