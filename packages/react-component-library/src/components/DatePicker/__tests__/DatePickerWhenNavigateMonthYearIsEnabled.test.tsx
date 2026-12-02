@@ -113,7 +113,7 @@ it('applies correct styles to current and selected month', async () => {
 
   expect(selectedMonth).toHaveStyleRule(
     'background-color',
-    themeColor('action', '700')
+    color('action', '700')
   )
   expect(selectedMonth).toHaveStyleRule('color', color('neutral', 'white'))
 })
@@ -142,7 +142,7 @@ it('applies correct styles to current and selected year', async () => {
 
   expect(selectedYear).toHaveStyleRule(
     'background-color',
-    themeColor('action', '700')
+    color('action', '700')
   )
   expect(selectedYear).toHaveStyleRule('color', color('neutral', 'white'))
 })

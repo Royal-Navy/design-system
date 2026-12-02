@@ -104,11 +104,11 @@ export const StyledCalendarTiles = styled.button<{
   ${({ $isSelected }) =>
     $isSelected &&
     css`
-      background-color: ${themeColor('action', '700')};
+      background-color: ${color('action', '700')};
       color: ${color('neutral', 'white')};
 
       &:hover {
-        background-color: ${themeColor('action', '700')};
+        background-color: ${color('action', '700')};
         color: ${color('neutral', 'white')};
       }
     `}

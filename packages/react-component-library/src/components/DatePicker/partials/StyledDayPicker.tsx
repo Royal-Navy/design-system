@@ -138,7 +138,7 @@ export const StyledDayPicker = styled(DayPicker)`
     &.rdp-day_start,
     &.rdp-day_end {
       color: ${color('neutral', 'white')};
-      background-color: ${themeColor('action', '700')};
+      background-color: ${color('action', '700')};
     }
 
     &:focus {
