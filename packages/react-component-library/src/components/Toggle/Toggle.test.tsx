@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import 'jest-styled-components'
-import { color } from '@royalnavy/design-tokens'
+import { themeColor } from '@royalnavy/design-tokens'
 
 import { Toggle } from '.'
 import { COMPONENT_SIZE } from '../Forms'
@@ -108,7 +108,7 @@ describe('Toggle', () => {
 
     expect(screen.getByRole('switch')).toBeInvalid()
     expect(screen.getByTestId('toggle-track')).toHaveStyle(
-      `box-shadow: 0 0 0 2px ${color('danger', '800')}`
+      `box-shadow: 0 0 0 2px ${themeColor('danger', '800')}`
     )
   })
 

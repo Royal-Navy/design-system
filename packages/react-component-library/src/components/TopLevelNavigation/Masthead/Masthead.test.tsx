@@ -365,7 +365,9 @@ describe('Masthead', () => {
         })
 
         it('should hide the searchbar from view', () => {
-          waitFor(() => expect(wrapper.queryByTestId('searchbar')).toBeNull())
+          return waitFor(() =>
+            expect(wrapper.queryByTestId('searchbar')).toBeNull()
+          )
         })
       })
 
@@ -381,7 +383,9 @@ describe('Masthead', () => {
         })
 
         it('should not show the search bar', () => {
-          waitFor(() => expect(wrapper.queryByTestId('searchbar')).toBeNull())
+          return waitFor(() =>
+            expect(wrapper.queryByTestId('searchbar')).toBeNull()
+          )
         })
 
         it('should remove the rule on the wrapper so mobile scrolling is enabled again', () => {
@@ -435,7 +439,7 @@ describe('Masthead', () => {
         })
 
         it('should remove the rule on the wrapper so mobile scrolling is enabled again', () => {
-          waitFor(() =>
+          return waitFor(() =>
             expect(wrapper.queryByTestId('masthead')).not.toHaveClass(
               'rn-masthead--show-notifications'
             )
@@ -547,7 +551,7 @@ describe('Masthead', () => {
         })
 
         it('should not show the links', () => {
-          waitFor(() => {
+          return waitFor(() => {
             expect(wrapper.queryByText('Profile')).not.toBeVisible()
             expect(wrapper.queryByText('Settings')).not.toBeVisible()
             expect(wrapper.queryByText('Support')).not.toBeVisible()
@@ -568,7 +572,7 @@ describe('Masthead', () => {
         })
 
         it('should not show the links', () => {
-          waitFor(() => {
+          return waitFor(() => {
             expect(wrapper.queryByText('Profile')).not.toBeInTheDocument()
             expect(wrapper.queryByText('Settings')).not.toBeInTheDocument()
             expect(wrapper.queryByText('Support')).not.toBeInTheDocument()
