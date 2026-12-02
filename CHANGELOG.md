@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.67.0](https://github.com/Royal-Navy/design-system/compare/4.66.0...4.67.0) (2026-12-02)
+
+### Features
+
+- **Autocomplete:** Virtualise large option lists ([5fdc397](https://github.com/Royal-Navy/design-system/commit/5fdc3974de3e97c6a3dd6877126c329d2f6113ea))
+- **SelectBase:** Add option list virtualisation hook ([eb413c2](https://github.com/Royal-Navy/design-system/commit/eb413c2c1fe6da6e3d1a4b51fae601262933e1cf))
+- **Select:** Virtualise large option lists ([ea15df1](https://github.com/Royal-Navy/design-system/commit/ea15df137b822afc0743f263e5df6da9adcce111))
+
 # [4.66.0](https://github.com/Royal-Navy/design-system/compare/4.65.0...4.66.0) (2026-12-01)
 
 ### Features

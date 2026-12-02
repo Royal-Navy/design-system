@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.67.0](https://github.com/Royal-Navy/design-system/compare/4.66.0...4.67.0) (2026-12-02)
+
+**Note:** Version bump only for package @royalnavy/design-tokens
+
 # [4.66.0](https://github.com/Royal-Navy/design-system/compare/4.65.0...4.66.0) (2026-12-01)
 
 **Note:** Version bump only for package @royalnavy/design-tokens
