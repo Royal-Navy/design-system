@@ -1,5 +1,5 @@
 import { styled } from 'styled-components'
-import { color, fontSize } from '@royalnavy/design-tokens'
+import { themeColor, fontSize } from '@royalnavy/design-tokens'
 
 import { COMPONENT_SIZE, ComponentSizeType } from '../../Forms'
 import { StyledInput } from './StyledInput'
@@ -14,10 +14,10 @@ interface StyledLabelProps {
 }
 
 export const StyledLabel = styled.span<StyledLabelProps>`
-  color: ${color('neutral', '400')};
+  color: ${themeColor('neutral', '400')};
   font-size: ${({ $size }) => LABEL_FONT_SIZE[$size]};
 
   ${StyledInput}:disabled ~ & {
-    color: ${color('neutral', '300')};
+    color: ${themeColor('neutral', '300')};
   }
 `
