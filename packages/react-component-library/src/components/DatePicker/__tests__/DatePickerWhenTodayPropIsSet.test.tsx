@@ -1,4 +1,5 @@
 import React from 'react'
+import { themeColor } from '@royalnavy/design-tokens'
 import { act, render, RenderResult } from '@testing-library/react'
 
 import { DatePicker, DatePickerOnChangeData } from '../index'
@@ -29,6 +30,16 @@ describe('when today prop is set', () => {
     expect(wrapper.getByRole('gridcell', { name: '15' })).toHaveClass(
       'rdp-day_today'
     )
+  })
+
+  it('styles the today marker', () => {
+    const dayPicker = wrapper
+      .getByRole('gridcell', { name: '15' })
+      .closest('.rdp') as HTMLElement
+
+    expect(dayPicker).toHaveStyleRule('color', themeColor('warning', '800'), {
+      modifier: ' .rdp-day.rdp-day_today',
+    })
   })
 
   it('does not mark the actual current date as today', () => {

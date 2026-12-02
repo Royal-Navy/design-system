@@ -171,6 +171,20 @@ describe('DatePicker', () => {
         })
       })
 
+      it('styles the today marker', () => {
+        return waitFor(() => {
+          const dayPicker = wrapper
+            .getByRole('gridcell', { name: '5' })
+            .closest('.rdp') as HTMLElement
+
+          expect(dayPicker).toHaveStyleRule(
+            'color',
+            themeColor('warning', '800'),
+            { modifier: ' .rdp-day.rdp-day_today' }
+          )
+        })
+      })
+
       describe('and the user clicks it again', () => {
         beforeEach(() => {
           return user.click(wrapper.getByTestId('datepicker-input-button'))
