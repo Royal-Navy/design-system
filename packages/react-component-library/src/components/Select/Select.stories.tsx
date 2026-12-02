@@ -53,6 +53,11 @@ const OPTIONS = [
   { text: 'Grape', value: 'grape' },
 ]
 
+const MANY_OPTIONS = Array.from({ length: 10000 }, (_, index) => ({
+  text: `Option ${index + 1}`,
+  value: `option-${index + 1}`,
+}))
+
 const Template: StoryFn<typeof Select> = (args) => (
   <StyledWrapper $isDisabled={args.isDisabled}>
     <Select {...args}>
@@ -237,5 +242,32 @@ MultiSelectIconsAndBadges.args = {
 
 export const MultiSelectWithReallyLongText = Template.bind({})
 MultiSelectWithReallyLongText.args = {
+  isMulti: true,
+}
+
+const TemplateWithManyOptions: StoryFn<typeof Select> = (args) => (
+  <StyledWrapper>
+    <Select {...args}>
+      {MANY_OPTIONS.map((x) => (
+        <SelectOption key={x.value} value={x.value}>
+          {x.text}
+        </SelectOption>
+      ))}
+    </Select>
+  </StyledWrapper>
+)
+
+export const ManyOptions = TemplateWithManyOptions.bind({})
+ManyOptions.parameters = {
+  docs: {
+    description: {
+      story:
+        'Lists of more than 100 options are virtualised automatically, so only the options in view are rendered. This story has 10,000 options.',
+    },
+  },
+}
+
+export const MultiSelectManyOptions = TemplateWithManyOptions.bind({})
+MultiSelectManyOptions.args = {
   isMulti: true,
 }

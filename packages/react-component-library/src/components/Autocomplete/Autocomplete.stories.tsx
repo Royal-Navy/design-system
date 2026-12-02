@@ -36,6 +36,11 @@ const StyledWrapper = styled.div<{ $isDisabled?: boolean }>`
   max-width: 20rem;
 `
 
+const MANY_OPTIONS = Array.from({ length: 10000 }, (_, index) => ({
+  text: `Option ${index + 1}`,
+  value: `option-${index + 1}`,
+}))
+
 const Template: StoryFn<typeof Autocomplete> = (args) => (
   <StyledWrapper $isDisabled={args.isDisabled}>
     <Autocomplete {...args}>
@@ -116,4 +121,24 @@ export const IconsAndBadges = TemplateWithIconsAndBadges.bind({})
 export const Small = Template.bind({})
 Small.args = {
   size: COMPONENT_SIZE.SMALL,
+}
+
+export const ManyOptions: StoryFn<typeof Autocomplete> = (args) => (
+  <StyledWrapper>
+    <Autocomplete {...args}>
+      {MANY_OPTIONS.map((x) => (
+        <AutocompleteOption key={x.value} value={x.value}>
+          {x.text}
+        </AutocompleteOption>
+      ))}
+    </Autocomplete>
+  </StyledWrapper>
+)
+ManyOptions.parameters = {
+  docs: {
+    description: {
+      story:
+        'Lists of more than 100 options are virtualised automatically, so only the options in view are rendered. This story has 10,000 options.',
+    },
+  },
 }

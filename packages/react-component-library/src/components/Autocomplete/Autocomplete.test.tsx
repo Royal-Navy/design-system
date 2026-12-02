@@ -1,13 +1,29 @@
 import { ColorDanger800, TypographyS } from '@royalnavy/design-tokens'
 import React from 'react'
 
-import { render, RenderResult, waitFor } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  RenderResult,
+  waitFor,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { COMPONENT_SIZE } from '../Forms'
 import { BORDER_WIDTH } from '../../styled-components'
 import { Autocomplete, AutocompleteOption } from '.'
 import { TEXT_INPUT_INPUT_HEIGHT } from '../TextInput/partials/StyledInput'
+
+function renderOptions(count: number) {
+  return Array.from({ length: count }, (_, index) => (
+    <AutocompleteOption
+      key={`option-${index + 1}`}
+      value={`option-${index + 1}`}
+    >
+      {`Option ${index + 1}`}
+    </AutocompleteOption>
+  ))
+}
 
 const ERROR_BOX_SHADOW = `0 0 0 ${
   BORDER_WIDTH[COMPONENT_SIZE.FORMS]
@@ -536,6 +552,86 @@ describe('Autocomplete', () => {
 
     it('does not set the value', () => {
       expect(wrapper.getByTestId('select-input')).toHaveValue('')
+    })
+  })
+
+  describe('when there are more options than the virtualisation threshold', () => {
+    beforeEach(async () => {
+      onChangeSpy = jest.fn<void, [string | null]>()
+
+      wrapper = render(
+        <Autocomplete label="Label" onChange={onChangeSpy}>
+          {renderOptions(1000)}
+        </Autocomplete>
+      )
+
+      await userEvent.click(wrapper.getByTestId('select-input'))
+    })
+
+    it('renders only the options in view', () => {
+      expect(wrapper.getAllByTestId('select-option').length).toBeLessThan(50)
+      expect(wrapper.getByText('Option 1')).toBeInTheDocument()
+      expect(wrapper.queryByText('Option 1000')).not.toBeInTheDocument()
+    })
+
+    it('describes the position of each option within the full list', () => {
+      const option = wrapper.getByRole('option', { name: 'Option 3' })
+
+      expect(option).toHaveAttribute('aria-posinset', '3')
+      expect(option).toHaveAttribute('aria-setsize', '1000')
+    })
+
+    describe('and the filter matches more options than the threshold', () => {
+      beforeEach(async () => {
+        await userEvent.type(wrapper.getByTestId('select-input'), '1')
+      })
+
+      it('renders only the matching options in view', () => {
+        expect(wrapper.getAllByTestId('select-option').length).toBeLessThan(50)
+        expect(
+          wrapper.getByRole('option', { name: 'Option 1' })
+        ).toHaveAttribute('aria-setsize', '272')
+      })
+    })
+
+    describe('and the filter matches fewer options than the threshold', () => {
+      beforeEach(async () => {
+        await userEvent.type(wrapper.getByTestId('select-input'), '99')
+      })
+
+      it('renders every matching option', () => {
+        expect(wrapper.getAllByTestId('select-option')).toHaveLength(19)
+        expect(
+          wrapper.getByRole('option', { name: 'Option 99' })
+        ).not.toHaveAttribute('aria-setsize')
+      })
+    })
+
+    describe('and the list is scrolled', () => {
+      beforeEach(() => {
+        fireEvent.scroll(wrapper.getByTestId('select-options'), {
+          target: { scrollTop: 22000 },
+        })
+      })
+
+      it('renders the options at the new position', () => {
+        expect(wrapper.getByText('Option 501')).toBeInTheDocument()
+        expect(wrapper.queryByText('Option 1')).not.toBeInTheDocument()
+      })
+
+      describe('and an option is clicked', () => {
+        beforeEach(async () => {
+          await userEvent.click(wrapper.getByText('Option 501'))
+        })
+
+        it('sets the value', () => {
+          expect(wrapper.getByTestId('select-input')).toHaveValue('Option 501')
+        })
+
+        it('calls the `onChange` callback', () => {
+          expect(onChangeSpy).toHaveBeenCalledWith('option-501')
+        })
+      })
     })
   })
 })

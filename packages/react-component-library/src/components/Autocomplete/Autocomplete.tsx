@@ -1,18 +1,18 @@
 import isNil from 'lodash/isNil'
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { useCombobox } from 'downshift'
 
 import {
   getSelectedItem,
   itemToString,
   SelectBaseProps,
-  SelectChildWithStringType,
   SelectLayout,
 } from '../SelectBase'
 import { NoResults } from './NoResults'
 import { useHighlightedIndex } from './hooks/useHighlightedIndex'
 import { useAutocomplete } from './hooks/useAutocomplete'
 import { useMenuVisibility } from '../SelectBase/hooks/useMenuVisibility'
+import { useVirtualisedOptions } from '../SelectBase/hooks/useVirtualisedOptions'
 import { useExternalId } from '../../hooks/useExternalId'
 import { useToggleButton } from './hooks/useToggleButton'
 import { COMPONENT_SIZE } from '../Forms'
@@ -50,8 +50,11 @@ export const Autocomplete = ({
     onInputValueChange,
     onIsOpenChange,
     onSelectedItemChange,
-  } = useAutocomplete(
-    React.Children.toArray(children) as SelectChildWithStringType[]
+  } = useAutocomplete(children)
+
+  const items = useMemo(
+    () => filteredItems.map((item) => item.props.value),
+    [filteredItems]
   )
 
   const {
@@ -80,7 +83,7 @@ export const Autocomplete = ({
     setInputValue,
   } = useCombobox<string>({
     initialIsOpen,
-    items: filteredItems.map((item) => item.props.value),
+    items,
     itemToString: (item) => itemToString(item, itemsMap),
     onInputValueChange,
     onIsOpenChange,
@@ -113,6 +116,13 @@ export const Autocomplete = ({
   )
 
   const { onInputFocusHandler } = useMenuVisibility(isOpen, openMenu)
+
+  const { menuRef, options, virtualisedHeight } = useVirtualisedOptions({
+    count: filteredItems.length,
+    highlightedIndex,
+    isOpen,
+    size,
+  })
 
   const handleInputBlur: React.FocusEventHandler<HTMLInputElement> =
     useCallback(
@@ -160,7 +170,7 @@ export const Autocomplete = ({
       })}
       isInvalid={hasError || isInvalid}
       isOpen={isOpen}
-      menuProps={getMenuProps()}
+      menuProps={getMenuProps({ ref: menuRef })}
       onClearButtonClick={() => {
         reset()
       }}
@@ -172,22 +182,25 @@ export const Autocomplete = ({
       })}
       size={size}
       tooltipText={selectedItemText}
+      virtualisedOptionsHeight={virtualisedHeight}
       {...rest}
     >
-      {isOpen &&
-        filteredItems.map((child, index) => {
-          return React.cloneElement(child, {
-            ...child.props,
-            ...getItemProps({
-              index,
-              item: child.props.value,
-              key: `autocomplete-option-${child.props.value}`,
-            }),
-            inputValue,
-            isHighlighted: highlightedIndex === index,
-            title: child.props.children,
-          })
-        })}
+      {options.map(({ index, optionProps }) => {
+        const child = filteredItems[index]
+
+        return React.cloneElement(child, {
+          ...child.props,
+          ...getItemProps({
+            index,
+            item: child.props.value,
+            key: `autocomplete-option-${child.props.value}`,
+          }),
+          ...optionProps,
+          inputValue,
+          isHighlighted: highlightedIndex === index,
+          title: child.props.children,
+        })
+      })}
       {inputValue && !filteredItems.length && (
         <NoResults size={size}>{inputValue}</NoResults>
       )}

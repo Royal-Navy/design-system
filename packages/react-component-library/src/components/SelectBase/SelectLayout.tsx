@@ -21,6 +21,7 @@ import { StyledFloatingBox } from './partials/StyledFloatingBox'
 import { PopupPosition } from './SelectBaseProps'
 import { StyledInlineButtonsNoBorder } from '../InlineButtons/partials/StyledInlineButtons'
 import { ComponentSizeType } from '../Forms'
+import { VIRTUALISED_OPTIONS_HEIGHT_PROPERTY } from './constants'
 
 type ComboboxReturnValueType = UseComboboxReturnValue<SelectChildWithStringType>
 type SelectReturnValueType = UseSelectReturnValue<SelectChildWithStringType>
@@ -48,10 +49,23 @@ export interface SelectLayoutProps extends ComponentWithClass {
   value?: string
   popupPosition?: PopupPosition
   size: ComponentSizeType
+  virtualisedOptionsHeight?: number
 }
 
 const isEllipsisActive = (el: HTMLInputElement | null): boolean => {
   return Boolean(el && el.offsetWidth < el.scrollWidth)
+}
+
+function getOptionsStyle(
+  virtualisedOptionsHeight: number | undefined
+): React.CSSProperties | undefined {
+  if (virtualisedOptionsHeight === undefined) {
+    return undefined
+  }
+
+  return {
+    [VIRTUALISED_OPTIONS_HEIGHT_PROPERTY]: `${virtualisedOptionsHeight}px`,
+  } as React.CSSProperties
 }
 
 export const SelectLayout = ({
@@ -74,6 +88,7 @@ export const SelectLayout = ({
   value,
   popupPosition = 'below',
   size,
+  virtualisedOptionsHeight,
   ...rest
 }: SelectLayoutProps) => {
   const [hasHover, setHasHover] = useState<boolean>(false)
@@ -158,9 +173,11 @@ export const SelectLayout = ({
         >
           <StyledOptions
             {...menuProps}
+            $isVirtualised={virtualisedOptionsHeight !== undefined}
             $size={size}
             aria-labelledby={labelId}
             data-testid="select-options"
+            style={getOptionsStyle(virtualisedOptionsHeight)}
             tabIndex={0}
           >
             {children}
