@@ -523,13 +523,13 @@ describe('Autocomplete', () => {
     })
 
     describe('when the input is focused and blurred', () => {
-      beforeEach(() => {
-        wrapper.getByTestId('select-input').focus()
-        wrapper.getByTestId('select-input').blur()
+      beforeEach(async () => {
+        await userEvent.click(wrapper.getByTestId('select-input'))
+        await userEvent.tab()
       })
 
       it('still has an error border', () => {
-        waitFor(() => {
+        return waitFor(() => {
           expect(wrapper.getByTestId('select-outer-wrapper')).toHaveStyleRule(
             'box-shadow',
             ERROR_BOX_SHADOW
