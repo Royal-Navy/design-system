@@ -1,5 +1,12 @@
 import { styled, css } from 'styled-components'
-import { themeColor, fontSize, spacing, color } from '@royalnavy/design-tokens'
+import {
+  themeColor,
+  colorByMode,
+  fontSize,
+  spacing,
+  color,
+  Theme,
+} from '@royalnavy/design-tokens'
 
 import { Button } from '../../Button'
 
@@ -95,10 +102,10 @@ export const StyledCalendarTiles = styled.button<{
     cursor: pointer;
   }
 
-  ${({ $isCurrent }) =>
+  ${({ $isCurrent, theme }) =>
     $isCurrent &&
     css`
-      color: ${themeColor('warning', '800')};
+      color: ${colorByMode('warning', '800', '900', theme as Theme)};
     `}
 
   ${({ $isSelected }) =>

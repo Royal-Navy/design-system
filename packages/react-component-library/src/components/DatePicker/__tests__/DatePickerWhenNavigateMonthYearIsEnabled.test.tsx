@@ -1,9 +1,10 @@
-import { themeColor, color } from '@royalnavy/design-tokens'
+import { themeColor, color, darkTheme } from '@royalnavy/design-tokens'
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 
 import { DatePicker, DatePickerOnChangeData } from '../index'
+import { GlobalStyleProvider } from '../../../styled-components/GlobalStyle'
 
 const NOW = '2019-12-05T11:00:00.000Z'
 
@@ -28,15 +29,27 @@ const MONTHS = [
 
 const setup = async ({
   selectedDate = defaultStartDate,
+  isDark = false,
 }: {
   selectedDate?: Date
+  isDark?: boolean
 } = {}) => {
-  return render(
+  const datePicker = (
     <DatePicker
       navigateMonthYear
       startDate={selectedDate}
       onChange={onChange}
     />
+  )
+
+  return render(
+    isDark ? (
+      <GlobalStyleProvider theme={darkTheme} unstable_colorModes>
+        {datePicker}
+      </GlobalStyleProvider>
+    ) : (
+      datePicker
+    )
   )
 }
 
@@ -146,6 +159,24 @@ it('applies correct styles to current and selected year', async () => {
   )
   expect(selectedYear).toHaveStyleRule('color', color('neutral', 'white'))
 })
+
+it.each([
+  ['month', /show month picker/i, `Select ${MONTHS[new Date(NOW).getMonth()]}`],
+  ['year', /show year picker/i, `Select ${new Date(NOW).getFullYear()}`],
+])(
+  'uses the dark shade for the current %s in dark mode',
+  async (_, toggleName, currentName) => {
+    await setup({ isDark: true })
+
+    await user.click(screen.getByTestId('datepicker-input-button'))
+    await user.click(screen.getByRole('button', { name: toggleName }))
+
+    expect(screen.getByRole('button', { name: currentName })).toHaveStyleRule(
+      'color',
+      themeColor('warning', '900')
+    )
+  }
+)
 
 it('displays the initial month and allows navigation', async () => {
   await setup()
