@@ -91,6 +91,15 @@ describe('GlobalStyleProvider', () => {
       expect(css).toContain(DARK_MODE_BUTTON_RESET)
     })
 
+    it('paints the page with the dark colour scheme and background', () => {
+      const pageRule = `html{color-scheme:dark;color:${themeColor(
+        'neutral',
+        '600'
+      )};background-color:${themeColor('neutral', '000')};}`
+
+      expect(css).toContain(pageRule.replace(/\s+/g, ''))
+    })
+
     it('uses the dark hyperlink shade', () => {
       expect(css).toContain(hyperlinkRule(themeColor('action', '400')))
     })
