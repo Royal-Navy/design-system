@@ -69,17 +69,11 @@ const Hyperlinks = createGlobalStyle`
   }
 `
 
-// Native text and <button> colours default to black and buttonface.
 const DarkModeResets = createGlobalStyle`
   html {
     color-scheme: dark;
     color: ${themeColor('neutral', '600')};
     background-color: ${themeColor('neutral', '000')};
-  }
-
-  button {
-    color: inherit;
-    background-color: transparent;
   }
 `
 

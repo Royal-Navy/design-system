@@ -1,7 +1,10 @@
 import { styled } from 'styled-components'
 import { themeColor, spacing } from '@royalnavy/design-tokens'
 
+import { darkModeButtonReset } from '../../../styled-components'
+
 export const StyledDrawerButton = styled.button`
+  ${darkModeButtonReset}
   position: absolute;
   top: ${spacing('4')};
   right: ${spacing('4')};

@@ -11,7 +11,9 @@ import {
 
 import { GlobalStyleProvider } from './GlobalStyle'
 
-const DARK_MODE_BUTTON_RESET =
+const DARK_COLOR_SCHEME = 'color-scheme:dark'
+
+const GLOBAL_BUTTON_RESET =
   'button{color:inherit;background-color:transparent;}'
 
 function hyperlinkRule(value: string): string {
@@ -48,7 +50,7 @@ describe('GlobalStyleProvider', () => {
     })
 
     it('does not apply the dark mode resets', () => {
-      expect(css).not.toContain(DARK_MODE_BUTTON_RESET)
+      expect(css).not.toContain(DARK_COLOR_SCHEME)
     })
 
     it('uses the light hyperlink shade', () => {
@@ -70,7 +72,7 @@ describe('GlobalStyleProvider', () => {
     })
 
     it('does not apply the dark mode resets', () => {
-      expect(css).not.toContain(DARK_MODE_BUTTON_RESET)
+      expect(css).not.toContain(DARK_COLOR_SCHEME)
     })
   })
 
@@ -87,8 +89,8 @@ describe('GlobalStyleProvider', () => {
       )
     })
 
-    it('applies the dark mode resets', () => {
-      expect(css).toContain(DARK_MODE_BUTTON_RESET)
+    it('leaves buttons it does not own unstyled', () => {
+      expect(css).not.toContain(GLOBAL_BUTTON_RESET)
     })
 
     it('paints the page with the dark colour scheme and background', () => {

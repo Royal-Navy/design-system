@@ -2,7 +2,10 @@ import { styled } from 'styled-components'
 import { themeColor, color, spacing } from '@royalnavy/design-tokens'
 import { rgba } from 'polished'
 
+import { darkModeButtonReset } from '../../../../styled-components'
+
 export const StyledButton = styled.button`
+  ${darkModeButtonReset}
   display: inline-flex;
   align-items: center;
   justify-content: center;

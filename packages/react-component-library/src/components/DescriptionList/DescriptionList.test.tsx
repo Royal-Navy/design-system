@@ -1,8 +1,10 @@
 import React from 'react'
 
 import { render, RenderResult } from '@testing-library/react'
+import { darkTheme } from '@royalnavy/design-tokens'
 
 import { DescriptionList, DescriptionListItem } from '.'
+import { GlobalStyleProvider } from '../../styled-components'
 
 describe('DescriptionList', () => {
   let wrapper: RenderResult
@@ -184,6 +186,25 @@ describe('DescriptionList', () => {
       it('should hide the items', () => {
         expect(wrapper.getAllByTestId('description-list-item')[0]).toBeVisible()
       })
+    })
+  })
+
+  describe('in dark mode', () => {
+    beforeEach(() => {
+      wrapper = render(
+        <GlobalStyleProvider theme={darkTheme} unstable_colorModes>
+          <DescriptionList description="description">
+            <DescriptionListItem title="One">1</DescriptionListItem>
+          </DescriptionList>
+        </GlobalStyleProvider>
+      )
+    })
+
+    it('should not show the native button fill or text colour on the header', () => {
+      const header = wrapper.getByTestId('description-list-header')
+
+      expect(header).toHaveStyleRule('color', 'inherit')
+      expect(header).toHaveStyleRule('background-color', 'transparent')
     })
   })
 })

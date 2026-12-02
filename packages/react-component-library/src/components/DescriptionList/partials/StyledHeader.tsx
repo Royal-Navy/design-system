@@ -3,8 +3,10 @@ import { animation, themeColor, spacing } from '@royalnavy/design-tokens'
 
 import { StyledAction } from './StyledAction'
 import { StyledDescriptionListProps } from './StyledDescriptionList'
+import { darkModeButtonReset } from '../../../styled-components'
 
 export const StyledHeader = styled.button<StyledDescriptionListProps>`
+  ${darkModeButtonReset}
   position: relative;
   padding: ${spacing('3')} ${spacing('0')} ${spacing('3')} ${spacing('2')};
   display: flex;

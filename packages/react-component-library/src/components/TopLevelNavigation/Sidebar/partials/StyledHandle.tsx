@@ -2,11 +2,13 @@ import { styled } from 'styled-components'
 import { themeColor, zIndex, color } from '@royalnavy/design-tokens'
 
 import {
+  darkModeButtonReset,
   getTransitionOpacity,
   TransitionProps,
 } from '../../../../styled-components'
 
 export const StyledHandle = styled.button<TransitionProps>`
+  ${darkModeButtonReset}
   position: absolute;
   top: 1.15rem;
   right: -1rem;

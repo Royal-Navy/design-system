@@ -1,7 +1,10 @@
 import { themeColor } from '@royalnavy/design-tokens'
 import { styled } from 'styled-components'
 
+import { darkModeButtonReset } from '../../../styled-components'
+
 export const StyledCloseButton = styled.button`
+  ${darkModeButtonReset}
   display: inline-flex;
   width: 24px;
   height: 24px;

@@ -3,12 +3,14 @@ import { rgba } from 'polished'
 import { styled } from 'styled-components'
 
 import { MAIN_HEIGHT } from './constants'
+import { darkModeButtonReset } from '../../../../styled-components'
 
 interface StyledOptionProps {
   $isActive?: boolean
 }
 
 export const StyledOption = styled.button<StyledOptionProps>`
+  ${darkModeButtonReset}
   display: flex;
   align-items: center;
   justify-content: center;

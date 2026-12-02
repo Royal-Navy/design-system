@@ -4,6 +4,7 @@ import { styled, css } from 'styled-components'
 import { StyledTabSetProps } from '../../TabSet/partials/StyledTabSet'
 import { TAB_VARIANT } from '../constants'
 import { TabVariantType } from '../types'
+import { darkModeButtonReset } from '../../../styled-components'
 
 export interface StyledTabProps extends StyledTabSetProps {
   $isActive?: boolean
@@ -94,6 +95,7 @@ function getUnderlineStyles($isActive?: boolean) {
 }
 
 export const StyledTab = styled.button<StyledTabProps>`
+  ${darkModeButtonReset}
   width: 100%;
   vertical-align: top;
   text-align: center;
