@@ -47,7 +47,7 @@ const DarkCanvas = ({ children }) => (
   <GlobalStyleProvider theme={darkTheme} unstable_colorModes>
     <div
       style={{
-        background: color('neutral', 'white', darkTheme),
+        background: color('neutral', '000', darkTheme),
         color: color('neutral', '600', darkTheme),
         minHeight: '100vh',
         padding: '1rem 0',
