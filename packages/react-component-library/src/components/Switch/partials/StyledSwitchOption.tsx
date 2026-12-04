@@ -59,6 +59,36 @@ const VARIANT_ACTIVE_STYLES: Record<string, VariantActiveStyle> = {
       '100'
     )}`,
   },
+  [SWITCH_OPTION_VARIANT.SUCCESS]: {
+    backgroundColor: color('success', '800'),
+    color: color('neutral', 'white'),
+    borderColor: color('success', '800'),
+    focusBorderColor: color('success', '800'),
+    focusBoxShadow: `0 0 0 2px ${color('success', '800')}, 0 0 0 5px ${color(
+      'success',
+      '100'
+    )}`,
+  },
+  [SWITCH_OPTION_VARIANT.WARNING]: {
+    backgroundColor: color('warning', '300'),
+    color: color('warning', '800'),
+    borderColor: color('warning', '300'),
+    focusBorderColor: color('warning', '800'),
+    focusBoxShadow: `0 0 0 2px ${color('warning', '800')}, 0 0 0 5px ${color(
+      'warning',
+      '100'
+    )}`,
+  },
+  [SWITCH_OPTION_VARIANT.NEUTRAL]: {
+    backgroundColor: color('neutral', '500'),
+    color: color('neutral', 'white'),
+    borderColor: color('neutral', '500'),
+    focusBorderColor: color('neutral', '500'),
+    focusBoxShadow: `0 0 0 2px ${color('neutral', '500')}, 0 0 0 5px ${color(
+      'neutral',
+      '100'
+    )}`,
+  },
 }
 
 function getVariantActiveStyles(

@@ -3,7 +3,8 @@ import React from 'react'
 import { render, RenderResult } from '@testing-library/react'
 import { color } from '@royalnavy/design-tokens'
 
-import { Switch, SwitchOption } from '.'
+import { Switch, SwitchOption, SWITCH_OPTION_VARIANT } from '.'
+import { SwitchOptionVariantType } from './SwitchOption'
 
 describe('Switch', () => {
   let wrapper: RenderResult
@@ -135,4 +136,48 @@ describe('Switch', () => {
       expect(wrapper.queryByText('Option 3')).not.toBeInTheDocument()
     })
   })
+
+  describe.each<[SwitchOptionVariantType, string, string]>([
+    [
+      SWITCH_OPTION_VARIANT.SUCCESS,
+      color('success', '800'),
+      color('neutral', 'white'),
+    ],
+    [
+      SWITCH_OPTION_VARIANT.WARNING,
+      color('warning', '300'),
+      color('warning', '800'),
+    ],
+    [
+      SWITCH_OPTION_VARIANT.NEUTRAL,
+      color('neutral', '500'),
+      color('neutral', 'white'),
+    ],
+  ])(
+    'when the selected option has the %s variant',
+    (variant, background, text) => {
+      beforeEach(() => {
+        wrapper = render(
+          <Switch name="switch-name" value="1">
+            <SwitchOption label="Option 1" value="1" variant={variant} />
+            <SwitchOption label="Option 2" value="2" variant={variant} />
+          </Switch>
+        )
+      })
+
+      it('should style the selected option with the variant colours', () => {
+        const option = wrapper.getByText('Option 1')
+
+        expect(option).toHaveStyleRule('background-color', background)
+        expect(option).toHaveStyleRule('color', text)
+      })
+
+      it('should not style the unselected option with the variant colours', () => {
+        expect(wrapper.getByText('Option 2')).not.toHaveStyleRule(
+          'background-color',
+          background
+        )
+      })
+    }
+  )
 })
