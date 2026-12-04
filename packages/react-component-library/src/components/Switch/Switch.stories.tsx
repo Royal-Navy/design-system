@@ -109,3 +109,34 @@ export const StatusVariants: StoryFn = () => (
     />
   </Switch>
 )
+
+export const FullWidth: StoryFn = () => (
+  <Switch
+    key="full-width"
+    name="switch-full-width"
+    aria-label="Rating"
+    value="3"
+    isFullWidth
+  >
+    <SwitchOption
+      label="Red"
+      value="1"
+      variant={SWITCH_OPTION_VARIANT.DANGER}
+    />
+    <SwitchOption
+      label="Amber"
+      value="2"
+      variant={SWITCH_OPTION_VARIANT.WARNING}
+    />
+    <SwitchOption
+      label="Green"
+      value="3"
+      variant={SWITCH_OPTION_VARIANT.SUCCESS}
+    />
+    <SwitchOption
+      label="Not known"
+      value="4"
+      variant={SWITCH_OPTION_VARIANT.NEUTRAL}
+    />
+  </Switch>
+)

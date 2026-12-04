@@ -112,7 +112,18 @@ function getVariantActiveStyles(
   `
 }
 
+const STATUS_VARIANTS: SwitchOptionVariantType[] = [
+  SWITCH_OPTION_VARIANT.SUCCESS,
+  SWITCH_OPTION_VARIANT.WARNING,
+  SWITCH_OPTION_VARIANT.NEUTRAL,
+]
+
+function isStatusVariant($variant?: SwitchOptionVariantType) {
+  return Boolean($variant && STATUS_VARIANTS.includes($variant))
+}
+
 export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -172,9 +183,10 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
       }
     `}
 
-  ${({ $isDisabled, $isActive }) =>
+  ${({ $isDisabled, $isActive, $variant }) =>
     $isDisabled &&
     $isActive &&
+    !isStatusVariant($variant) &&
     css`
       background-color: ${color('neutral', '100')};
       border-color: ${color('neutral', '100')};
@@ -187,6 +199,23 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
         &:active {
           background-color: ${color('neutral', '100')};
           border-color: transparent;
+          box-shadow: none;
+        }
+      }
+    `}
+
+  ${({ $isDisabled, $isActive, $variant }) =>
+    $isDisabled &&
+    $isActive &&
+    isStatusVariant($variant) &&
+    css`
+      cursor: not-allowed;
+      opacity: 0.6;
+
+      &&& {
+        &:hover,
+        &:focus-within,
+        &:active {
           box-shadow: none;
         }
       }

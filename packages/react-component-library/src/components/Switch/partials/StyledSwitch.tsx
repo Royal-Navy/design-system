@@ -9,6 +9,7 @@ import { ComponentSizeType, COMPONENT_SIZE } from '../../Forms'
 interface StyledSwitchProps {
   $size?: ComponentSizeType
   $isDisabled?: boolean
+  $isFullWidth?: boolean
   $isInvalid?: boolean
 }
 
@@ -43,6 +44,19 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
               0 0 0 3px ${color('action', '100')};
           }
         }
+      }
+    `}
+
+  ${({ $isFullWidth }) =>
+    $isFullWidth &&
+    css`
+      ${StyledContainer} {
+        display: flex;
+        width: 100%;
+      }
+
+      ${StyledSwitchOption} {
+        flex: 1 1 0;
       }
     `}
 
