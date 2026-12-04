@@ -112,7 +112,20 @@ function getVariantActiveStyles(
   `
 }
 
+const STATUS_VARIANTS = new Set<SwitchOptionVariantType>([
+  SWITCH_OPTION_VARIANT.SUCCESS,
+  SWITCH_OPTION_VARIANT.WARNING,
+  SWITCH_OPTION_VARIANT.NEUTRAL,
+])
+
+function isStatusVariant(
+  $variant?: SwitchOptionVariantType
+): $variant is SwitchOptionVariantType {
+  return Boolean($variant && STATUS_VARIANTS.has($variant))
+}
+
 export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -152,7 +165,7 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
 
   ${({ $isActive, $variant }) => $isActive && getVariantActiveStyles($variant)}
 
-  ${({ $isDisabled, $isActive }) =>
+  ${({ $isDisabled, $isActive, $variant = SWITCH_OPTION_VARIANT.PRIMARY }) =>
     !$isDisabled &&
     !$isActive &&
     css`
@@ -166,15 +179,15 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
       &:active {
         z-index: 1;
         outline: none;
-        border-color: ${color('action', '500')};
-        box-shadow: 0 0 0 2px ${color('action', '500')},
-          0 0 0 5px ${color('action', '100')};
+        border-color: ${VARIANT_ACTIVE_STYLES[$variant].focusBorderColor};
+        box-shadow: ${VARIANT_ACTIVE_STYLES[$variant].focusBoxShadow};
       }
     `}
 
-  ${({ $isDisabled, $isActive }) =>
+  ${({ $isDisabled, $isActive, $variant }) =>
     $isDisabled &&
     $isActive &&
+    !isStatusVariant($variant) &&
     css`
       background-color: ${color('neutral', '100')};
       border-color: ${color('neutral', '100')};
@@ -187,6 +200,24 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
         &:active {
           background-color: ${color('neutral', '100')};
           border-color: transparent;
+          box-shadow: none;
+        }
+      }
+    `}
+
+  ${({ $isDisabled, $isActive, $variant }) =>
+    $isDisabled &&
+    $isActive &&
+    isStatusVariant($variant) &&
+    css`
+      cursor: not-allowed;
+      opacity: 0.6;
+
+      &&& {
+        &:hover,
+        &:focus-within,
+        &:active {
+          background-color: ${VARIANT_ACTIVE_STYLES[$variant].backgroundColor};
           box-shadow: none;
         }
       }

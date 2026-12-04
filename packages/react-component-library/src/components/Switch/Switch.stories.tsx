@@ -85,8 +85,8 @@ export const Variants: StoryFn = () => (
   </Switch>
 )
 
-export const StatusVariants: StoryFn = () => (
-  <Switch key="status-variants" name="switch-status-variants" value="2">
+const StatusTemplate: StoryFn<typeof Switch> = (props) => (
+  <Switch {...props}>
     <SwitchOption
       label="Danger"
       value="1"
@@ -104,6 +104,50 @@ export const StatusVariants: StoryFn = () => (
     />
     <SwitchOption
       label="Neutral"
+      value="4"
+      variant={SWITCH_OPTION_VARIANT.NEUTRAL}
+    />
+  </Switch>
+)
+
+export const StatusVariants = StatusTemplate.bind({})
+StatusVariants.args = {
+  name: 'switch-status-variants',
+  value: '2',
+}
+
+export const StatusVariantsDisabled = StatusTemplate.bind({})
+StatusVariantsDisabled.args = {
+  name: 'switch-status-variants-disabled',
+  value: '3',
+  isDisabled: true,
+}
+
+export const FullWidth: StoryFn = () => (
+  <Switch
+    key="full-width"
+    name="switch-full-width"
+    aria-label="Rating"
+    value="3"
+    isFullWidth
+  >
+    <SwitchOption
+      label="Red"
+      value="1"
+      variant={SWITCH_OPTION_VARIANT.DANGER}
+    />
+    <SwitchOption
+      label="Amber"
+      value="2"
+      variant={SWITCH_OPTION_VARIANT.WARNING}
+    />
+    <SwitchOption
+      label="Green"
+      value="3"
+      variant={SWITCH_OPTION_VARIANT.SUCCESS}
+    />
+    <SwitchOption
+      label="Not known"
       value="4"
       variant={SWITCH_OPTION_VARIANT.NEUTRAL}
     />

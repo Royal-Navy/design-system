@@ -43,6 +43,14 @@ export interface SwitchProps extends ComponentWithClass, InputValidationProps {
    */
   isDisabled?: boolean
   /**
+   * Toggles whether the options stretch to fill the available width.
+   */
+  isFullWidth?: boolean
+  /**
+   * Accessible name for the group when there is no visible `label`.
+   */
+  'aria-label'?: string
+  /**
    * Collection of options to display within the Switch.
    */
   children: SwitchChildType | SwitchChildType[]
@@ -55,11 +63,13 @@ export const Switch = ({
   onChange,
   size = COMPONENT_SIZE.FORMS,
   isDisabled,
+  isFullWidth,
   isInvalid,
+  'aria-label': ariaLabel,
   children,
   ...rest
 }: SwitchProps) => {
-  const [active, setActive] = useState<string | undefined>()
+  const [active, setActive] = useState<string | undefined>(value)
   const id = useExternalId()
 
   useEffect(() => {
@@ -70,14 +80,22 @@ export const Switch = ({
     <StyledSwitch
       $size={size}
       $isDisabled={isDisabled}
+      $isFullWidth={isFullWidth}
       $isInvalid={isInvalid}
       {...rest}
       data-testid="switch"
     >
       {label && (
-        <StyledLegend data-testid="switch-legend">{label}</StyledLegend>
+        <StyledLegend id={`legend-${id}`} data-testid="switch-legend">
+          {label}
+        </StyledLegend>
       )}
-      <StyledContainer>
+      <StyledContainer
+        role="radiogroup"
+        aria-label={label ? undefined : ariaLabel}
+        aria-labelledby={label ? `legend-${id}` : undefined}
+        aria-invalid={isInvalid || undefined}
+      >
         {React.Children.map(children, (child: SwitchChildType) => {
           if (!React.isValidElement<SwitchOptionProps>(child)) {
             return null
