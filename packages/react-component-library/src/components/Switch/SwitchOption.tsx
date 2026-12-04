@@ -59,10 +59,8 @@ export const SwitchOption = ({
 }: SwitchOptionProps) => {
   const localRef = useRef<HTMLInputElement>(null)
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    const selectKeys: string[] = ['Enter', 'Spacebar', ' ']
-
-    if (selectKeys.includes(e.key)) {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
       e.preventDefault()
       localRef.current?.click()
     }
@@ -74,9 +72,6 @@ export const SwitchOption = ({
       $isActive={isActive}
       $isDisabled={isDisabled}
       $variant={variant}
-      aria-current={isActive}
-      onKeyDown={handleKeyDown}
-      tabIndex={0}
       data-testid="switch-option"
     >
       {label}
@@ -86,7 +81,9 @@ export const SwitchOption = ({
         id={`${id}-${label}`}
         name={name || id}
         value={value}
+        checked={Boolean(isActive)}
         onChange={onChange}
+        onKeyDown={handleKeyDown}
         disabled={isDisabled}
         data-testid="switch-input"
       />

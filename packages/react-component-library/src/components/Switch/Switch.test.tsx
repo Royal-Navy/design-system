@@ -1,9 +1,11 @@
 import React from 'react'
 
-import { render, RenderResult } from '@testing-library/react'
+import { render, RenderResult, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { color } from '@royalnavy/design-tokens'
 
-import { Switch, SwitchOption } from '.'
+import { Switch, SwitchOption, SWITCH_OPTION_VARIANT } from '.'
+import { SwitchOptionVariantType } from './SwitchOption'
 
 describe('Switch', () => {
   let wrapper: RenderResult
@@ -133,6 +135,186 @@ describe('Switch', () => {
 
     it('should not render the third option', () => {
       expect(wrapper.queryByText('Option 3')).not.toBeInTheDocument()
+    })
+  })
+
+  describe.each<[SwitchOptionVariantType, string, string]>([
+    [
+      SWITCH_OPTION_VARIANT.SUCCESS,
+      color('success', '800'),
+      color('neutral', 'white'),
+    ],
+    [
+      SWITCH_OPTION_VARIANT.WARNING,
+      color('warning', '300'),
+      color('warning', '800'),
+    ],
+    [
+      SWITCH_OPTION_VARIANT.NEUTRAL,
+      color('neutral', '500'),
+      color('neutral', 'white'),
+    ],
+  ])(
+    'when the selected option has the %s variant',
+    (variant, background, text) => {
+      beforeEach(() => {
+        wrapper = render(
+          <Switch name="switch-name" value="1">
+            <SwitchOption label="Option 1" value="1" variant={variant} />
+            <SwitchOption label="Option 2" value="2" variant={variant} />
+          </Switch>
+        )
+      })
+
+      it('should style the selected option with the variant colours', () => {
+        const option = wrapper.getByText('Option 1')
+
+        expect(option).toHaveStyleRule('background-color', background)
+        expect(option).toHaveStyleRule('color', text)
+      })
+
+      it('should not style the unselected option with the variant colours', () => {
+        expect(wrapper.getByText('Option 2')).not.toHaveStyleRule(
+          'background-color',
+          background
+        )
+      })
+    }
+  )
+
+  describe('accessibility', () => {
+    it('should name the radio group with the label', () => {
+      render(
+        <Switch name="switch-name" label="Rating" value="2">
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      expect(
+        screen.getByRole('radiogroup', { name: 'Rating' })
+      ).toBeInTheDocument()
+    })
+
+    it('should name the radio group with aria-label when there is no label', () => {
+      render(
+        <Switch name="switch-name" aria-label="Rating for Fire">
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      expect(
+        screen.getByRole('radiogroup', { name: 'Rating for Fire' })
+      ).toBeInTheDocument()
+    })
+
+    it('should expose each option as a radio with its checked state', () => {
+      render(
+        <Switch name="switch-name" value="2">
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      expect(screen.getByRole('radio', { name: 'Option 1' })).not.toBeChecked()
+      expect(screen.getByRole('radio', { name: 'Option 2' })).toBeChecked()
+    })
+
+    it('should have a single tab stop', async () => {
+      const user = userEvent.setup()
+
+      render(
+        <>
+          <Switch name="switch-name" value="2">
+            <SwitchOption label="Option 1" value="1" />
+            <SwitchOption label="Option 2" value="2" />
+            <SwitchOption label="Option 3" value="3" />
+          </Switch>
+          <button type="button">After</button>
+        </>
+      )
+
+      await user.tab()
+      expect(screen.getByRole('radio', { name: 'Option 2' })).toHaveFocus()
+
+      await user.tab()
+      expect(screen.getByRole('button', { name: 'After' })).toHaveFocus()
+    })
+
+    it('should select an option with the Enter key', async () => {
+      const user = userEvent.setup()
+
+      render(
+        <Switch name="switch-name">
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      screen.getByRole('radio', { name: 'Option 2' }).focus()
+      await user.keyboard('{Enter}')
+
+      expect(screen.getByRole('radio', { name: 'Option 2' })).toBeChecked()
+    })
+  })
+
+  describe('when isFullWidth is set', () => {
+    it('should stretch the options to fill the width', () => {
+      render(
+        <Switch name="switch-name" isFullWidth>
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      expect(screen.getByRole('radiogroup')).toHaveStyle({
+        display: 'flex',
+        width: '100%',
+      })
+    })
+  })
+
+  describe('when the Switch is disabled with a primary option selected', () => {
+    it('should keep the existing greyed out style', () => {
+      render(
+        <Switch name="switch-name" value="1" isDisabled>
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      const option = screen.getByText('Option 1')
+
+      expect(option).toHaveStyleRule(
+        'background-color',
+        color('neutral', '100')
+      )
+      expect(option).not.toHaveStyleRule('opacity', '0.6')
+    })
+  })
+
+  describe('when the Switch is disabled with a status option selected', () => {
+    it('should keep the variant colour of the selected option', () => {
+      render(
+        <Switch name="switch-name" value="1" isDisabled>
+          <SwitchOption
+            label="Option 1"
+            value="1"
+            variant={SWITCH_OPTION_VARIANT.SUCCESS}
+          />
+          <SwitchOption label="Option 2" value="2" />
+        </Switch>
+      )
+
+      const option = screen.getByText('Option 1')
+
+      expect(option).toHaveStyleRule(
+        'background-color',
+        color('success', '800')
+      )
+      expect(option).toHaveStyleRule('opacity', '0.6')
+      expect(screen.getByRole('radio', { name: 'Option 1' })).toBeDisabled()
     })
   })
 })
