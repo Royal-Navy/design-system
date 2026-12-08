@@ -138,28 +138,38 @@ describe('Switch', () => {
     })
   })
 
-  describe.each<[SwitchOptionVariantType, string, string, string]>([
+  describe.each<[SwitchOptionVariantType, string, string, string, string]>([
+    [
+      SWITCH_OPTION_VARIANT.DANGER,
+      color('danger', '700'),
+      color('neutral', 'white'),
+      color('danger', '700'),
+      color('danger', '100'),
+    ],
     [
       SWITCH_OPTION_VARIANT.SUCCESS,
       color('success', '800'),
       color('neutral', 'white'),
       color('success', '800'),
+      color('success', '100'),
     ],
     [
       SWITCH_OPTION_VARIANT.WARNING,
       color('warning', '300'),
       color('warning', '800'),
       color('warning', '800'),
+      color('warning', '100'),
     ],
     [
       SWITCH_OPTION_VARIANT.NEUTRAL,
       color('neutral', '500'),
       color('neutral', 'white'),
       color('neutral', '500'),
+      color('neutral', '100'),
     ],
   ])(
     'when the selected option has the %s variant',
-    (variant, background, text, focus) => {
+    (variant, background, text, focus, halo) => {
       beforeEach(() => {
         wrapper = render(
           <Switch name="switch-name" value="1">
@@ -183,13 +193,51 @@ describe('Switch', () => {
         )
       })
 
+      it('should raise the focused unselected option above the selected option', () => {
+        expect(wrapper.getByText('Option 1')).toHaveStyleRule('z-index', '1')
+        expect(wrapper.getByText('Option 2')).toHaveStyleRule('z-index', '2', {
+          modifier: ':focus-within',
+        })
+      })
+
+      it('should keep the option stacking inside the Switch', () => {
+        expect(wrapper.getByTestId('switch')).toHaveStyleRule('z-index', '0')
+      })
+
       it('should focus the unselected option with the variant colour', () => {
         expect(wrapper.getByText('Option 2')).toHaveStyleRule(
+          '--switch-focus-color',
+          focus
+        )
+        expect(wrapper.getByText('Option 2')).toHaveStyleRule(
+          '--switch-focus-halo-color',
+          halo
+        )
+        expect(wrapper.getByText('Option 2')).toHaveStyleRule(
           'border-color',
-          focus,
+          'var(--switch-focus-color)',
           { modifier: ':focus-within' }
         )
       })
+    }
+  )
+
+  it.each([null, 'unknown'])(
+    'should render a disabled option whose variant is %s',
+    (variant) => {
+      render(
+        <Switch name="switch-name" value="1">
+          <SwitchOption label="Option 1" value="1" />
+          <SwitchOption
+            label="Option 2"
+            value="2"
+            variant={variant as SwitchOptionVariantType}
+            isDisabled
+          />
+        </Switch>
+      )
+
+      expect(screen.getByRole('radio', { name: 'Option 2' })).toBeDisabled()
     }
   )
 

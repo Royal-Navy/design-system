@@ -15,6 +15,7 @@ interface StyledSwitchProps {
 
 export const StyledSwitch = styled.div<StyledSwitchProps>`
   position: relative;
+  z-index: 0;
   font-size: ${fontSize('m')};
 
   ${({ $size }) =>
@@ -40,8 +41,8 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
 
           &:focus-within,
           &:active {
-            box-shadow: 0 0 0 1px ${color('action', '500')},
-              0 0 0 3px ${color('action', '100')};
+            box-shadow: 0 0 0 1px var(--switch-focus-color),
+              0 0 0 3px var(--switch-focus-halo-color);
           }
         }
       }
@@ -94,11 +95,27 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
 
           &:focus-within,
           &:active {
-            z-index: 1;
+            z-index: 2;
             outline: none;
-            border-color: ${color('action', '500')};
-            box-shadow: 0 0 0 2px ${color('action', '500')},
-              0 0 0 5px ${color('action', '100')};
+            border-color: var(--switch-focus-color);
+            box-shadow: 0 0 0 2px var(--switch-focus-color),
+              0 0 0 5px var(--switch-focus-halo-color);
+            clip-path: inset(-5px -2px);
+          }
+
+          &:first-of-type:focus-within,
+          &:first-of-type:active {
+            clip-path: inset(-5px -2px -5px -5px);
+          }
+
+          &:last-of-type:focus-within,
+          &:last-of-type:active {
+            clip-path: inset(-5px -5px -5px -2px);
+          }
+
+          &:only-of-type:focus-within,
+          &:only-of-type:active {
+            clip-path: none;
           }
         }
       }
