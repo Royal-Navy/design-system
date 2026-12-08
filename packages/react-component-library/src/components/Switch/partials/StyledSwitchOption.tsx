@@ -15,7 +15,7 @@ type VariantActiveStyle = {
   color: string
   borderColor: string
   focusBorderColor: string
-  focusBoxShadow: string
+  focusHaloColor: string
 }
 
 const VARIANT_ACTIVE_STYLES: Record<string, VariantActiveStyle> = {
@@ -24,70 +24,49 @@ const VARIANT_ACTIVE_STYLES: Record<string, VariantActiveStyle> = {
     color: color('neutral', 'white'),
     borderColor: color('action', '600'),
     focusBorderColor: color('action', '500'),
-    focusBoxShadow: `0 0 0 2px ${color('action', '500')}, 0 0 0 5px ${color(
-      'action',
-      '100'
-    )}`,
+    focusHaloColor: color('action', '100'),
   },
   [SWITCH_OPTION_VARIANT.SECONDARY]: {
     backgroundColor: color('action', '100'),
     color: color('action', '800'),
     borderColor: color('action', '600'),
     focusBorderColor: color('action', '500'),
-    focusBoxShadow: `0 0 0 2px ${color('action', '500')}, 0 0 0 5px ${color(
-      'action',
-      '100'
-    )}`,
+    focusHaloColor: color('action', '100'),
   },
   [SWITCH_OPTION_VARIANT.TERTIARY]: {
     backgroundColor: color('neutral', 'white'),
     color: color('action', '600'),
     borderColor: color('action', '600'),
     focusBorderColor: color('action', '500'),
-    focusBoxShadow: `0 0 0 2px ${color('action', '500')}, 0 0 0 5px ${color(
-      'action',
-      '100'
-    )}`,
+    focusHaloColor: color('action', '100'),
   },
   [SWITCH_OPTION_VARIANT.DANGER]: {
     backgroundColor: color('danger', '700'),
     color: color('neutral', 'white'),
     borderColor: color('danger', '700'),
     focusBorderColor: color('danger', '700'),
-    focusBoxShadow: `0 0 0 2px ${color('danger', '700')}, 0 0 0 5px ${color(
-      'danger',
-      '100'
-    )}`,
+    focusHaloColor: color('danger', '100'),
   },
   [SWITCH_OPTION_VARIANT.SUCCESS]: {
     backgroundColor: color('success', '800'),
     color: color('neutral', 'white'),
     borderColor: color('success', '800'),
     focusBorderColor: color('success', '800'),
-    focusBoxShadow: `0 0 0 2px ${color('success', '800')}, 0 0 0 5px ${color(
-      'success',
-      '100'
-    )}`,
+    focusHaloColor: color('success', '100'),
   },
   [SWITCH_OPTION_VARIANT.WARNING]: {
     backgroundColor: color('warning', '300'),
     color: color('warning', '800'),
     borderColor: color('warning', '300'),
     focusBorderColor: color('warning', '800'),
-    focusBoxShadow: `0 0 0 2px ${color('warning', '800')}, 0 0 0 5px ${color(
-      'warning',
-      '100'
-    )}`,
+    focusHaloColor: color('warning', '100'),
   },
   [SWITCH_OPTION_VARIANT.NEUTRAL]: {
     backgroundColor: color('neutral', '500'),
     color: color('neutral', 'white'),
     borderColor: color('neutral', '500'),
     focusBorderColor: color('neutral', '500'),
-    focusBoxShadow: `0 0 0 2px ${color('neutral', '500')}, 0 0 0 5px ${color(
-      'neutral',
-      '100'
-    )}`,
+    focusHaloColor: color('neutral', '100'),
   },
 }
 
@@ -106,8 +85,9 @@ function getVariantActiveStyles(
     &:focus-within,
     &:active {
       outline: none;
-      border-color: ${styles.focusBorderColor};
-      box-shadow: ${styles.focusBoxShadow};
+      border-color: var(--switch-focus-color);
+      box-shadow: 0 0 0 2px var(--switch-focus-color),
+        0 0 0 5px var(--switch-focus-halo-color);
     }
   `
 }
@@ -138,6 +118,18 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
   cursor: pointer;
   z-index: 0;
 
+  ${({ $variant }) => {
+    const styles = $variant && VARIANT_ACTIVE_STYLES[$variant]
+
+    return (
+      styles &&
+      css`
+        --switch-focus-color: ${styles.focusBorderColor};
+        --switch-focus-halo-color: ${styles.focusHaloColor};
+      `
+    )
+  }}
+
   &:nth-child(n + 2) {
     margin-left: -1px;
   }
@@ -165,7 +157,7 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
 
   ${({ $isActive, $variant }) => $isActive && getVariantActiveStyles($variant)}
 
-  ${({ $isDisabled, $isActive, $variant = SWITCH_OPTION_VARIANT.PRIMARY }) =>
+  ${({ $isDisabled, $isActive }) =>
     !$isDisabled &&
     !$isActive &&
     css`
@@ -179,8 +171,9 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
       &:active {
         z-index: 1;
         outline: none;
-        border-color: ${VARIANT_ACTIVE_STYLES[$variant].focusBorderColor};
-        box-shadow: ${VARIANT_ACTIVE_STYLES[$variant].focusBoxShadow};
+        border-color: var(--switch-focus-color);
+        box-shadow: 0 0 0 2px var(--switch-focus-color),
+          0 0 0 5px var(--switch-focus-halo-color);
       }
     `}
 

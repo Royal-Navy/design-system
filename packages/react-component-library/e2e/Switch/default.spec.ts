@@ -38,3 +38,23 @@ test.describe('Switch', () => {
     await expect(page.locator(selectors.radio('4'))).toBeChecked()
   })
 })
+
+test.describe('Switch status variant focus', () => {
+  const WARNING_FOCUS_COLOR = /rgb\(140, 79, 23\)/
+
+  ;['small', 'invalid'].forEach((story) => {
+    test(`keeps the variant focus colour when ${story}`, async ({ page }) => {
+      await page.goto(
+        `/iframe.html?id=components-switch--status-variants-${story}&viewMode=story`
+      )
+      await page.waitForSelector(selectors.radio('2'))
+
+      await page.keyboard.press('Tab')
+
+      await expect(page.locator(selectors.option).nth(1)).toHaveCSS(
+        'box-shadow',
+        WARNING_FOCUS_COLOR
+      )
+    })
+  })
+})

@@ -116,6 +116,20 @@ StatusVariants.args = {
   value: '2',
 }
 
+export const StatusVariantsSmall = StatusTemplate.bind({})
+StatusVariantsSmall.args = {
+  name: 'switch-status-variants-small',
+  value: '2',
+  size: COMPONENT_SIZE.SMALL,
+}
+
+export const StatusVariantsInvalid = StatusTemplate.bind({})
+StatusVariantsInvalid.args = {
+  name: 'switch-status-variants-invalid',
+  value: '2',
+  isInvalid: true,
+}
+
 export const StatusVariantsDisabled = StatusTemplate.bind({})
 StatusVariantsDisabled.args = {
   name: 'switch-status-variants-disabled',

@@ -40,8 +40,8 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
 
           &:focus-within,
           &:active {
-            box-shadow: 0 0 0 1px ${color('action', '500')},
-              0 0 0 3px ${color('action', '100')};
+            box-shadow: 0 0 0 1px var(--switch-focus-color),
+              0 0 0 3px var(--switch-focus-halo-color);
           }
         }
       }
@@ -96,9 +96,9 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
           &:active {
             z-index: 1;
             outline: none;
-            border-color: ${color('action', '500')};
-            box-shadow: 0 0 0 2px ${color('action', '500')},
-              0 0 0 5px ${color('action', '100')};
+            border-color: var(--switch-focus-color);
+            box-shadow: 0 0 0 2px var(--switch-focus-color),
+              0 0 0 5px var(--switch-focus-halo-color);
           }
         }
       }
