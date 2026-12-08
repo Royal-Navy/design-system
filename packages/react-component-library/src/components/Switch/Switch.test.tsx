@@ -193,6 +193,17 @@ describe('Switch', () => {
         )
       })
 
+      it('should raise the focused unselected option above the selected option', () => {
+        expect(wrapper.getByText('Option 1')).toHaveStyleRule('z-index', '1')
+        expect(wrapper.getByText('Option 2')).toHaveStyleRule('z-index', '2', {
+          modifier: ':focus-within',
+        })
+      })
+
+      it('should keep the option stacking inside the Switch', () => {
+        expect(wrapper.getByTestId('switch')).toHaveStyleRule('z-index', '0')
+      })
+
       it('should focus the unselected option with the variant colour', () => {
         expect(wrapper.getByText('Option 2')).toHaveStyleRule(
           '--switch-focus-color',

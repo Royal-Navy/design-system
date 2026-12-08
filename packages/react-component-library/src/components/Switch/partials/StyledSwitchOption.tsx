@@ -169,7 +169,7 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
 
       &:focus-within,
       &:active {
-        z-index: 1;
+        z-index: 2;
         outline: none;
         border-color: var(--switch-focus-color);
         box-shadow: 0 0 0 2px var(--switch-focus-color),
