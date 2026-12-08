@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.68.1](https://github.com/Royal-Navy/design-system/compare/4.68.0...4.68.1) (2026-12-08)
+
+### Bug Fixes
+
+- **Switch:** Keep the invalid outline unbroken beside the focused option ([ffcd191](https://github.com/Royal-Navy/design-system/commit/ffcd19164619f195e4b3486e6f9df819424268f3))
+- **Switch:** Keep the variant focus colour when small or invalid ([9ae8d22](https://github.com/Royal-Navy/design-system/commit/9ae8d22ff13abdd6a0acdee2af82ffdd6490aa22))
+- **Switch:** Show the whole focus ring beside the selected option ([c31a686](https://github.com/Royal-Navy/design-system/commit/c31a686e80d88b481de35b6b3f7e626398d1dfc9))
+
 # [4.68.0](https://github.com/Royal-Navy/design-system/compare/4.67.0...4.68.0) (2026-12-08)
 
 ### Features
