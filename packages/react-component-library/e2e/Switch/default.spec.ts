@@ -57,4 +57,30 @@ test.describe('Switch status variant focus', () => {
       )
     })
   })
+
+  test('keeps the invalid outline unbroken beside the focused option', async ({
+    page,
+  }) => {
+    await page.goto(
+      '/iframe.html?id=components-switch--status-variants-invalid&viewMode=story'
+    )
+    await page.waitForSelector(selectors.radio('2'))
+
+    const options = page.locator(selectors.option)
+
+    await page.keyboard.press('Tab')
+    await expect(options.nth(1)).toHaveCSS('clip-path', 'inset(-5px -2px)')
+
+    await page.keyboard.press('ArrowLeft')
+    await expect(options.first()).toHaveCSS(
+      'clip-path',
+      'inset(-5px -2px -5px -5px)'
+    )
+
+    await page.keyboard.press('ArrowLeft')
+    await expect(options.last()).toHaveCSS(
+      'clip-path',
+      'inset(-5px -5px -5px -2px)'
+    )
+  })
 })

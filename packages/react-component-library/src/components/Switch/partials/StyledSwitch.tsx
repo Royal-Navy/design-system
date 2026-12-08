@@ -100,6 +100,22 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
             border-color: var(--switch-focus-color);
             box-shadow: 0 0 0 2px var(--switch-focus-color),
               0 0 0 5px var(--switch-focus-halo-color);
+            clip-path: inset(-5px -2px);
+          }
+
+          &:first-of-type:focus-within,
+          &:first-of-type:active {
+            clip-path: inset(-5px -2px -5px -5px);
+          }
+
+          &:last-of-type:focus-within,
+          &:last-of-type:active {
+            clip-path: inset(-5px -5px -5px -2px);
+          }
+
+          &:only-of-type:focus-within,
+          &:only-of-type:active {
+            clip-path: none;
           }
         }
       }
