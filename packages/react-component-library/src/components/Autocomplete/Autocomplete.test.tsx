@@ -1,12 +1,7 @@
 import { ColorDanger800, TypographyS } from '@royalnavy/design-tokens'
 import React from 'react'
 
-import {
-  fireEvent,
-  render,
-  RenderResult,
-  waitFor,
-} from '@testing-library/react'
+import { fireEvent, render, RenderResult } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { COMPONENT_SIZE } from '../Forms'
@@ -523,18 +518,16 @@ describe('Autocomplete', () => {
     })
 
     describe('when the input is focused and blurred', () => {
-      beforeEach(() => {
-        wrapper.getByTestId('select-input').focus()
-        wrapper.getByTestId('select-input').blur()
+      beforeEach(async () => {
+        await userEvent.tab()
+        await userEvent.tab()
       })
 
       it('still has an error border', () => {
-        waitFor(() => {
-          expect(wrapper.getByTestId('select-outer-wrapper')).toHaveStyleRule(
-            'box-shadow',
-            ERROR_BOX_SHADOW
-          )
-        })
+        expect(wrapper.getByTestId('select-outer-wrapper')).toHaveStyleRule(
+          'box-shadow',
+          ERROR_BOX_SHADOW
+        )
       })
     })
   })
