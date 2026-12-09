@@ -1,4 +1,4 @@
-import React, { isValidElement, useState } from 'react'
+import React, { isValidElement } from 'react'
 import {
   IconInfo,
   IconWarning,
@@ -60,19 +60,18 @@ const getAppearanceIcon = (appearance: Appearance) => {
   return appearanceIconMap[appearance] || appearanceIconMap.info
 }
 
+const formatTime = (dateTime: Date) =>
+  dateTime.toLocaleTimeString('en-GB', {
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: true,
+  })
+
 export const Toast = (props: ToastProps) => {
   const { dateTime, label, appearance = TOAST_APPEARANCE.INFO, ...rest } = props
 
   const { toasts, handlers } = useToaster()
   const { startPause, endPause, updateHeight } = handlers
-
-  const [time] = useState<string>(
-    (dateTime || new Date()).toLocaleTimeString('en-GB', {
-      hour: 'numeric',
-      minute: 'numeric',
-      hour12: true,
-    })
-  )
 
   const titleId = useExternalId('toast-title')
   const descriptionId = useExternalId('toast-description')
@@ -97,6 +96,9 @@ export const Toast = (props: ToastProps) => {
         const { id, height = 0, visible, message, ariaProps } = item
         const toastAppearance = item.appearance ?? appearance
         const toastLabel = item.label ?? label
+        const toastTime = formatTime(
+          item.dateTime ?? dateTime ?? new Date(item.createdAt)
+        )
         const toastTitleId = `${titleId}-${item.id}`
         const toastDescriptionId = `${descriptionId}-${item.id}`
 
@@ -131,7 +133,7 @@ export const Toast = (props: ToastProps) => {
                       {toastLabel}
                     </StyledLabel>
                   )}
-                  <StyledTime>{time}</StyledTime>
+                  <StyledTime>{toastTime}</StyledTime>
                 </StyledTitle>
                 <StyledButton
                   onClick={(_: React.MouseEvent<HTMLButtonElement>) =>

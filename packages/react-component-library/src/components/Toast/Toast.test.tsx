@@ -144,3 +144,44 @@ it('dismisses all toasts when `dismissToast` is called', async () => {
     expect(screen.queryAllByRole('status')).toHaveLength(0)
   })
 })
+
+describe('the time on each toast', () => {
+  const formatTime = (dateTime: Date) =>
+    dateTime.toLocaleTimeString('en-GB', {
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: true,
+    })
+
+  afterEach(() => {
+    jest.useRealTimers()
+  })
+
+  it('shows when the toast was shown, not when `Toast` was rendered', async () => {
+    jest.useFakeTimers({ now: new Date('2020-02-18T09:05:00') })
+    setup()
+
+    jest.setSystemTime(new Date('2020-02-18T14:36:00'))
+    showToast({ label: 'shown-later', message: MESSAGE })
+
+    const toast = await getLastToast('shown-later')
+
+    expect(
+      within(toast!).getByText(formatTime(new Date('2020-02-18T14:36:00')))
+    ).toBeInTheDocument()
+    expect(
+      within(toast!).queryByText(formatTime(new Date('2020-02-18T09:05:00')))
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the `dateTime` passed to `showToast`', async () => {
+    setup()
+
+    const dateTime = new Date('2020-02-18T16:20:00')
+    showToast({ label: 'with-date-time', message: MESSAGE, dateTime })
+
+    const toast = await getLastToast('with-date-time')
+
+    expect(within(toast!).getByText(formatTime(dateTime))).toBeInTheDocument()
+  })
+})
