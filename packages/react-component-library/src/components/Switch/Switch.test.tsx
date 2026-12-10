@@ -370,6 +370,7 @@ describe('Switch', () => {
   })
 
   describe.each<[SwitchOptionVariantType, string]>([
+    [SWITCH_OPTION_VARIANT.DANGER, color('danger', '700')],
     [SWITCH_OPTION_VARIANT.SUCCESS, color('success', '800')],
     [SWITCH_OPTION_VARIANT.WARNING, color('warning', '300')],
     [SWITCH_OPTION_VARIANT.NEUTRAL, color('neutral', '500')],
