@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.68.2](https://github.com/Royal-Navy/design-system/compare/4.68.1...4.68.2) (2026-12-10)
+
+**Note:** Version bump only for package @royalnavy/icon-library
+
 ## [4.68.1](https://github.com/Royal-Navy/design-system/compare/4.68.0...4.68.1) (2026-12-08)
 
 **Note:** Version bump only for package @royalnavy/icon-library

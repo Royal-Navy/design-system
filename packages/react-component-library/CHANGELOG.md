@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.68.2](https://github.com/Royal-Navy/design-system/compare/4.68.1...4.68.2) (2026-12-10)
+
+### Bug Fixes
+
+- **Switch:** Keep the danger colour on a disabled selected option ([d0e2f59](https://github.com/Royal-Navy/design-system/commit/d0e2f59b4471fbb6bbf6e17f8ff500bc4118abea))
+- **Toast:** Show the time each toast was shown ([2751411](https://github.com/Royal-Navy/design-system/commit/2751411d0a627f2ddeab6c19901bdfd93a4d86ba))
+
 ## [4.68.1](https://github.com/Royal-Navy/design-system/compare/4.68.0...4.68.1) (2026-12-08)
 
 ### Bug Fixes
