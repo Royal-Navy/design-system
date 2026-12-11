@@ -176,6 +176,34 @@ describe('DataGrid', () => {
     expect(checkboxes[3]).not.toBeChecked()
   })
 
+  it('describes why a row cannot be selected', async () => {
+    render(
+      <DataGrid
+        data={data}
+        columns={columns}
+        enableRowSelection={(row) => row.original.first !== 'a1'}
+        getRowSelectionDisabledReason={(row) =>
+          row.original.first === 'a1' ? 'Already dispatched' : undefined
+        }
+      />
+    )
+
+    const checkboxes = screen.getAllByRole('checkbox')
+
+    expect(checkboxes[1]).not.toHaveAccessibleDescription()
+    expect(checkboxes[2]).toBeDisabled()
+    expect(checkboxes[2]).toHaveAccessibleDescription('Already dispatched')
+    expect(checkboxes[3]).not.toHaveAccessibleDescription()
+
+    await userEvent.hover(
+      screen.getByTestId('data-grid-row-selection-disabled')
+    )
+
+    expect(await screen.findByTestId('popover-content')).toHaveTextContent(
+      'Already dispatched'
+    )
+  })
+
   it('renders table with row selection and initial selection', async () => {
     render(
       <DataGrid

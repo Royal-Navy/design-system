@@ -353,6 +353,38 @@ RowSelection.parameters = {
   },
 }
 
+export const RowSelectionWithDisabledReason: StoryFn<typeof DataGrid> = (
+  props
+) => {
+  return (
+    <Wrapper>
+      <DataGrid
+        {...props}
+        enableRowSelection={(row) => (row.original as Order).quantity > 20}
+        getRowSelectionDisabledReason={(row) => {
+          const { quantity } = row.original as Order
+
+          if (quantity <= 10) {
+            return 'This order is below the minimum quantity for bulk processing. Raise the quantity above 20 or process it individually from the orders page.'
+          }
+
+          return quantity <= 20
+            ? 'Orders of 20 or fewer cannot be selected'
+            : undefined
+        }}
+      />
+    </Wrapper>
+  )
+}
+
+RowSelectionWithDisabledReason.storyName = 'Row selection with disabled reason'
+RowSelectionWithDisabledReason.args = {
+  columns,
+  data,
+  isFullWidth: true,
+  onSelectedRowsChange: fn(),
+}
+
 export const RowSelectionWithHover: StoryFn<typeof DataGrid> = (props) => {
   return (
     <Wrapper>
