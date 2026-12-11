@@ -18,6 +18,7 @@ export {
 export { StyledHandle } from './StyledHandle'
 
 export { StyledNav } from './StyledNav'
+export { StyledSecondaryNav } from './StyledSecondaryNav'
 
 export { StyledNavItem } from './StyledNavItem'
 export { StyledNavItemIcon } from './StyledNavItemIcon'
