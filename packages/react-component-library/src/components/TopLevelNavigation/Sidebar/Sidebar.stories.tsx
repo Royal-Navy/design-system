@@ -7,6 +7,7 @@ import { spacing } from '@royalnavy/design-tokens'
 import {
   IconFeedback,
   IconGrain,
+  IconHelp,
   IconHome,
   IconLocalShipping,
   IconMessage,
@@ -73,33 +74,47 @@ const StyledHeader = styled.div`
   justify-content: space-between;
 `
 
+const primaryNavItems = [
+  <SidebarNavItem
+    key="dashboard"
+    icon={<IconHome />}
+    link={<Link href="#">Dashboard</Link>}
+  />,
+  <SidebarNavItem
+    key="reports"
+    icon={<IconVerifiedUser />}
+    link={<Link href="#">Reports</Link>}
+  />,
+  <SidebarNavItem
+    key="platforms"
+    icon={<IconLocalShipping />}
+    link={<Link href="#">Platforms</Link>}
+  />,
+  <SidebarNavItem
+    key="data-feed"
+    icon={<IconFeedback />}
+    link={<Link href="#">Data&nbsp;Feed</Link>}
+  />,
+  <SidebarNavItem
+    key="messages"
+    isActive
+    icon={<IconMessage />}
+    link={<Link href="#">Messages</Link>}
+  />,
+]
+
+const settingsNavItem = (
+  <SidebarNavItem
+    key="settings"
+    icon={<IconSettings />}
+    link={<Link href="#">Settings</Link>}
+  />
+)
+
 const SimpleSidebarNav = () => (
   <SidebarNav>
-    <SidebarNavItem
-      icon={<IconHome />}
-      link={<Link href="#">Dashboard</Link>}
-    />
-    <SidebarNavItem
-      icon={<IconVerifiedUser />}
-      link={<Link href="#">Reports</Link>}
-    />
-    <SidebarNavItem
-      icon={<IconLocalShipping />}
-      link={<Link href="#">Platforms</Link>}
-    />
-    <SidebarNavItem
-      icon={<IconFeedback />}
-      link={<Link href="#">Data&nbsp;Feed</Link>}
-    />
-    <SidebarNavItem
-      isActive
-      icon={<IconMessage />}
-      link={<Link href="#">Messages</Link>}
-    />
-    <SidebarNavItem
-      icon={<IconSettings />}
-      link={<Link href="#">Settings</Link>}
-    />
+    {primaryNavItems}
+    {settingsNavItem}
   </SidebarNav>
 )
 
@@ -263,6 +278,37 @@ export const WithUserMenuAdditionalLinks: StoryFn<typeof Sidebar> = (props) => {
 }
 
 WithUserMenuAdditionalLinks.storyName = 'User menu with additional links'
+
+export const WithSecondaryNavigation: StoryFn<typeof Sidebar> = (props) => {
+  const secondaryNav = (
+    <SidebarNav>
+      <SidebarNavItem icon={<IconHelp />} link={<Link href="#">Help</Link>} />
+      {settingsNavItem}
+    </SidebarNav>
+  )
+
+  const user = (
+    <SidebarUser
+      initials="HN"
+      name="Horatio Nelson"
+      userLink={<Link href="#">Profile</Link>}
+      exitLink={<Link href="#">Logout</Link>}
+    />
+  )
+
+  return (
+    <StyledContainer>
+      <SidebarWrapper>
+        <StyledSidebar {...props} secondaryNav={secondaryNav} user={user}>
+          <SidebarNav>{primaryNavItems}</SidebarNav>
+        </StyledSidebar>
+        <ExampleContent />
+      </SidebarWrapper>
+    </StyledContainer>
+  )
+}
+
+WithSecondaryNavigation.storyName = 'Secondary navigation'
 
 const WithNotificationsTemplate: StoryFn<typeof Sidebar> = (props) => {
   const notifications = (

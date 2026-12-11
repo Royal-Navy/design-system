@@ -9,6 +9,7 @@ import {
   StyledHead,
   StyledHeadIcon,
   StyledHeadTitle,
+  StyledSecondaryNav,
   StyledSidebar,
   StyledSidebarOverlay,
 } from './partials'
@@ -16,6 +17,7 @@ import { ComponentWithClass } from '../../../common/ComponentWithClass'
 import { NotificationsProps } from '../NotificationPanel'
 import { ClassificationProps } from '../../ClassificationBar'
 import { SidebarUserProps } from './SidebarUser'
+import { SidebarNavProps } from './SidebarNav'
 
 export interface SidebarProps extends ComponentWithClass {
   /**
@@ -30,6 +32,10 @@ export interface SidebarProps extends ComponentWithClass {
    * Optional JSX to render a user menu.
    */
   user?: React.ReactElement<SidebarUserProps>
+  /**
+   * Optional navigation to pin to the bottom of the component, above the user menu.
+   */
+  secondaryNav?: React.ReactElement<SidebarNavProps>
   /**
    * Toggle whether there are unread notifications.
    */
@@ -54,6 +60,7 @@ export const Sidebar = ({
   title,
   children,
   user,
+  secondaryNav,
   hasUnreadNotification,
   notifications,
   initialIsNotificationsOpen,
@@ -106,6 +113,12 @@ export const Sidebar = ({
             notifications={notifications}
             hasUnreadNotification={hasUnreadNotification}
           />
+        )}
+
+        {secondaryNav && (
+          <StyledSecondaryNav data-testid="sidebar-secondary-nav">
+            {secondaryNav}
+          </StyledSecondaryNav>
         )}
 
         {user}
