@@ -27,6 +27,10 @@ export interface FloatingBoxBaseProps
   children?: React.ReactElement
   isVisible?: boolean
   placement?: Placement
+  /**
+   * Minimum distance in pixels between the arrow and the box's corners.
+   */
+  arrowPadding?: number
 }
 
 export interface FloatingBoxWithExternalTargetProps
@@ -75,6 +79,7 @@ export const FloatingBox = forwardRef<HTMLDivElement, FloatingBoxProps>(
       placement = 'auto',
       role = 'dialog',
       targetRef,
+      arrowPadding,
       ...rest
     },
     ref
@@ -87,7 +92,7 @@ export const FloatingBox = forwardRef<HTMLDivElement, FloatingBoxProps>(
       arrowElementRef,
       styles,
       attributes,
-    } = useFloatingElement(placement, undefined, targetElement)
+    } = useFloatingElement(placement, undefined, targetElement, arrowPadding)
 
     const mergedTargetRef = useMemo(
       () => mergeRefs([targetElementRef, targetRef]),

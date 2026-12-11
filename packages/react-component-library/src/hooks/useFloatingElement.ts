@@ -7,7 +7,8 @@ import { useStatefulRef } from './useStatefulRef'
 export const useFloatingElement = (
   placement: Placement = 'bottom',
   strategy: PositioningStrategy = 'fixed',
-  externalTargetElement: Element | VirtualElement | null = null
+  externalTargetElement: Element | VirtualElement | null = null,
+  arrowPadding = 20
 ): {
   targetElementRef: Dispatch<SetStateAction<Element | null>>
   floatingElement: HTMLElement | null
@@ -30,7 +31,7 @@ export const useFloatingElement = (
           name: 'arrow',
           options: {
             element: arrowElement,
-            padding: 20,
+            padding: arrowPadding,
           },
         },
       ],

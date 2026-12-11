@@ -22,7 +22,7 @@ import {
 import { type OnChangeEventType } from '../Pagination'
 import { type ComponentWithClass } from '../../common/ComponentWithClass'
 import { useDataGridState } from './useDataGridState'
-import { getColumns } from './getColumns'
+import { getColumns, type GetRowSelectionDisabledReason } from './getColumns'
 import {
   DATA_GRID_PAGINATION_VARIANT,
   type DataGridPaginationVariant,
@@ -184,6 +184,11 @@ export interface DataGridBaseProps<T extends object>
    * Icon shown above the empty state message.
    */
   emptyStateIcon?: React.ReactNode
+  /**
+   * Returns why a row cannot be selected, shown when hovering its disabled
+   * checkbox. Use with a function `enableRowSelection` to disable rows.
+   */
+  getRowSelectionDisabledReason?: GetRowSelectionDisabledReason<T>
 }
 
 export interface DataGridPropsWithExternalSorting<T extends object>
@@ -345,6 +350,7 @@ export const DataGrid = <T extends object>(props: DataGridProps<T>) => {
     compact,
     emptyStateMessage,
     emptyStateIcon,
+    getRowSelectionDisabledReason,
     ...rest
   } = props
 
@@ -432,7 +438,8 @@ export const DataGrid = <T extends object>(props: DataGridProps<T>) => {
       columns,
       !!enableRowSelection,
       hideCheckboxes,
-      hasSubRows
+      hasSubRows,
+      getRowSelectionDisabledReason
     ),
     state: {
       sorting: externalSorting ?? internalSorting,
