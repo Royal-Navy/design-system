@@ -523,6 +523,113 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('when composed with a secondary nav and a user', () => {
+    let onItemClick: jest.Mock
+
+    beforeEach(() => {
+      onItemClick = jest.fn()
+
+      const SidebarWithToggle = () => {
+        const { setIsOpen } = useSidebar()
+
+        return (
+          <>
+            <Sidebar
+              secondaryNav={
+                <SidebarNav onItemClick={onItemClick}>
+                  <SidebarNavItem
+                    icon={<IconHelp />}
+                    link={<Link href="/help">Help</Link>}
+                  />
+                </SidebarNav>
+              }
+              user={user}
+            >
+              <SidebarNav>
+                <SidebarNavItem
+                  icon={<IconHome />}
+                  link={<Link href="/dashboard">Dashboard</Link>}
+                />
+              </SidebarNav>
+            </Sidebar>
+            <button type="button" onClick={() => setIsOpen(true)}>
+              Open
+            </button>
+          </>
+        )
+      }
+
+      wrapper = render(
+        <SidebarWrapper>
+          <SidebarWithToggle />
+        </SidebarWrapper>
+      )
+    })
+
+    it('renders the secondary nav between the primary nav and the user', () => {
+      const [primaryNav, secondaryNav] = wrapper.getAllByTestId('sidebar-nav')
+      const secondaryNavWrapper = wrapper.getByTestId('sidebar-secondary-nav')
+
+      expect(secondaryNavWrapper).toContainElement(secondaryNav)
+      expect(secondaryNavWrapper.previousElementSibling).toBe(primaryNav)
+      expect(secondaryNavWrapper.nextElementSibling).toBe(
+        wrapper.getByTestId('sidebar-user-closed-children')
+      )
+    })
+
+    describe('and the sidebar is expanded and a secondary nav item is clicked', () => {
+      beforeEach(() => {
+        fireEvent.click(wrapper.getByText('Open'))
+        fireEvent.click(wrapper.getByText('Help'))
+      })
+
+      it('calls the `onItemClick` handler', () => {
+        expect(onItemClick).toHaveBeenCalledTimes(1)
+      })
+
+      it('collapses the sidebar', async () => {
+        await waitFor(() => {
+          expect(
+            wrapper.queryAllByTestId('sidebar-nav-item-text')
+          ).toHaveLength(0)
+        })
+      })
+    })
+  })
+
+  describe('when composed with a secondary nav and notifications', () => {
+    beforeEach(() => {
+      wrapper = render(
+        <SidebarWrapper>
+          <Sidebar
+            notifications={notifications}
+            secondaryNav={
+              <SidebarNav>
+                <SidebarNavItem
+                  icon={<IconHelp />}
+                  link={<Link href="/help">Help</Link>}
+                />
+              </SidebarNav>
+            }
+          >
+            <SidebarNav>
+              <SidebarNavItem
+                icon={<IconHome />}
+                link={<Link href="/dashboard">Dashboard</Link>}
+              />
+            </SidebarNav>
+          </Sidebar>
+        </SidebarWrapper>
+      )
+    })
+
+    it('renders the notifications directly above the secondary nav', () => {
+      expect(
+        wrapper.getByTestId('sidebar-secondary-nav').previousElementSibling
+      ).toContainElement(wrapper.getByTestId('notification-button'))
+    })
+  })
+
   describe('when composed with notifications and the `hasUnreadNotification` prop is not set', () => {
     beforeEach(() => {
       wrapper = render(
