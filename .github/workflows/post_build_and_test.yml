@@ -60,3 +60,5 @@ jobs:
         with:
           GITHUB_TOKEN: ${{ secrets.MERGE_BOT }}
           PRESET: DEPENDABOT_MINOR
+          # Squash merges are disabled on this repo
+          MERGE_METHOD: MERGE
