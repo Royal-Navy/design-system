@@ -566,6 +566,12 @@ describe('Sidebar', () => {
       )
     })
 
+    it('labels the secondary nav landmark', () => {
+      expect(
+        wrapper.getByRole('navigation', { name: 'Secondary' })
+      ).toBeInTheDocument()
+    })
+
     it('renders the secondary nav between the primary nav and the user', () => {
       const [primaryNav, secondaryNav] = wrapper.getAllByTestId('sidebar-nav')
       const secondaryNavWrapper = wrapper.getByTestId('sidebar-secondary-nav')

@@ -34,6 +34,7 @@ export interface SidebarProps extends ComponentWithClass {
   user?: React.ReactElement<SidebarUserProps>
   /**
    * Optional navigation to pin to the bottom of the component, above the user menu.
+   * Labelled "Secondary" for assistive technology unless it has its own `aria-label`.
    */
   secondaryNav?: React.ReactElement<SidebarNavProps>
   /**
@@ -117,7 +118,9 @@ export const Sidebar = ({
 
         {secondaryNav && (
           <StyledSecondaryNav data-testid="sidebar-secondary-nav">
-            {secondaryNav}
+            {React.cloneElement(secondaryNav, {
+              'aria-label': secondaryNav.props['aria-label'] ?? 'Secondary',
+            })}
           </StyledSecondaryNav>
         )}
 
