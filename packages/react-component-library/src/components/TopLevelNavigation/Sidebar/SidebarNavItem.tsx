@@ -37,6 +37,7 @@ export const SidebarNavItem = ({
   const nodeRef = useRef(null)
 
   const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+    linkElement.props.onClick?.(e)
     onClick?.(e)
     setHasMouseOver(false)
   }
