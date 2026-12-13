@@ -6,6 +6,8 @@ import * as spacingTokens from './tokens/light/spacing.json'
 import * as typographyTokens from './tokens/light/typography.json'
 import * as zindexTokens from './tokens/light/zindex.json'
 
+// Only used via typeof, so the token shapes are inlined into the published types
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const tokens = {
   animationTokens,
   breakpointsTokens,
