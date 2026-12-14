@@ -44,6 +44,8 @@ updates:
           - 'minor'
           - 'patch'
     open-pull-requests-limit: 3
+    cooldown:
+      default-days: 1
     commit-message:
       prefix: 'chore(Security)'
     rebase-strategy: 'auto'
