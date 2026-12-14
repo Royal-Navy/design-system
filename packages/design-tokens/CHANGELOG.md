@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.69.1](https://github.com/Royal-Navy/design-system/compare/4.69.0...4.69.1) (2026-12-14)
+
+### Bug Fixes
+
+- **ESLint:** Migrate to flat config for ESLint 10 ([23eccf4](https://github.com/Royal-Navy/design-system/commit/23eccf4ee50fe85b9f131f906571335a73af3cbc))
+
 # [4.69.0](https://github.com/Royal-Navy/design-system/compare/4.68.2...4.69.0) (2026-12-14)
 
 **Note:** Version bump only for package @royalnavy/design-tokens
