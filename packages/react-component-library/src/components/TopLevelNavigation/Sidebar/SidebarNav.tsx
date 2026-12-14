@@ -7,6 +7,10 @@ import { SidebarNavItem, SidebarNavItemProps } from './SidebarNavItem'
 
 export interface SidebarNavProps extends Nav<NavItem> {
   /**
+   * Optional accessible name for the navigation landmark.
+   */
+  'aria-label'?: string
+  /**
    * Optional handler invoked when `onBlur` event is emitted.
    */
   onBlur?: (e: React.FocusEvent<HTMLElement>) => void
