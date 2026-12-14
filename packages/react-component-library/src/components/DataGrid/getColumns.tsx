@@ -3,16 +3,81 @@ import {
   IconKeyboardArrowDown,
   IconKeyboardArrowRight,
 } from '@royalnavy/icon-library'
-import { type ColumnDef } from '@tanstack/react-table'
+import { type ColumnDef, type Row } from '@tanstack/react-table'
 
 import { IndeterminateCheckbox } from '../Checkbox'
-import { StyledExpandButton, StyledControlCell } from './partials'
+import { Popover } from '../Popover'
+import { useExternalId } from '../../hooks/useExternalId'
+import { StyledVisuallyHiddenText } from '../../styled-components/partials/StyledVisuallyHiddenText'
+import {
+  StyledExpandButton,
+  StyledControlCell,
+  StyledDisabledReason,
+  StyledDisabledReasonTarget,
+  StyledDisabledReasonWrapper,
+} from './partials'
+
+export type GetRowSelectionDisabledReason<T> = (
+  row: Row<T>
+) => string | undefined
+
+const RowCheckbox = <T,>({
+  row,
+  getRowSelectionDisabledReason,
+}: {
+  row: Row<T>
+  getRowSelectionDisabledReason?: GetRowSelectionDisabledReason<T>
+}) => {
+  const canSelect = row.getCanSelect()
+  const disabledReason = canSelect
+    ? undefined
+    : getRowSelectionDisabledReason?.(row)
+  const disabledReasonId = useExternalId('row-selection-disabled-reason')
+
+  const checkbox = (
+    <IndeterminateCheckbox
+      checked={row.getIsSelected()}
+      disabled={!canSelect}
+      indeterminate={row.getIsSomeSelected()}
+      onChange={row.getToggleSelectedHandler()}
+      aria-labelledby={row.id}
+      aria-describedby={disabledReason ? disabledReasonId : undefined}
+    />
+  )
+
+  if (!disabledReason) {
+    return checkbox
+  }
+
+  return (
+    <>
+      <StyledDisabledReasonWrapper>
+        <Popover
+          arrowPadding={4}
+          closeDelay={0}
+          content={
+            <StyledDisabledReason>{disabledReason}</StyledDisabledReason>
+          }
+        >
+          {/* Disabled inputs don't fire mouse events, so the wrapper does */}
+          <StyledDisabledReasonTarget data-testid="data-grid-row-selection-disabled">
+            {checkbox}
+          </StyledDisabledReasonTarget>
+        </Popover>
+      </StyledDisabledReasonWrapper>
+      <StyledVisuallyHiddenText id={disabledReasonId}>
+        {disabledReason}
+      </StyledVisuallyHiddenText>
+    </>
+  )
+}
 
 export function getColumns<T>(
   columns: ColumnDef<T>[],
   enableRowSelection?: boolean,
   hideCheckboxes?: boolean,
-  hasSubRows?: boolean
+  hasSubRows?: boolean,
+  getRowSelectionDisabledReason?: GetRowSelectionDisabledReason<T>
 ): ColumnDef<T>[] | undefined {
   if ((!enableRowSelection || hideCheckboxes) && !hasSubRows) {
     return columns
@@ -66,47 +131,37 @@ export function getColumns<T>(
         </>
       )
     },
-    cell: ({
-      row: {
-        getIsSelected,
-        getCanSelect,
-        getIsSomeSelected,
-        getToggleSelectedHandler,
-        getToggleExpandedHandler,
-        getIsExpanded,
-        getCanExpand,
-        id,
-        depth,
-      },
-    }) => (
-      <StyledControlCell $depth={depth}>
-        {showCheckboxes && (
-          <IndeterminateCheckbox
-            checked={getIsSelected()}
-            disabled={!getCanSelect()}
-            indeterminate={getIsSomeSelected()}
-            onChange={getToggleSelectedHandler()}
-            aria-labelledby={id}
-          />
-        )}
-        {getCanExpand() && (
-          <StyledExpandButton
-            onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-              e.stopPropagation()
-              getToggleExpandedHandler()()
-            }}
-            aria-expanded={getIsExpanded()}
-            aria-label="Expand / collapse row"
-          >
-            {getIsExpanded() ? (
-              <IconKeyboardArrowDown />
-            ) : (
-              <IconKeyboardArrowRight />
-            )}
-          </StyledExpandButton>
-        )}
-      </StyledControlCell>
-    ),
+    cell: ({ row }) => {
+      const { getToggleExpandedHandler, getIsExpanded, getCanExpand, depth } =
+        row
+
+      return (
+        <StyledControlCell $depth={depth}>
+          {showCheckboxes && (
+            <RowCheckbox
+              row={row}
+              getRowSelectionDisabledReason={getRowSelectionDisabledReason}
+            />
+          )}
+          {getCanExpand() && (
+            <StyledExpandButton
+              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                e.stopPropagation()
+                getToggleExpandedHandler()()
+              }}
+              aria-expanded={getIsExpanded()}
+              aria-label="Expand / collapse row"
+            >
+              {getIsExpanded() ? (
+                <IconKeyboardArrowDown />
+              ) : (
+                <IconKeyboardArrowRight />
+              )}
+            </StyledExpandButton>
+          )}
+        </StyledControlCell>
+      )
+    },
   }
 
   return [rowSelectExpandColumn, ...columns]
