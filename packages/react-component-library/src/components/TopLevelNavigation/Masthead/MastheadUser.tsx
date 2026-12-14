@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import React, { ReactElement } from 'react'
 
 import { Avatar, AVATAR_VARIANT } from '../../Avatar'

@@ -34,11 +34,11 @@
     "types": "tsc --emitDeclarationOnly --declarationMap --declaration --noEmit false --allowJs false --outDir dist/types",
     "prepack": "pnpm run build",
     "test": "jest",
-    "lint": "eslint src --ext .js --ext .jsx --ext .ts --ext .tsx --ext .json --resolve-plugins-relative-to ../eslint-config-react"
+    "lint": "eslint src"
   },
   "lint-staged": {
     "*.@(js|jsx|ts|tsx)": [
-      "eslint --ext .js --ext .jsx --ext .ts --ext .tsx --ext .json --resolve-plugins-relative-to ../eslint-config-react",
+      "eslint",
       "prettier --write"
     ]
   },
