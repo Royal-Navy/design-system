@@ -49,6 +49,7 @@ const config: PlaywrightTestConfig = {
   webServer: process.env.CI
     ? {
         command:
+          process.env.E2E_WEBSERVER_COMMAND ??
           'pnpm exec -- http-server .static_storybook --port 6006 --silent',
         url: 'http://localhost:6006',
       }
