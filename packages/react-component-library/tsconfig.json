@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "noImplicitAny": false,
-    "preserveSymlinks": true,
     "allowSyntheticDefaultImports": true,
     "declaration": true,
     "declarationMap": true,
@@ -12,7 +11,7 @@
     "jsx": "preserve",
     "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "outDir": "dist/types",
     "rootDir": ".",
     "skipLibCheck": true,

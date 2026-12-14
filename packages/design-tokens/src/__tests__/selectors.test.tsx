@@ -34,7 +34,7 @@ describe('mediaQuery / mq', () => {
     it('throws an error', () => {
       expect(() => {
         // @ts-ignore
-        // eslint-disable-next-line no-unused-expressions
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
         mq({ gte: 'foo', lt: 'bar' })`
           background-color: white;
         `
