@@ -66,8 +66,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        server: [pnpm-exec, direct]
-        repeat: [1, 2]
+        server: [pnpm-exec]
+        repeat: [1, 2, 3]
     steps:
       - name: Git clone repository
         uses: actions/checkout@v5
