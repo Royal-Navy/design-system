@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.69.0](https://github.com/Royal-Navy/design-system/compare/4.68.2...4.69.0) (2026-12-14)
+
+### Bug Fixes
+
+- **Checkbox:** Show not-allowed cursor on disabled IndeterminateCheckbox ([c629770](https://github.com/Royal-Navy/design-system/commit/c629770f69f3ea7227b480229ec3f843e2702bb1))
+- **FloatingBox:** Centre left and right placed arrows on their target ([0d8a95d](https://github.com/Royal-Navy/design-system/commit/0d8a95d85f2d3da0f2a54c777257c9abd597752f))
+- **Sidebar:** Keep a nav item link's own onClick handler ([04cff91](https://github.com/Royal-Navy/design-system/commit/04cff9197d7cc4c03b0baf863c71e5f7bcf56d7f))
+- **Sidebar:** Label the secondary nav landmark ([821e506](https://github.com/Royal-Navy/design-system/commit/821e50601248d0289ef773c9ae75dd6cf453b582))
+
+### Features
+
+- **DataGrid:** Show why a row cannot be selected ([e040ecc](https://github.com/Royal-Navy/design-system/commit/e040ecce3b50e61eaa39f81745089ca4eef3b2bf))
+- **Sidebar:** Add secondary navigation pinned above the user ([f8652ff](https://github.com/Royal-Navy/design-system/commit/f8652ff530fdabe236d99df7fa08224f7bf2a725))
+
 ## [4.68.2](https://github.com/Royal-Navy/design-system/compare/4.68.1...4.68.2) (2026-12-10)
 
 ### Bug Fixes

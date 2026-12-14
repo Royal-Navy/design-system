@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.69.0](https://github.com/Royal-Navy/design-system/compare/4.68.2...4.69.0) (2026-12-14)
+
+**Note:** Version bump only for package @royalnavy/eslint-config-react
+
 ## [4.68.2](https://github.com/Royal-Navy/design-system/compare/4.68.1...4.68.2) (2026-12-10)
 
 **Note:** Version bump only for package @royalnavy/eslint-config-react
