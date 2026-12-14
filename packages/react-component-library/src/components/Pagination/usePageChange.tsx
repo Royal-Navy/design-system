@@ -1,4 +1,3 @@
-/* eslint-disable no-shadow */
 import React, { useCallback, useEffect, useState } from 'react'
 
 import { OnChangeEventType } from '.'

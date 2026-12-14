@@ -37,7 +37,7 @@
     "build:es": "BABEL_ENV=es babel src --out-dir \"dist/es\" --extensions \".ts,.tsx\" && echo '{\"type\":\"module\",\"sideEffects\":false}' > dist/es/package.json",
     "build:cjs:dev": "BABEL_ENV=cjs RNDS_LOG_LEVEL=debug webpack --config=webpack/dev.js",
     "chromatic": "chromatic --build-script-name storybook:static",
-    "lint": "eslint src e2e --ext .js --ext .jsx --ext .ts --ext .tsx --max-warnings 0 --resolve-plugins-relative-to ../eslint-config-react --ignore-pattern \"*.d.ts\"",
+    "lint": "eslint src e2e --max-warnings 0",
     "prepack": "pnpm run build",
     "storybook": "BABEL_ENV=es RNDS_LOG_LEVEL=debug storybook dev -p 6006",
     "storybook:static": "BABEL_ENV=es storybook build -c .storybook -o .static_storybook --webpack-stats-json",
@@ -57,7 +57,7 @@
   },
   "lint-staged": {
     "*.@(js|jsx|ts|tsx)": [
-      "eslint --ext .js --ext .jsx --ext .ts --ext .tsx --max-warnings 1 --resolve-plugins-relative-to ../eslint-config-react --ignore-pattern \"*.d.ts\"",
+      "eslint --max-warnings 1",
       "prettier --write"
     ]
   },
@@ -118,10 +118,11 @@
     "clean-webpack-plugin": "^4.0.0",
     "concurrently": "^7.3.0",
     "csstype": "^3.1.3",
-    "eslint": "^8.2.0",
-    "eslint-plugin-playwright": "^0.12.0",
+    "eslint": "^10.0.0",
+    "eslint-plugin-playwright": "^2.12.2",
     "eslint-plugin-storybook": "^10.6.10",
     "formik": "^2.2.9",
+    "globals": "^17.15.0",
     "hex-rgb": "^5.0.0",
     "html-webpack-plugin": "^5.2.0",
     "http-server": "^14.1.1",

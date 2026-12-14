@@ -24,12 +24,10 @@ pnpm add @royalnavy/eslint-config-react
 
 In the root of your project create the following files:
 
-_.eslintrc.js_
+_eslint.config.js_
 
 ```js
-module.exports = {
-  extends: ['@royalnavy/eslint-config-react'],
-}
+module.exports = require('@royalnavy/eslint-config-react')
 ```
 
 _.prettier.config.js_
