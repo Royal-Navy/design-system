@@ -832,4 +832,41 @@ describe('Sidebar', () => {
       )
     })
   })
+
+  describe('when a nav item link is a button with its own `onClick`', () => {
+    let onButtonClick: jest.Mock
+    let onItemClick: jest.Mock
+
+    beforeEach(() => {
+      onButtonClick = jest.fn()
+      onItemClick = jest.fn()
+
+      wrapper = render(
+        <SidebarWrapper>
+          <Sidebar>
+            <SidebarNav onItemClick={onItemClick}>
+              <SidebarNavItem
+                icon={<IconHelp />}
+                link={
+                  <button type="button" onClick={onButtonClick}>
+                    Support
+                  </button>
+                }
+              />
+            </SidebarNav>
+          </Sidebar>
+        </SidebarWrapper>
+      )
+
+      fireEvent.click(wrapper.getByRole('button', { name: 'Support' }))
+    })
+
+    it('calls the button `onClick` handler', () => {
+      expect(onButtonClick).toHaveBeenCalledTimes(1)
+    })
+
+    it('still calls the nav `onItemClick` handler', () => {
+      expect(onItemClick).toHaveBeenCalledTimes(1)
+    })
+  })
 })

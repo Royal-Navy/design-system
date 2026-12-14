@@ -17,6 +17,15 @@ export const StyledNavItem = styled.div<StyledNavItemProps>`
     width: 100%;
   }
 
+  > button:first-child {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
   ${({ $isActive }) =>
     $isActive &&
     css`
