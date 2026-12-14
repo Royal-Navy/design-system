@@ -5,7 +5,7 @@ import { ColorNeutral200, TypographyBase } from '@royalnavy/design-tokens'
 import { render, RenderResult } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import { Checkbox } from '.'
+import { Checkbox, IndeterminateCheckbox } from '.'
 import { CHECKBOX_RADIO_VARIANT } from '../CheckboxRadioBase'
 import { FieldProps } from '../../common/FieldProps'
 import { COMPONENT_SIZE } from '../Forms'
@@ -348,6 +348,23 @@ describe('Checkbox', () => {
       expect(checkbox.getByTestId('checkbox-input')).toHaveAttribute(
         'id',
         initialId
+      )
+    })
+  })
+
+  describe('when an `IndeterminateCheckbox` is disabled', () => {
+    beforeEach(() => {
+      checkbox = render(<IndeterminateCheckbox disabled />)
+    })
+
+    it('disables the input', () => {
+      expect(checkbox.getByTestId('checkbox-input')).toBeDisabled()
+    })
+
+    it('shows the not-allowed cursor', () => {
+      expect(checkbox.getByTestId('checkbox')).toHaveStyleRule(
+        'cursor',
+        'not-allowed'
       )
     })
   })

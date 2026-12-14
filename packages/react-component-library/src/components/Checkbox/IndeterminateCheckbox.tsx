@@ -5,6 +5,7 @@ import { CHECKBOX_RADIO_VARIANT } from '../CheckboxRadioBase'
 
 export const IndeterminateCheckbox = ({
   indeterminate,
+  disabled,
   ...rest
 }: { indeterminate?: boolean } & Omit<HTMLProps<HTMLInputElement>, 'size'>) => {
   const ref = useRef<HTMLInputElement>(null!)
@@ -19,6 +20,7 @@ export const IndeterminateCheckbox = ({
     <Checkbox
       ref={ref}
       variant={CHECKBOX_RADIO_VARIANT.NO_CONTAINER}
+      isDisabled={disabled}
       {...rest}
     />
   )
