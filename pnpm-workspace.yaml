@@ -1,2 +1,15 @@
 packages:
   - 'packages/*'
+
+linkWorkspacePackages: true
+
+overrides:
+  '@swc/core': ^1.15.0
+
+# CI installs with --ignore-scripts; none of these are needed
+allowBuilds:
+  '@swc/core': false
+  core-js: false
+  esbuild: false
+  nx: false
+  unrs-resolver: false
