@@ -3,13 +3,7 @@ import React, { useEffect, useRef } from 'react'
 import { VirtualElement } from '@popperjs/core'
 import { useOpenClose } from './useOpenClose'
 import { useFloatingElement } from './useFloatingElement'
-
-export const CLICK_BUTTON = {
-  LEFT: 'left',
-  RIGHT: 'right',
-} as const
-
-export type ClickType = (typeof CLICK_BUTTON)[keyof typeof CLICK_BUTTON]
+import { ClickType } from './constants'
 
 interface UseClickMenuParams {
   attachedToRef: React.RefObject<HTMLElement>

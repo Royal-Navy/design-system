@@ -7,7 +7,7 @@ import { IconEdit, IconDelete, IconAdd } from '@royalnavy/icon-library'
 
 import { ContextMenu, ContextMenuItem, ContextMenuDivider } from '.'
 import { Link } from '../Link'
-import { CLICK_BUTTON } from '../../hooks/useClickMenu'
+import { CLICK_BUTTON } from '../../hooks/constants'
 
 export default {
   component: ContextMenu,
