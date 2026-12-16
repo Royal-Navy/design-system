@@ -24,13 +24,7 @@ import { StyledDescription } from './partials/StyledDescription'
 import { useExternalId } from '../../hooks/useExternalId'
 import { ComponentWithClass } from '../../common/ComponentWithClass'
 import { ValueOf } from '../../helpers'
-
-export const TOAST_APPEARANCE = {
-  SUCCESS: 'success',
-  ERROR: 'error',
-  WARNING: 'warning',
-  INFO: 'info',
-} as const
+import { TOAST_APPEARANCE } from './constants'
 
 export type Appearance = ValueOf<typeof TOAST_APPEARANCE>
 
