@@ -327,8 +327,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0
       uuid:
-        specifier: ^8.3.2
-        version: 8.3.2
+        specifier: ^14.0.0
+        version: 14.0.3
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.10.0
@@ -441,9 +441,6 @@ importers:
       '@types/testing-library__react':
         specifier: ^10.0.1
         version: 10.2.0(@testing-library/dom@10.4.0)(@types/react-dom@18.3.1)(@types/react@18.3.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@types/uuid':
-        specifier: ^8.0.0
-        version: 8.3.4
       '@welldone-software/why-did-you-render':
         specifier: ^7.0.1
         version: 7.0.1(react@18.3.1)
@@ -4681,12 +4678,6 @@ packages:
     resolution:
       {
         integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==,
-      }
-
-  '@types/uuid@8.3.4':
-    resolution:
-      {
-        integrity: sha512-c/I8ZRb51j+pYGAu5CrFMRxqZ2ke4y2grEBO5AUjgSkSk+qT2Ea+OdWElz/OiMf5MNpn2b17kuVBwZLQJXzihw==,
       }
 
   '@types/wait-on@5.3.4':
@@ -14184,6 +14175,13 @@ packages:
         integrity: sha512-Z0DbgELS9/L/75wZbro8xAnT50pBVFQZ+hUEueGDU5FN51YSCYM+jdxsfCiHjwNP/4LCDD0i/graKpeBnOXKRA==,
       }
 
+  uuid@14.0.3:
+    resolution:
+      {
+        integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==,
+      }
+    hasBin: true
+
   uuid@8.3.2:
     resolution:
       {
@@ -17918,8 +17916,6 @@ snapshots:
       - react-dom
 
   '@types/tough-cookie@4.0.5': {}
-
-  '@types/uuid@8.3.4': {}
 
   '@types/wait-on@5.3.4':
     dependencies:
@@ -24675,6 +24671,8 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   utila@0.4.0: {}
+
+  uuid@14.0.3: {}
 
   uuid@8.3.2: {}
 
