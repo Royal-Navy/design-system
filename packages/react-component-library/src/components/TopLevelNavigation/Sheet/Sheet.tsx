@@ -1,8 +1,8 @@
 'use client'
 
 import React from 'react'
-import { Placement } from '@popperjs/core'
 
+import type { Placement } from '../../../hooks/useFloatingElement'
 import {
   FLOATING_BOX_PLACEMENT,
   FloatingBox,

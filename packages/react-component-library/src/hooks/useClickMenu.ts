@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react'
 
-import { VirtualElement } from '@popperjs/core'
+import type { VirtualElement } from '@floating-ui/react-dom'
 import { useOpenClose } from './useOpenClose'
 import { useFloatingElement } from './useFloatingElement'
 import { ClickType } from './constants'
@@ -93,7 +93,7 @@ export const useClickMenu = ({
     setClientPosition(e)
     setOpen(true)
 
-    forceUpdate?.()
+    forceUpdate()
     onShow?.(e)
   }
 

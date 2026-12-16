@@ -1,7 +1,7 @@
 'use client'
 
 import React, { forwardRef, useMemo, useRef } from 'react'
-import { BasePlacement, Placement, VariationPlacement } from '@popperjs/core'
+import type { Side } from '@floating-ui/react-dom'
 import { Transition } from 'react-transition-group'
 
 import { mergeRefs } from '../../helpers'
@@ -12,7 +12,10 @@ import { PositionType } from '../../common/Position'
 import { StyledFloatingBox } from './partials/StyledFloatingBox'
 import { StyledTarget } from './partials/StyledTarget'
 import { StyledArrow } from './partials/StyledArrow'
-import { useFloatingElement } from '../../hooks/useFloatingElement'
+import {
+  useFloatingElement,
+  type Placement,
+} from '../../hooks/useFloatingElement'
 import { FLOATING_BOX_SCHEME } from './constants'
 import { useExternalId } from '../../hooks/useExternalId'
 
@@ -101,13 +104,10 @@ export const FloatingBox = forwardRef<HTMLDivElement, FloatingBoxProps>(
       [targetElementRef, targetRef]
     )
 
-    const calculatedPlacement = attributes?.popper?.[
-      'data-popper-placement'
-    ] as BasePlacement | VariationPlacement | undefined
-
-    const basePlacement = calculatedPlacement?.split('-', 1)?.[0] as
-      | BasePlacement
-      | undefined
+    const basePlacement = attributes.popper?.['data-popper-placement']?.split(
+      '-',
+      1
+    )[0] as Side | undefined
 
     // Set `floatingBoxRest` to replicate what is happening in React 19 because
     // `ref` is a prop leading to the merged refs being overwritten with

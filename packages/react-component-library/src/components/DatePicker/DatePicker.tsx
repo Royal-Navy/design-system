@@ -1,10 +1,10 @@
 'use client'
 
 import { DayPickerProps } from 'react-day-picker'
-import { Placement } from '@popperjs/core'
 import React, { useRef } from 'react'
 
 import { DATE_FORMAT } from '../../constants'
+import type { Placement } from '../../hooks/useFloatingElement'
 import { DATE_VALIDITY } from './constants'
 import { DatePickerProvider } from './useDatePickerContext'
 import { FloatingCalendar } from './FloatingCalendar'
