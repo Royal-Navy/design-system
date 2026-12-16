@@ -8,18 +8,18 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: pnpm/action-setup@v6
+    - uses: pnpm/action-setup@v6.1.1
       with:
         run_install: false
         standalone: true
 
-    - uses: actions/setup-node@v5
+    - uses: actions/setup-node@v7.2.0
       with:
         node-version-file: .nvmrc
         cache: pnpm
 
     - name: Cache Node modules
-      uses: actions/cache@v5
+      uses: actions/cache@v6.1.0
       with:
         path: '**/node_modules'
         key: node-modules-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -31,7 +31,7 @@ runs:
 
     - name: Download icon-library and design-tokens
       if: inputs.unpack-prebuilt-libraries
-      uses: actions/download-artifact@v8
+      uses: actions/download-artifact@v8.0.2
       with:
         name: dist
 

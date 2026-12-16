@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
 
       - name: Build icon-library
         run: |
@@ -31,7 +31,7 @@ jobs:
           tar -czvf dist.tar.gz distil distdt
 
       - name: Persist artifacts
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: dist
           path: ./dist.tar.gz
@@ -40,10 +40,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
 
       - name: Run audit
         run: pnpm run audit
@@ -53,13 +53,13 @@ jobs:
     if: ${{ github.event_name == 'pull_request' }}
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
 
       - name: Check commits
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const { runCommitLint } = await import('${{ github.workspace }}/scripts/github-actions/runCommitlint.mjs')
@@ -72,10 +72,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
 
       - name: Get dependencies & run lint
         run: |
@@ -86,10 +86,10 @@ jobs:
     needs: [Build_icon_library, Lint_react-component-library]
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
         with:
           unpack-prebuilt-libraries: true
 
@@ -102,10 +102,10 @@ jobs:
     needs: [Build_icon_library, Lint_react-component-library]
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
         with:
           unpack-prebuilt-libraries: true
 
@@ -117,7 +117,7 @@ jobs:
           pnpm --prefix packages/react-component-library run test --ci --coverage --silent --no-cache --reporters=default --reporters=jest-junit --runInBand --testResultsProcessor=jest-sonar-reporter
 
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v6
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
         if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && github.actor != 'dependabot[bot]'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -128,12 +128,12 @@ jobs:
     needs: [Build_icon_library, Lint_react-component-library]
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
         with:
           unpack-prebuilt-libraries: true
 
@@ -143,7 +143,7 @@ jobs:
           tar -czvf /tmp/storybook-static-e2e.tar.gz packages/react-component-library/.static_storybook
 
       - name: Upload Storybook artefact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: storybook-static-e2e
           path: /tmp/storybook-static-e2e.tar.gz
@@ -159,10 +159,10 @@ jobs:
         total_shards: [3]
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
         with:
           unpack-prebuilt-libraries: true
 
@@ -171,7 +171,7 @@ jobs:
         run: echo "version=$(. /etc/os-release && echo "$ID$VERSION_ID")" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v5
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.os.outputs.version }}-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -182,7 +182,7 @@ jobs:
         run: pnpm --prefix packages/react-component-library run test:e2e:install
 
       - name: Download pre-built storybook
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: storybook-static-e2e
           path: /tmp
@@ -195,7 +195,7 @@ jobs:
           NODE_OPTIONS: --dns-result-order=ipv4first
         run: pnpm --prefix packages/react-component-library run test:e2e --shard ${{ matrix.shard }}/${{ matrix.total_shards }}
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: playwright-test-results-${{ matrix.shard }}
@@ -205,10 +205,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
 
       - name: Lint
         run: pnpm --prefix packages/design-tokens run lint
@@ -224,7 +224,7 @@ jobs:
     needs: [Build_icon_library, Lint_react-component-library]
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           # Check out the immutable head SHA rather than the branch name so the
@@ -233,7 +233,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
         with:
           unpack-prebuilt-libraries: true
 
@@ -249,7 +249,7 @@ jobs:
           echo "$CHROMATIC_SLUG" > packages/react-component-library/.static_storybook/slug
 
       - name: Upload Storybook artefact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: storybook-static
           path: packages/react-component-library/.static_storybook
@@ -261,17 +261,17 @@ jobs:
     needs: [Build_storybook]
     steps:
       - name: Git clone repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
 
       - name: Set up environment
-        uses: ./.github/actions/prepare-environment
+        uses: $/.github/actions/prepare-environment
 
       - name: Get OS version
         id: os
         run: echo "version=$(. /etc/os-release && echo "$ID$VERSION_ID")" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v5
+        uses: actions/cache@v6.1.0
         with:
           path: '~/.cache/ms-playwright'
           key: playwright-${{ runner.os }}-${{ steps.os.outputs.version }}-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -279,7 +279,7 @@ jobs:
             playwright-${{ runner.os }}-${{ steps.os.outputs.version }}-
 
       - name: Attach workspace
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: storybook-static
           path: packages/react-component-library/.static_storybook

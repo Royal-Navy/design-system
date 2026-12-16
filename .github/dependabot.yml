@@ -47,3 +47,21 @@ updates:
     commit-message:
       prefix: 'chore(Security)'
     rebase-strategy: 'auto'
+  - package-ecosystem: 'github-actions'
+    directories:
+      - '/'
+      - '/.github/actions/*'
+    schedule:
+      interval: 'monthly'
+      time: '00:00'
+      timezone: 'Europe/London'
+    labels:
+      - 'Type: Dependencies'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    cooldown:
+      default-days: 1
+    commit-message:
+      prefix: 'chore(Security)'

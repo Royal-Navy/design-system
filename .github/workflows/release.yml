@@ -14,7 +14,7 @@ jobs:
       contents: write # Required for creating releases
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           # pulls all commits (needed for lerna / semantic release to correctly version)
           fetch-depth: 0
@@ -24,13 +24,13 @@ jobs:
         # pulls all tags (needed for lerna / semantic release to correctly version)
         run: git fetch --all --tags
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6.1.1
         with:
           run_install: false
           standalone: true
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           registry-url: 'https://registry.npmjs.org'
@@ -84,10 +84,28 @@ jobs:
 
       - name: Send notification on failure
         if: failure()
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_NOTIFICATIONS_BOT_TOKEN }}
-        uses: Royal-Navy/design-system-slacknotify-action@master
+        uses: slackapi/slack-github-action@v4.1.0
         with:
-          channel_id: ${{ secrets.CHANNEL_ID }}
-          status: FAILED
-          color: danger
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_NOTIFICATIONS_BOT_TOKEN }}
+          payload: |
+            channel: ${{ secrets.CHANNEL_ID }}
+            text: "${{ github.workflow }} FAILED in ${{ github.repository }}"
+            attachments:
+              - color: "danger"
+                fields:
+                  - title: "Repo"
+                    short: true
+                    value: "<${{ github.server_url }}/${{ github.repository }}|${{ github.repository }}>"
+                  - title: "Workflow"
+                    short: true
+                    value: "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.workflow }}>"
+                  - title: "Status"
+                    short: true
+                    value: "FAILED"
+                  - title: "Branch"
+                    short: true
+                    value: "<${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}|${{ github.ref_name }}>"
+                  - title: "Event"
+                    short: true
+                    value: "${{ github.event_name }}"
