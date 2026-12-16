@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useRef, useEffect, HTMLProps } from 'react'
 
 import { Checkbox } from '.'

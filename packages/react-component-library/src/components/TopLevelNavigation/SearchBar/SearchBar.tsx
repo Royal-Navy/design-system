@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useCallback, useRef, useState } from 'react'
 import { IconChevronRight } from '@royalnavy/icon-library'
 

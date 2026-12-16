@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState } from 'react'
 
 import { Button, BUTTON_VARIANT } from '../Button'

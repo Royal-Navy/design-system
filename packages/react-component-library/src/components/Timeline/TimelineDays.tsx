@@ -1,3 +1,5 @@
+'use client'
+
 import React, { memo, useContext } from 'react'
 
 import { getKey } from '../../helpers'

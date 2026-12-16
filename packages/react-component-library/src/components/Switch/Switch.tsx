@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useEffect } from 'react'
 
 import { warnIfOverwriting, getKey } from '../../helpers'

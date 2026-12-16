@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useContext, useRef, useState } from 'react'
 import { Transition } from 'react-transition-group'
 

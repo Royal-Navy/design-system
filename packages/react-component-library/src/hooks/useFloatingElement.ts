@@ -1,3 +1,5 @@
+'use client'
+
 import React, { Dispatch, SetStateAction } from 'react'
 import { PositioningStrategy, Placement, VirtualElement } from '@popperjs/core'
 import { usePopper } from 'react-popper'

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useRef, useCallback, useMemo } from 'react'
 import { useSelect, useMultipleSelection, UseSelectProps } from 'downshift'
 import isNil from 'lodash/isNil'

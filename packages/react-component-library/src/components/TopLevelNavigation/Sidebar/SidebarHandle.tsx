@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useContext, forwardRef } from 'react'
 import { IconChevronLeft, IconChevronRight } from '@royalnavy/icon-library'
 import { TransitionStatus } from 'react-transition-group'

@@ -1,6 +1,8 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./DataGrid.d.ts" />
 
+'use client'
+
 import React, { useEffect, useMemo, useCallback } from 'react'
 import {
   type TableOptions,
