@@ -18,8 +18,6 @@ const SERVER_SAFE_PACKAGES = [
   'styled-components',
 ]
 
-const CLIENT_DIRECTIVE =
-  /^(?:\s*(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)\s*)*'use client'/
 const IMPORT_SPECIFIER =
   /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|(?:import|require)\s*\(?\s*['"]([^'"]+)['"]/g
 const HOOK_CALL = /\buse[A-Z]\w*\(/
@@ -60,7 +58,18 @@ function getRuntimeSource(file: string): string {
 }
 
 function isClientModule(file: string): boolean {
-  return CLIENT_DIRECTIVE.test(fs.readFileSync(file, 'utf8'))
+  const [firstStatement] = ts.createSourceFile(
+    file,
+    fs.readFileSync(file, 'utf8'),
+    ts.ScriptTarget.ESNext
+  ).statements
+
+  return (
+    firstStatement !== undefined &&
+    ts.isExpressionStatement(firstStatement) &&
+    ts.isStringLiteral(firstStatement.expression) &&
+    firstStatement.expression.text === 'use client'
+  )
 }
 
 function getImportSpecifiers(file: string): string[] {
