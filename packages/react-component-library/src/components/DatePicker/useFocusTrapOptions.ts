@@ -1,3 +1,5 @@
+'use client'
+
 import { Options as FocusTrapOptions } from 'focus-trap'
 import React, { useMemo } from 'react'
 

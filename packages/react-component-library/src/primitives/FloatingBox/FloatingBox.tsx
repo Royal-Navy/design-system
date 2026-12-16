@@ -1,3 +1,5 @@
+'use client'
+
 import React, { forwardRef, useMemo, useRef } from 'react'
 import { BasePlacement, Placement, VariationPlacement } from '@popperjs/core'
 import { Transition } from 'react-transition-group'

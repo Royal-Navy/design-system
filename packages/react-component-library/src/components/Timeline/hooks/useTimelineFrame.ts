@@ -1,3 +1,5 @@
+'use client'
+
 import { useContext } from 'react'
 
 import { buildScaleOptions } from '../context/timeline_scales'

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useRef, useImperativeHandle, useState } from 'react'
 import { IconForward } from '@royalnavy/icon-library'
 

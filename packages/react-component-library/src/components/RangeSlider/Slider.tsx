@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useCallback, useState, createRef } from 'react'
 import intersection from 'lodash/intersection'
 import {

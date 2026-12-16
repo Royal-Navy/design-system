@@ -1,3 +1,5 @@
+'use client'
+
 import React, { createContext, useContext, useMemo, useState } from 'react'
 
 export interface SidebarClientContext {

@@ -1,3 +1,5 @@
+'use client'
+
 import isNil from 'lodash/isNil'
 import React, { useCallback } from 'react'
 

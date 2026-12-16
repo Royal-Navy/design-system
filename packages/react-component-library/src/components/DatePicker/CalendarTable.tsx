@@ -1,3 +1,5 @@
+'use client'
+
 import { IconChevronLeft, IconChevronRight } from '@royalnavy/icon-library'
 import React, { useState } from 'react'
 import range from 'lodash/range'

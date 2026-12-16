@@ -1,3 +1,5 @@
+'use client'
+
 import React, { createContext, useEffect, useReducer, useMemo } from 'react'
 
 import { usePrevious } from '../../../hooks'

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useCallback } from 'react'
 
 export function useSelectMenu(inputRef: React.RefObject<HTMLInputElement>): {

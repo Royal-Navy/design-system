@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { useSidebar } from './index'
 import { warnIfOverwriting } from '../../../helpers'

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { ReactElement } from 'react'
 import { differenceInMinutes, format, formatDistanceStrict } from 'date-fns'
 

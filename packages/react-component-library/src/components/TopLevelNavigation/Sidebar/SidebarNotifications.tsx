@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useContext } from 'react'
 import { IconNotifications } from '@royalnavy/icon-library'
 import { Transition } from 'react-transition-group'

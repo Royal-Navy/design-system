@@ -1,7 +1,10 @@
+'use client'
+
 import React, { useMemo } from 'react'
 
 import { ComponentWithClass } from '../../common/ComponentWithClass'
-import { useClickMenu, ClickType, CLICK_BUTTON } from '../../hooks/useClickMenu'
+import { useClickMenu } from '../../hooks/useClickMenu'
+import { CLICK_BUTTON, ClickType } from '../../hooks/constants'
 import { StyledContextMenu } from './partials/StyledContextMenu'
 
 export interface ContextMenuProps extends ComponentWithClass {

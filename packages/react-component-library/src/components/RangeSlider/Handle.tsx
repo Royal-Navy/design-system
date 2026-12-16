@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState } from 'react'
 import { GetHandleProps, SliderItem } from 'react-compound-slider'
 

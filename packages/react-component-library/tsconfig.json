@@ -18,7 +18,7 @@
     "resolveJsonModule": true,
     "strict": true,
     "target": "esnext",
-    "types": ["jest", "@testing-library/jest-dom"]
+    "types": ["jest", "@testing-library/jest-dom", "node"]
   },
   "include": ["src"]
 }

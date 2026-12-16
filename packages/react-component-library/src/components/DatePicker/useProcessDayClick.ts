@@ -1,3 +1,5 @@
+'use client'
+
 import { addHours, isValid, max, min, startOfDay } from 'date-fns'
 import { DayPickerProps, isMatch, Matcher } from 'react-day-picker'
 import React from 'react'

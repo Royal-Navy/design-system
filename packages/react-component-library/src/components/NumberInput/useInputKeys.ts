@@ -1,3 +1,5 @@
+'use client'
+
 import React, { KeyboardEventHandler, useCallback } from 'react'
 import { Decimal } from 'decimal.js'
 import cloneDeep from 'lodash/cloneDeep'

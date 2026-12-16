@@ -1,3 +1,5 @@
+'use client'
+
 import { DayPickerProps } from 'react-day-picker'
 import { Placement } from '@popperjs/core'
 import React, { useRef } from 'react'

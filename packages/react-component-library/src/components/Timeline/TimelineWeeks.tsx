@@ -1,3 +1,5 @@
+'use client'
+
 import React, { memo, useContext } from 'react'
 
 import { ComponentWithClass } from '../../common/ComponentWithClass'

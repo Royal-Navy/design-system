@@ -1,3 +1,5 @@
+'use client'
+
 import { UseSelectReturnValue, UseComboboxReturnValue } from 'downshift'
 import React, { useState } from 'react'
 

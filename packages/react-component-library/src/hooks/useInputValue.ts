@@ -1,3 +1,5 @@
+'use client'
+
 import get from 'lodash/get'
 import { ChangeEvent, useMemo, useState } from 'react'
 

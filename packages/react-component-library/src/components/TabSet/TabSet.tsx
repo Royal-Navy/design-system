@@ -1,3 +1,5 @@
+'use client'
+
 import React, { Children, KeyboardEvent, MouseEvent, useState } from 'react'
 import { IconChevronLeft, IconChevronRight } from '@royalnavy/icon-library'
 import { v4 as uuidv4 } from 'uuid'

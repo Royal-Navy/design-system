@@ -1,3 +1,5 @@
+'use client'
+
 import { IconEvent } from '@royalnavy/icon-library'
 import React, { memo, useCallback } from 'react'
 

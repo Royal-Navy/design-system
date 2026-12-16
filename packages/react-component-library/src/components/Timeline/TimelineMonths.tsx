@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useContext, memo } from 'react'
 import { differenceInDays, endOfMonth, min as minDate, max } from 'date-fns'
 
