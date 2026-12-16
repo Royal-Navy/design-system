@@ -4,6 +4,7 @@ import React from 'react'
 import { styled } from 'styled-components'
 
 import { storyAccessibilityConfig } from '../../a11y/storyAccessibilityConfig'
+import { placementArgType } from '../../primitives/FloatingBox/placementArgType'
 import { DatePicker } from '.'
 import { COMPONENT_SIZE } from '../Forms'
 
@@ -19,6 +20,7 @@ export default {
     },
   },
   argTypes: {
+    placement: placementArgType,
     size: {
       control: 'select',
       options: Object.values(COMPONENT_SIZE),

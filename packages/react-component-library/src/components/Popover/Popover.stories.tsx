@@ -5,6 +5,7 @@ import { IconFilterList } from '@royalnavy/icon-library'
 import { spacing } from '@royalnavy/design-tokens'
 
 import { FLOATING_BOX_SCHEME } from '../../primitives/FloatingBox'
+import { placementArgType } from '../../primitives/FloatingBox/placementArgType'
 import { Button, BUTTON_VARIANT } from '../Button'
 import { DatePicker } from '../DatePicker'
 import { Select, SelectOption } from '../Select'
@@ -26,6 +27,7 @@ export default {
   },
   argTypes: {
     isVisible: { control: false },
+    placement: placementArgType,
   },
 } as Meta<typeof Popover>
 
