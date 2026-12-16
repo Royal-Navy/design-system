@@ -40,7 +40,7 @@ const placementStyleMap = {
   `,
   left: css`
     right: -2px;
-    margin-top: -2.5px;
+    margin-top: -2px;
 
     &::before,
     &::after {
@@ -58,7 +58,7 @@ const placementStyleMap = {
   `,
   right: css`
     left: -2px;
-    margin-top: -2.5px;
+    margin-top: -2px;
 
     &::before,
     &::after {
