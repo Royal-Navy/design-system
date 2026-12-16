@@ -1,7 +1,7 @@
 {
   "name": "@royalnavy/react-component-library",
   "description": "A collection of react components and helpers to assist in building applications for the Royal Navy",
-  "version": "4.69.1",
+  "version": "4.70.0",
   "publishConfig": {
     "access": "public"
   },
@@ -81,7 +81,7 @@
     "@faker-js/faker": "^10.5.0",
     "@happy-dom/jest-environment": "^14.10.1",
     "@playwright/test": "^1.64.1",
-    "@royalnavy/eslint-config-react": "^4.69.1",
+    "@royalnavy/eslint-config-react": "^4.70.0",
     "@storybook/addon-a11y": "^10.6.10",
     "@storybook/addon-docs": "^10.6.10",
     "@storybook/addon-links": "^10.6.10",
@@ -157,9 +157,9 @@
   ],
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
-    "@royalnavy/design-tokens": "^4.69.1",
-    "@royalnavy/fonts": "^4.69.1",
-    "@royalnavy/icon-library": "^4.69.1",
+    "@royalnavy/design-tokens": "^4.70.0",
+    "@royalnavy/fonts": "^4.70.0",
+    "@royalnavy/icon-library": "^4.70.0",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/react-virtual": "^3.14.26",
     "@tanstack/table-core": "8.21.3",

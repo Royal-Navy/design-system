@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.70.0](https://github.com/Royal-Navy/design-system/compare/4.69.1...4.70.0) (2026-12-16)
+
+### Bug Fixes
+
+- **FloatingBox:** Avoid half-pixel rounding of left and right arrows ([66a58bc](https://github.com/Royal-Navy/design-system/commit/66a58bc0fd774e4ac9b50b06cb3e6b4f229418a6))
+- **Jest:** Transform ESM-only uuid instead of forcing its CJS entry ([56b7d9b](https://github.com/Royal-Navy/design-system/commit/56b7d9b5708ba21287305ff2503d9c396b8a252e))
+
+### Features
+
+- **Components:** Support importing from React Server Components ([ea2df2c](https://github.com/Royal-Navy/design-system/commit/ea2df2cf1546c66b9650916f0b10c6972b956343))
+- **FloatingBox:** Migrate from Popper to Floating UI ([77d9158](https://github.com/Royal-Navy/design-system/commit/77d9158d6f8f1090f93350fedc88f69def4af613))
+
 ## [4.69.1](https://github.com/Royal-Navy/design-system/compare/4.69.0...4.69.1) (2026-12-14)
 
 ### Bug Fixes
