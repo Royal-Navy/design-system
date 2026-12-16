@@ -1,4 +1,5 @@
 {
   "version": "4.69.1",
-  "npmClient": "pnpm"
+  "npmClient": "pnpm",
+  "$schema": "node_modules/lerna/schemas/lerna-schema.json"
 }
