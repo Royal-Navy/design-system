@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useRef, useState, RefObject } from 'react'
 
 import { TimelineEventsProps } from '../TimelineEvents'

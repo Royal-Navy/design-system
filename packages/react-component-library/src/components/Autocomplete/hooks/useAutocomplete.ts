@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useMemo, useRef, useState } from 'react'
 import { useCombobox, UseComboboxStateChange } from 'downshift'
 

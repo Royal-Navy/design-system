@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useEffect, useMemo, useCallback, RefObject } from 'react'
 import isNil from 'lodash/isNil'
 

@@ -1,3 +1,5 @@
+'use client'
+
 import { useContext } from 'react'
 
 import { differenceInCalendarDays, endOfDay, isAfter, isBefore } from 'date-fns'

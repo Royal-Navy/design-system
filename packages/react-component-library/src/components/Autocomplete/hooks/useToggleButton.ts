@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useCallback, useRef } from 'react'
 
 export function useToggleButton(inputRef: React.RefObject<HTMLInputElement>): {

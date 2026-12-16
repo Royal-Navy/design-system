@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useCallback } from 'react'
 
 export function useFocus(onBlur?: (event: React.FormEvent) => void) {

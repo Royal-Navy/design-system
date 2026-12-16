@@ -1,3 +1,5 @@
+'use client'
+
 import { isValid, parse } from 'date-fns'
 import React, { useCallback } from 'react'
 
