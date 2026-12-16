@@ -90,7 +90,7 @@ const Example = () => {
 }
 ```
 
-The hook wraps a popular underlying positioning engine called [Popper](https://github.com/popperjs/react-popper).
+The hook wraps a popular underlying positioning engine called [Floating UI](https://floating-ui.com/).
 
 If you want opinionated styling for your floating element please consider the Popover component.
 

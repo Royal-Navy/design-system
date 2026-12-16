@@ -156,7 +156,7 @@
     "dist"
   ],
   "dependencies": {
-    "@popperjs/core": "^2.9.2",
+    "@floating-ui/react-dom": "^2.1.9",
     "@royalnavy/design-tokens": "^4.69.1",
     "@royalnavy/fonts": "^4.69.1",
     "@royalnavy/icon-library": "^4.69.1",
@@ -175,7 +175,6 @@
     "react-compound-slider": "^3.3.1",
     "react-day-picker": "^8.10.1",
     "react-hot-toast": "^2.4.1",
-    "react-popper": "^2.2.5",
     "react-select": "^4.1.0",
     "react-string-replace": "^1.1.0",
     "react-transition-group": "^4.4.1",

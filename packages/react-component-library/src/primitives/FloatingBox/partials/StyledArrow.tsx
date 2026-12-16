@@ -1,8 +1,8 @@
 import { styled, css } from 'styled-components'
-import { BasePlacement } from '@popperjs/core'
+import type { Side } from '@floating-ui/react-dom'
 
 interface StyledArrowProps {
-  $placement?: BasePlacement
+  $placement?: Side
 }
 
 const placementStyleMap = {
@@ -40,7 +40,7 @@ const placementStyleMap = {
   `,
   left: css`
     right: -2px;
-    margin-top: -2.5px;
+    margin-top: -2px;
 
     &::before,
     &::after {
@@ -58,7 +58,7 @@ const placementStyleMap = {
   `,
   right: css`
     left: -2px;
-    margin-top: -2.5px;
+    margin-top: -2px;
 
     &::before,
     &::after {

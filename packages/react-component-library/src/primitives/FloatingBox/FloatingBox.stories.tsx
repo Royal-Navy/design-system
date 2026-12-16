@@ -3,6 +3,7 @@ import { StoryFn, Meta } from '@storybook/react-webpack5'
 
 import { FloatingBox, FloatingBoxWithEmbeddedTargetProps } from './FloatingBox'
 import { FLOATING_BOX_SCHEME } from './constants'
+import { placementArgType } from './placementArgType'
 
 export default {
   component: FloatingBox,
@@ -10,6 +11,9 @@ export default {
   parameters: {
     actions: { argTypesRegex: '^on.*' },
     layout: 'fullscreen',
+  },
+  argTypes: {
+    placement: placementArgType,
   },
 } as Meta<FloatingBoxWithEmbeddedTargetProps>
 

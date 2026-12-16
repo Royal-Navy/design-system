@@ -129,6 +129,28 @@ it('sets the position of the floating box when the ref is null', async () => {
   })
 })
 
+it.each(['auto-start', 'auto-end'] as const)(
+  'resolves the `%s` placement to an aligned side',
+  async (placement) => {
+    render(
+      <FloatingBox
+        isVisible
+        placement={placement}
+        renderTarget={<div>Hello, World!</div>}
+      >
+        <pre>This is some arbitrary JSX</pre>
+      </FloatingBox>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('floating-box')).toHaveAttribute(
+        'data-popper-placement',
+        expect.stringMatching(/^(top|right|bottom|left)-(start|end)$/)
+      )
+    })
+  }
+)
+
 describe('FloatingBox with a `targetRef`', () => {
   it('points the ref at the element wrapping `renderTarget`', () => {
     const targetRef = React.createRef<HTMLDivElement>()
