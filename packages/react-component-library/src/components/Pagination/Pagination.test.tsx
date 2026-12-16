@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { colorByMode } from '@royalnavy/design-tokens'
 
 import { Pagination, OnChangeEventType } from '.'
 
@@ -397,5 +398,21 @@ describe('Pagination', () => {
     await userEvent.click(screen.getByText('Update initial page'))
 
     expect(screen.getByLabelText('Enter page number')).toHaveValue('1')
+  })
+
+  it('gives the buttons a visible background in both colour modes', () => {
+    render(<Pagination pageSize={10} total={95} />)
+
+    const button = screen.getByTestId('page-next')
+
+    expect(button).toHaveStyleRule(
+      'background-color',
+      colorByMode('neutral', '000', '100')
+    )
+    expect(button).toHaveStyleRule(
+      'background-color',
+      colorByMode('neutral', '100', '200'),
+      { modifier: ':hover' }
+    )
   })
 })

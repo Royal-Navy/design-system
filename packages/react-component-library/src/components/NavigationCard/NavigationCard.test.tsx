@@ -1,4 +1,4 @@
-import { color } from '@royalnavy/design-tokens'
+import { themeColor } from '@royalnavy/design-tokens'
 import { IconHome } from '@royalnavy/icon-library'
 import { tint } from 'polished'
 import { render, screen } from '@testing-library/react'
@@ -129,7 +129,7 @@ describe('NavigationCard', () => {
 
     expect(screen.getByTestId('navigation-card-icon')).toHaveStyleRule(
       'background-color',
-      color(cardColor, '100')
+      themeColor(cardColor, '100')
     )
   })
 
@@ -149,11 +149,9 @@ describe('NavigationCard', () => {
   })
 
   it('derives the icon panel tint from a design token colour', () => {
-    const tokenColor = color('supa', '500')
-
     render(
       <NavigationCard
-        color={tokenColor}
+        color={themeColor('supa', '500')}
         icon={<IconHome />}
         link={<a href="/library">File library</a>}
       />
@@ -161,7 +159,35 @@ describe('NavigationCard', () => {
 
     expect(screen.getByTestId('navigation-card-icon')).toHaveStyleRule(
       'background-color',
-      tint(0.85, tokenColor)
+      `color-mix(in srgb, ${themeColor('neutral', 'white')} 85%, ${themeColor(
+        'supa',
+        '500'
+      )})`
+    )
+  })
+
+  it.each([
+    ['without a fallback', 'var(--brand-colour)'],
+    [
+      'with a fallback containing commas',
+      'var(--brand-colour, rgb(123, 44, 191))',
+    ],
+    ['with a nested fallback', 'var(--brand-colour, var(--accent, #7b2cbf))'],
+  ])('mixes the icon panel tint from a CSS variable %s', (_, cardColor) => {
+    render(
+      <NavigationCard
+        color={cardColor}
+        icon={<IconHome />}
+        link={<a href="/library">File library</a>}
+      />
+    )
+
+    const panel = screen.getByTestId('navigation-card-icon')
+
+    expect(panel).toHaveStyleRule('color', cardColor)
+    expect(panel).toHaveStyleRule(
+      'background-color',
+      `color-mix(in srgb, ${themeColor('neutral', 'white')} 85%, ${cardColor})`
     )
   })
 })

@@ -3,6 +3,7 @@ import { styled } from 'styled-components'
 import { spacing } from '@royalnavy/design-tokens'
 
 import { ComponentWithClass } from '../../../common/ComponentWithClass'
+import { darkModeButtonReset } from '../../../styled-components'
 
 export interface SheetButtonProps extends ComponentWithClass {
   children?: React.ReactNode
@@ -11,6 +12,7 @@ export interface SheetButtonProps extends ComponentWithClass {
 }
 
 const StyledSheetButton = styled.button`
+  ${darkModeButtonReset}
   background: transparent;
   border: none;
   cursor: pointer;

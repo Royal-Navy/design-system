@@ -1,5 +1,10 @@
 import { styled, css } from 'styled-components'
-import { color, spacing } from '@royalnavy/design-tokens'
+import {
+  themeColor,
+  color,
+  colorByMode,
+  spacing,
+} from '@royalnavy/design-tokens'
 
 import { SWITCH_OPTION_VARIANT } from '../constants'
 import { SwitchOptionVariantType } from '../SwitchOption'
@@ -20,53 +25,53 @@ type VariantActiveStyle = {
 
 const VARIANT_ACTIVE_STYLES: Record<string, VariantActiveStyle> = {
   [SWITCH_OPTION_VARIANT.PRIMARY]: {
-    backgroundColor: color('action', '600'),
+    backgroundColor: themeColor('action', '600'),
     color: color('neutral', 'white'),
-    borderColor: color('action', '600'),
-    focusBorderColor: color('action', '500'),
-    focusHaloColor: color('action', '100'),
+    borderColor: themeColor('action', '600'),
+    focusBorderColor: themeColor('action', '500'),
+    focusHaloColor: themeColor('action', '100'),
   },
   [SWITCH_OPTION_VARIANT.SECONDARY]: {
-    backgroundColor: color('action', '100'),
-    color: color('action', '800'),
-    borderColor: color('action', '600'),
-    focusBorderColor: color('action', '500'),
-    focusHaloColor: color('action', '100'),
+    backgroundColor: themeColor('action', '100'),
+    color: themeColor('action', '800'),
+    borderColor: themeColor('action', '600'),
+    focusBorderColor: themeColor('action', '500'),
+    focusHaloColor: themeColor('action', '100'),
   },
   [SWITCH_OPTION_VARIANT.TERTIARY]: {
-    backgroundColor: color('neutral', 'white'),
-    color: color('action', '600'),
-    borderColor: color('action', '600'),
-    focusBorderColor: color('action', '500'),
-    focusHaloColor: color('action', '100'),
+    backgroundColor: themeColor('neutral', 'white'),
+    color: colorByMode('action', '600', '400'),
+    borderColor: colorByMode('action', '600', '400'),
+    focusBorderColor: themeColor('action', '500'),
+    focusHaloColor: themeColor('action', '100'),
   },
   [SWITCH_OPTION_VARIANT.DANGER]: {
-    backgroundColor: color('danger', '700'),
+    backgroundColor: themeColor('danger', '700'),
     color: color('neutral', 'white'),
-    borderColor: color('danger', '700'),
-    focusBorderColor: color('danger', '700'),
-    focusHaloColor: color('danger', '100'),
+    borderColor: themeColor('danger', '700'),
+    focusBorderColor: themeColor('danger', '700'),
+    focusHaloColor: themeColor('danger', '100'),
   },
   [SWITCH_OPTION_VARIANT.SUCCESS]: {
-    backgroundColor: color('success', '800'),
+    backgroundColor: themeColor('success', '800'),
     color: color('neutral', 'white'),
-    borderColor: color('success', '800'),
-    focusBorderColor: color('success', '800'),
-    focusHaloColor: color('success', '100'),
+    borderColor: themeColor('success', '800'),
+    focusBorderColor: colorByMode('success', '800', '900'),
+    focusHaloColor: themeColor('success', '100'),
   },
   [SWITCH_OPTION_VARIANT.WARNING]: {
-    backgroundColor: color('warning', '300'),
-    color: color('warning', '800'),
-    borderColor: color('warning', '300'),
-    focusBorderColor: color('warning', '800'),
-    focusHaloColor: color('warning', '100'),
+    backgroundColor: themeColor('warning', '300'),
+    color: themeColor('warning', '800'),
+    borderColor: themeColor('warning', '300'),
+    focusBorderColor: colorByMode('warning', '800', '700'),
+    focusHaloColor: themeColor('warning', '100'),
   },
   [SWITCH_OPTION_VARIANT.NEUTRAL]: {
-    backgroundColor: color('neutral', '500'),
+    backgroundColor: colorByMode('neutral', '500', '200'),
     color: color('neutral', 'white'),
-    borderColor: color('neutral', '500'),
-    focusBorderColor: color('neutral', '500'),
-    focusHaloColor: color('neutral', '100'),
+    borderColor: colorByMode('neutral', '500', '200'),
+    focusBorderColor: themeColor('neutral', '500'),
+    focusHaloColor: themeColor('neutral', '100'),
   },
 }
 
@@ -111,8 +116,8 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
   align-items: center;
   justify-content: center;
   padding: 0 ${spacing('6')};
-  border: 1px solid ${color('neutral', '200')};
-  color: ${color('neutral', '400')};
+  border: 1px solid ${themeColor('neutral', '200')};
+  color: ${themeColor('neutral', '400')};
   font-size: inherit;
   font-weight: 600;
   user-select: none;
@@ -163,9 +168,9 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
     !$isActive &&
     css`
       &:hover {
-        background-color: ${color('neutral', '100')};
-        color: ${color('neutral', '400')};
-        border-color: ${color('neutral', '200')};
+        background-color: ${themeColor('neutral', '100')};
+        color: ${themeColor('neutral', '400')};
+        border-color: ${themeColor('neutral', '200')};
       }
 
       &:focus-within,
@@ -183,16 +188,16 @@ export const StyledSwitchOption = styled.label<StyledSwitchOptionProps>`
     $isActive &&
     !isStatusVariant($variant) &&
     css`
-      background-color: ${color('neutral', '100')};
-      border-color: ${color('neutral', '100')};
-      color: ${color('neutral', '400')};
+      background-color: ${themeColor('neutral', '100')};
+      border-color: ${themeColor('neutral', '100')};
+      color: ${themeColor('neutral', '400')};
       cursor: not-allowed;
 
       &&& {
         &:hover,
         &:focus-within,
         &:active {
-          background-color: ${color('neutral', '100')};
+          background-color: ${themeColor('neutral', '100')};
           border-color: transparent;
           box-shadow: none;
         }

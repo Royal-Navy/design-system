@@ -1,4 +1,9 @@
-import { color, spacing, type Spacing } from '@royalnavy/design-tokens'
+import {
+  themeColor,
+  colorByMode,
+  spacing,
+  type Spacing,
+} from '@royalnavy/design-tokens'
 import { styled, css } from 'styled-components'
 
 export interface StyledProgressBarProps {
@@ -7,7 +12,7 @@ export interface StyledProgressBarProps {
 }
 
 export const StyledProgressBar = styled.div<StyledProgressBarProps>`
-  background-color: ${color('neutral', '100')};
+  background-color: ${colorByMode('neutral', '100', '200')};
   overflow: hidden;
   border-radius: 4px;
   height: ${({ $height }) => spacing($height)};
@@ -17,6 +22,6 @@ export const StyledProgressBar = styled.div<StyledProgressBarProps>`
     $isDisabled &&
     css`
       cursor: not-allowed;
-      background-color: ${color('neutral', '000')};
+      background-color: ${themeColor('neutral', '000')};
     `}
 `

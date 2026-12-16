@@ -1,5 +1,5 @@
 import { styled } from 'styled-components'
-import { color, fontSize, spacing } from '@royalnavy/design-tokens'
+import { fontSize, spacing, themeColor } from '@royalnavy/design-tokens'
 
 export const StyledDisabledReason = styled.div`
   max-width: 20rem;
@@ -7,7 +7,7 @@ export const StyledDisabledReason = styled.div`
   font-size: ${fontSize('s')};
   // Whole-pixel line heights stop the arrow rounding off centre
   line-height: 1.5;
-  color: ${color('neutral', '400')};
+  color: ${themeColor('neutral', '400')};
   white-space: normal;
 `
 

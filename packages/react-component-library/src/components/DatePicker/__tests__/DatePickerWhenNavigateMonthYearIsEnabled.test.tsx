@@ -1,4 +1,4 @@
-import { color } from '@royalnavy/design-tokens'
+import { color, colorByMode } from '@royalnavy/design-tokens'
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import userEvent from '@testing-library/user-event'
@@ -109,7 +109,10 @@ it('applies correct styles to current and selected month', async () => {
     name: `Select ${MONTHS[selectedDate.getMonth()]}`,
   })
 
-  expect(currentMonth).toHaveStyleRule('color', color('warning', '800'))
+  expect(currentMonth).toHaveStyleRule(
+    'color',
+    colorByMode('warning', '800', '900')
+  )
 
   expect(selectedMonth).toHaveStyleRule(
     'background-color',
@@ -138,7 +141,10 @@ it('applies correct styles to current and selected year', async () => {
     name: `Select ${selectedDate.getFullYear()}`,
   })
 
-  expect(currentYear).toHaveStyleRule('color', color('warning', '800'))
+  expect(currentYear).toHaveStyleRule(
+    'color',
+    colorByMode('warning', '800', '900')
+  )
 
   expect(selectedYear).toHaveStyleRule(
     'background-color',

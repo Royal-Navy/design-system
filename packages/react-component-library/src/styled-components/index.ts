@@ -1,4 +1,5 @@
 export * from './GlobalStyle'
 export * from './partials/StyledLabel'
 export * from './partials/StyledOuterWrapper'
+export * from './utils/darkModeButtonReset'
 export * from './utils/transition'

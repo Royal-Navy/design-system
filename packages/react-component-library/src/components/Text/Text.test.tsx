@@ -1,5 +1,5 @@
 import React from 'react'
-import { fontSize } from '@royalnavy/design-tokens'
+import { fontSize, themeColor } from '@royalnavy/design-tokens'
 import { render } from '@testing-library/react'
 
 import { Text } from '.'
@@ -33,6 +33,14 @@ it('sets the size for default body text', () => {
 it('sets the size for heading text', () => {
   const result = getTextStyles('h1')
   expect(result.fontSize).toEqual(fontSize('xxl'))
+})
+
+it.each([
+  ['h1', themeColor('neutral', '600')],
+  ['p', themeColor('neutral', '400')],
+] as const)('uses a themed default color for %s', (el, expectedColor) => {
+  const { container } = render(<Text el={el}>Content</Text>)
+  expect(container.firstChild).toHaveStyleRule('color', expectedColor)
 })
 
 it.each([

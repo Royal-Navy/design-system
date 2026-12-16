@@ -1,5 +1,6 @@
 import React, { FormEvent } from 'react'
 
+import { colorByMode } from '@royalnavy/design-tokens'
 import { IconBrightnessLow } from '@royalnavy/icon-library'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -204,4 +205,25 @@ describe('Button', () => {
       }
     )
   })
+
+  it.each`
+    variant           | state       | property              | light    | dark
+    ${'secondary'}    | ${':hover'}  | ${'color'}            | ${'800'} | ${'900'}
+    ${'secondary'}    | ${':active'} | ${'background-color'} | ${'300'} | ${'200'}
+    ${'tertiary'}     | ${undefined} | ${'color'}            | ${'600'} | ${'400'}
+    ${'tertiary'}     | ${':hover'}  | ${'background-color'} | ${'200'} | ${'100'}
+    ${'tertiary'}     | ${':active'} | ${'background-color'} | ${'300'} | ${'200'}
+    ${'no-container'} | ${undefined} | ${'color'}            | ${'600'} | ${'400'}
+  `(
+    'uses a legible dark mode $property for $variant $state',
+    ({ variant, state, property, light, dark }) => {
+      render(<Button variant={variant}>Click me</Button>)
+
+      expect(screen.getByTestId('button')).toHaveStyleRule(
+        property,
+        colorByMode('action', light, dark),
+        { modifier: state }
+      )
+    }
+  )
 })
