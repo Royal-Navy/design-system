@@ -140,9 +140,13 @@ it('dismisses all toasts when `dismissToast` is called', async () => {
 
   dismissToast()
 
-  await waitFor(() => {
-    expect(screen.queryAllByRole('status')).toHaveLength(0)
-  })
+  // `react-hot-toast` removes toasts 1000ms after they are dismissed
+  await waitFor(
+    () => {
+      expect(screen.queryAllByRole('status')).toHaveLength(0)
+    },
+    { timeout: 2000 }
+  )
 })
 
 describe('the time on each toast', () => {

@@ -41,19 +41,25 @@ export const SidebarNotifications = ({
     return null
   }
 
+  const count = React.Children.count(notifications.props.children)
+
   return (
     <StyledNotificationsSheet
       aria-label="Notifications"
       button={
         <StyledNotificationsSheetButton
-          aria-label="Show notifications"
+          aria-label={
+            hasUnreadNotification
+              ? `Show ${count} notifications`
+              : 'Show notifications'
+          }
           data-testid="notification-button"
           icon={<IconNotifications />}
           $isOpen={isOpen}
         >
           {hasUnreadNotification && (
             <StyledNotificationDot data-testid="not-read">
-              {React.Children.count(notifications.props.children)}
+              {count}
             </StyledNotificationDot>
           )}
           <Transition in={isOpen} timeout={TRANSITION_TIMEOUT} unmountOnExit>

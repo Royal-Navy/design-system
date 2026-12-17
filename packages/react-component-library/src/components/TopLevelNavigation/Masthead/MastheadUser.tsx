@@ -68,7 +68,7 @@ const MastheadUserWithItems = ({
     initialIsOpen={initialIsOpen}
     button={
       <StyledOption
-        aria-label="Show user options"
+        aria-label={`Show user options for ${initials}`}
         as={SheetButton}
         data-testid="user-button"
         icon={

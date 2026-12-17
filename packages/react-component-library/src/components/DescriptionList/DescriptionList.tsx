@@ -38,11 +38,13 @@ export interface DescriptionListProps extends ComponentWithClass {
 
 function useAriaAttributes(isCollapsible: boolean, expanded: boolean) {
   const sheetId = useExternalId('sheet')
+  const descriptionId = useExternalId('description')
 
   if (isCollapsible) {
     return {
       'aria-expanded': expanded,
-      'aria-label': expanded ? 'Hide data' : 'Show data',
+      // The name would otherwise include the sheet, via `aria-owns`
+      'aria-labelledby': descriptionId,
       'aria-owns': sheetId,
     }
   }
@@ -59,7 +61,8 @@ export const DescriptionList = ({
 }: DescriptionListProps) => {
   const { open, toggle } = useOpenClose(isOpen)
   const ariaAttributes = useAriaAttributes(isCollapsible, open)
-  const sheetId = ariaAttributes ? ariaAttributes['aria-owns'] : undefined
+  const sheetId = ariaAttributes?.['aria-owns']
+  const descriptionId = ariaAttributes?.['aria-labelledby']
 
   return (
     <StyledDescriptionList
@@ -74,7 +77,7 @@ export const DescriptionList = ({
         data-testid="description-list-header"
         {...ariaAttributes}
       >
-        <StyledDescription>
+        <StyledDescription id={descriptionId}>
           {description}
           {isCollapsible && (
             <StyledBadge $isCollapsible={isCollapsible} size="small">
