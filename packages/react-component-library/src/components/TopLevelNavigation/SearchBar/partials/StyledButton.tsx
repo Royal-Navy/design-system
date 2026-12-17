@@ -1,14 +1,17 @@
 import { styled } from 'styled-components'
-import { color, spacing } from '@royalnavy/design-tokens'
+import { themeColor, color, spacing } from '@royalnavy/design-tokens'
 import { rgba } from 'polished'
 
+import { darkModeButtonReset } from '../../../../styled-components'
+
 export const StyledButton = styled.button`
+  ${darkModeButtonReset}
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 0;
   height: 36px;
-  background: ${color('neutral', '300')};
+  background: ${themeColor('neutral', '300')};
   border-radius: 3px;
   margin: 0 ${spacing('6')};
   text-align: center;

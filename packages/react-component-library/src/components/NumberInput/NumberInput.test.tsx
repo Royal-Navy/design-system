@@ -36,7 +36,7 @@ describe('NumberInput', () => {
 
   function assertInputValue(expectedValue: string) {
     it('sets the input value', () => {
-      waitFor(() => {
+      return waitFor(() => {
         expect(wrapper.getByTestId('number-input-input')).toHaveValue(
           expectedValue
         )
@@ -590,23 +590,23 @@ describe('NumberInput', () => {
     })
 
     describe('and the increase button is clicked four times', () => {
-      beforeEach(() => {
+      beforeEach(async () => {
         const increase = wrapper.getByTestId('number-input-increase')
-        increase.click()
-        increase.click()
-        increase.click()
-        increase.click()
+        await userEvent.click(increase)
+        await userEvent.click(increase)
+        await userEvent.click(increase)
+        await userEvent.click(increase)
       })
 
       assertInputValue('3')
 
       describe('and the decrease button is clicked four times', () => {
-        beforeEach(() => {
+        beforeEach(async () => {
           const decrease = wrapper.getByTestId('number-input-decrease')
-          decrease.click()
-          decrease.click()
-          decrease.click()
-          decrease.click()
+          await userEvent.click(decrease)
+          await userEvent.click(decrease)
+          await userEvent.click(decrease)
+          await userEvent.click(decrease)
         })
 
         assertInputValue('0')

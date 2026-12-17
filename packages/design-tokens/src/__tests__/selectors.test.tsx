@@ -8,6 +8,10 @@ import {
   BreakpointSize,
   ColorGroup,
   ColorShade,
+  darkTheme,
+  getColorVariables,
+  isDarkColorMode,
+  lightTheme,
   selectors,
   ShadowWeight,
   Spacing,
@@ -25,6 +29,9 @@ const {
   fontSize,
   shadow,
   zIndex,
+  colorByMode,
+  darkModeColor,
+  themeColor,
 } = selectors
 
 let wrapper: RenderResult
@@ -219,6 +226,87 @@ describe('color', () => {
         '#e2e9ee'
       )
     })
+  })
+})
+
+describe('themeColor', () => {
+  describe('when no theme is provided', () => {
+    it('returns a prefixed CSS variable with the light value as fallback', () => {
+      expect(themeColor('action', '500')).toBe(
+        'var(--rn-color-action-500, #3a8fdd)'
+      )
+    })
+  })
+
+  describe('when a theme is provided', () => {
+    it('returns the concrete value from that theme', () => {
+      expect(themeColor('neutral', 'white', darkTheme)).toBe(
+        color('neutral', 'white', darkTheme)
+      )
+    })
+  })
+})
+
+describe.each([
+  ['lightTheme', lightTheme],
+  ['darkTheme', darkTheme],
+])('%s', (_, theme) => {
+  it('only holds plain objects, so server components can pass it as a prop', () => {
+    Object.values(theme).forEach((tokens) => {
+      expect(tokens).not.toHaveProperty('default')
+    })
+  })
+})
+
+describe('darkModeColor', () => {
+  it('returns the dark CSS variable with the light value as fallback', () => {
+    expect(darkModeColor('neutral', '000', 'transparent')).toBe(
+      'var(--rn-color-dark-neutral-000, transparent)'
+    )
+  })
+})
+
+describe('colorByMode', () => {
+  it('returns the dark shade with the themed light shade as fallback', () => {
+    expect(colorByMode('action', '500', '400')).toBe(
+      'var(--rn-color-dark-action-400, var(--rn-color-action-500, #3a8fdd))'
+    )
+  })
+})
+
+describe('isDarkColorMode', () => {
+  it.each([
+    [undefined, false],
+    [darkTheme, false],
+    [{ ...darkTheme, colorMode: 'light' as const }, false],
+    [{ ...darkTheme, colorMode: 'dark' as const }, true],
+  ])('returns the expected value for %#', (theme, expected) => {
+    expect(isDarkColorMode(theme)).toBe(expected)
+  })
+})
+
+describe('getColorVariables', () => {
+  it('declares a prefixed variable for every colour token', () => {
+    expect(getColorVariables()).toMatchObject({
+      '--rn-color-action-500': '#3a8fdd',
+      '--rn-color-neutral-white': '#ffffff',
+    })
+  })
+
+  it('only declares the dark variables for a dark theme', () => {
+    const darkVariable = '--rn-color-dark-action-400'
+
+    expect(getColorVariables()).not.toHaveProperty(darkVariable)
+    expect(getColorVariables(darkTheme)).toHaveProperty(
+      darkVariable,
+      color('action', '400', darkTheme)
+    )
+  })
+
+  it('uses the values from the provided theme', () => {
+    expect(getColorVariables(darkTheme)['--rn-color-neutral-white']).toBe(
+      color('neutral', 'white', darkTheme)
+    )
   })
 })
 

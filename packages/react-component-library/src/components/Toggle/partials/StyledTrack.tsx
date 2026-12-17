@@ -1,5 +1,5 @@
 import { styled, css } from 'styled-components'
-import { animation, color } from '@royalnavy/design-tokens'
+import { animation, color, themeColor } from '@royalnavy/design-tokens'
 
 import { COMPONENT_SIZE, ComponentSizeType } from '../../Forms'
 import { StyledInput } from './StyledInput'
@@ -25,8 +25,8 @@ export const StyledTrack = styled.span<StyledTrackProps>`
   box-sizing: border-box;
   flex-shrink: 0;
   padding: 2px;
-  color: ${color('neutral', '300')};
-  background-color: ${color('neutral', 'white')};
+  color: ${themeColor('neutral', '300')};
+  background-color: ${themeColor('neutral', 'white')};
   border: 2px solid currentColor;
   border-radius: 14px;
   pointer-events: none;
@@ -45,7 +45,7 @@ export const StyledTrack = styled.span<StyledTrackProps>`
   }
 
   ${StyledInput}:checked ~ & {
-    color: ${color('action', '500')};
+    color: ${themeColor('action', '500')};
     background-color: currentColor;
 
     &::after {
@@ -55,29 +55,29 @@ export const StyledTrack = styled.span<StyledTrackProps>`
   }
 
   ${StyledInput}:hover ~ & {
-    border-color: ${color('action', '500')};
+    border-color: ${themeColor('action', '500')};
   }
 
   ${StyledInput}[aria-invalid='true'] ~ & {
-    border-color: ${color('danger', '800')};
-    box-shadow: 0 0 0 2px ${color('danger', '800')};
+    border-color: ${themeColor('danger', '800')};
+    box-shadow: 0 0 0 2px ${themeColor('danger', '800')};
   }
 
   ${StyledInput}:focus-visible ~ & {
-    border-color: ${color('action', '500')};
-    box-shadow: 0 0 0 2px ${color('action', '500')},
-      0 0 0 5px ${color('action', '100')};
+    border-color: ${themeColor('action', '500')};
+    box-shadow: 0 0 0 2px ${themeColor('action', '500')},
+      0 0 0 5px ${themeColor('action', '100')};
     outline: 2px solid transparent;
   }
 
   ${StyledInput}[aria-invalid='true']:focus-visible ~ & {
-    border-color: ${color('danger', '800')};
-    box-shadow: 0 0 0 2px ${color('danger', '800')},
-      0 0 0 4px ${color('action', '500')};
+    border-color: ${themeColor('danger', '800')};
+    box-shadow: 0 0 0 2px ${themeColor('danger', '800')},
+      0 0 0 4px ${themeColor('action', '500')};
   }
 
   ${StyledInput}:disabled ~ & {
-    color: ${color('neutral', '200')};
+    color: ${themeColor('neutral', '200')};
     border-color: currentColor;
     box-shadow: none;
   }

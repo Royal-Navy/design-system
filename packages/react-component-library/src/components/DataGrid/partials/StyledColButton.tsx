@@ -1,7 +1,10 @@
 import { styled } from 'styled-components'
 import { spacing } from '@royalnavy/design-tokens'
 
+import { darkModeButtonReset } from '../../../styled-components'
+
 export const StyledColButton = styled.button`
+  ${darkModeButtonReset}
   border: unset;
   background: unset;
   padding: unset;

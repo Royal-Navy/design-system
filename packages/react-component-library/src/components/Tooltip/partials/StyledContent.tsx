@@ -1,5 +1,5 @@
 import { styled, css, CSSProp } from 'styled-components'
-import { color, spacing, zIndex } from '@royalnavy/design-tokens'
+import { spacing, zIndex, color, darkModeColor } from '@royalnavy/design-tokens'
 
 import { TooltipPositionType } from '../Tooltip'
 
@@ -7,7 +7,10 @@ const TOOLTIP_BORDER_THICK = 1
 const TOOLTIP_INNER = 4
 const TOOLTIP_OUTER = TOOLTIP_INNER - 4
 const TOOLTIP_OFFSET = TOOLTIP_OUTER + TOOLTIP_BORDER_THICK
-const TOOLTIP_DARK_BG = color('neutral', '700')
+// The tooltip is a dark bubble in both themes. In light mode it stays
+// near-black; in dark mode it lifts to an elevated slate so it reads clearly
+// above the dark page and surfaces.
+const TOOLTIP_DARK_BG = darkModeColor('neutral', '200', color('neutral', '700'))
 const TOOLTIP_DARK_BORDER = TOOLTIP_DARK_BG
 
 interface StyledContentProps {

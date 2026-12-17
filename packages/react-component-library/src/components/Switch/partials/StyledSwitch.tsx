@@ -1,5 +1,5 @@
 import { styled, css } from 'styled-components'
-import { color, fontSize } from '@royalnavy/design-tokens'
+import { colorByMode, themeColor, fontSize } from '@royalnavy/design-tokens'
 
 import { StyledContainer } from './StyledContainer'
 import { StyledSwitchOption } from './StyledSwitchOption'
@@ -65,7 +65,7 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
     $isDisabled &&
     css`
       ${StyledContainer} {
-        background-color: ${color('neutral', '000')};
+        background-color: ${themeColor('neutral', '000')};
       }
     `}
 
@@ -74,23 +74,23 @@ export const StyledSwitch = styled.div<StyledSwitchProps>`
     css`
       & {
         ${StyledContainer} {
-          box-shadow: 0 0 0 2px ${color('danger', '800')};
+          box-shadow: 0 0 0 2px ${themeColor('danger', '800')};
         }
 
         ${StyledLegend} {
-          color: ${color('danger', '800')};
+          color: ${colorByMode('danger', '800', '900')};
         }
 
         ${StyledSwitchOption} {
-          border-top-color: ${color('danger', '800')};
-          border-bottom-color: ${color('danger', '800')};
+          border-top-color: ${themeColor('danger', '800')};
+          border-bottom-color: ${themeColor('danger', '800')};
 
           &:first-of-type {
-            border-left-color: ${color('danger', '800')};
+            border-left-color: ${themeColor('danger', '800')};
           }
 
           &:last-of-type {
-            border-right-color: ${color('danger', '800')};
+            border-right-color: ${themeColor('danger', '800')};
           }
 
           &:focus-within,

@@ -11,7 +11,7 @@ import type {
   PaginationState,
 } from '@tanstack/react-table'
 import { userEvent, PointerEventsCheckLevel } from '@testing-library/user-event'
-import { color, spacing } from '@royalnavy/design-tokens'
+import { themeColor, spacing } from '@royalnavy/design-tokens'
 
 import { DataGrid } from './DataGrid'
 import { DATA_GRID_PAGINATION_VARIANT } from './constants'
@@ -237,7 +237,10 @@ describe('DataGrid', () => {
 
     await hackyWaitFor()
 
-    expect(rows[1]).toHaveStyleRule('background-color', color('action', '100'))
+    expect(rows[1]).toHaveStyleRule(
+      'background-color',
+      themeColor('action', '100')
+    )
 
     userEvent.click(within(rows[1]).getAllByRole('cell')[1], {
       pointerEventsCheck: PointerEventsCheckLevel.Never,
@@ -1880,6 +1883,19 @@ describe('DataGrid', () => {
   })
 
   describe('Layout', () => {
+    it('should keep the surface background off the footer', () => {
+      render(<DataGrid data={data} columns={columns} isFullWidth />)
+
+      const wrapper = screen.getByTestId('styled-datagrid')
+
+      expect(wrapper).not.toHaveStyleRule('background')
+      expect(wrapper.firstChild).toContainElement(screen.getByRole('grid'))
+      expect(wrapper.firstChild).toHaveStyleRule(
+        'background',
+        themeColor('neutral', 'white')
+      )
+    })
+
     it('should expand the container when layout is autoHeight', () => {
       const { container } = render(
         <DataGrid data={data} columns={columns} pageSize={0} isLoading />

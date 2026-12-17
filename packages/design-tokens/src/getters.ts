@@ -102,6 +102,19 @@ export function getAnimation(index: AnimationTiming, theme?: Theme): string {
   throw new Error(`Invalid animation token for index: '${index}'`)
 }
 
+const COLOR_VARIABLE_PREFIX = '--rn-color'
+
+export function colorVariableName(
+  group: ColorGroup,
+  weight: ColorShade
+): string {
+  return `${COLOR_VARIABLE_PREFIX}-${group}-${weight}`
+}
+
+function darkColorVariableName(group: ColorGroup, weight: ColorShade): string {
+  return `${COLOR_VARIABLE_PREFIX}-dark-${group}-${weight}`
+}
+
 export function getColor(
   group: ColorGroup,
   weight: ColorShade,
@@ -117,6 +130,84 @@ export function getColor(
   throw new Error(
     `Invalid color token for group: '${group}' weight: '${weight}'`
   )
+}
+
+/**
+ * Resolve a colour token as a `var(--rn-color-*)` reference with the light
+ * value as fallback, so it follows the colour mode enabled by
+ * `GlobalStyleProvider`. An explicit theme resolves to that theme's value.
+ */
+export function getThemeColor(
+  group: ColorGroup,
+  weight: ColorShade,
+  theme?: Theme
+): string {
+  if (theme?.colorsTokens) {
+    return getColor(group, weight, theme)
+  }
+
+  return `var(${colorVariableName(group, weight)}, ${getColor(group, weight)})`
+}
+
+export function isDarkColorMode(theme?: Theme): boolean {
+  return theme?.colorMode === 'dark'
+}
+
+/**
+ * Resolve a colour token in the dark colour mode and `lightValue` otherwise.
+ * The choice is made in CSS, as there is no `ThemeProvider` theme to read in
+ * React Server Components.
+ */
+export function getDarkModeColor(
+  group: ColorGroup,
+  weight: ColorShade,
+  lightValue: string
+): string {
+  return `var(${darkColorVariableName(group, weight)}, ${lightValue})`
+}
+
+/**
+ * Resolve a themed colour, using a different shade when the dark colour mode
+ * is enabled, e.g. `colorByMode('neutral', '000', '100')`.
+ */
+export function getColorByMode(
+  group: ColorGroup,
+  lightWeight: ColorShade,
+  darkWeight: ColorShade
+): string {
+  return getDarkModeColor(group, darkWeight, getThemeColor(group, lightWeight))
+}
+
+/**
+ * Build the `--rn-color-*` custom property declarations for a theme, for
+ * injection by `GlobalStyleProvider`. A dark theme also declares the
+ * `--rn-color-dark-*` properties that switch on `getDarkModeColor`.
+ */
+export function getColorVariables(theme?: Theme): Record<string, string> {
+  const { colorsTokens, mode } = getTheme(theme)
+  const { color } = colorsTokens as unknown as {
+    color: Record<string, Record<string, { value?: string }>>
+  }
+  const toVariableNames =
+    mode === 'dark'
+      ? [colorVariableName, darkColorVariableName]
+      : [colorVariableName]
+
+  const entries = Object.entries(color).flatMap(([group, shades]) =>
+    Object.entries(shades)
+      .filter(([, token]) => isTokenValid(token?.value))
+      .flatMap(([weight, token]) =>
+        toVariableNames.map(
+          (toName) =>
+            [
+              toName(group as ColorGroup, weight as ColorShade),
+              token.value as string,
+            ] as const
+        )
+      )
+  )
+
+  return Object.fromEntries(entries)
 }
 
 export function getTypography(size: TypographySize, theme?: Theme): string {

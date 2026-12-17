@@ -3,6 +3,7 @@ import React from 'react'
 import { IconLayers, IconAnchor, IconShare } from '@royalnavy/icon-library'
 import { render, RenderResult, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { themeColor } from '@royalnavy/design-tokens'
 
 import { Dropdown } from './Dropdown'
 
@@ -15,6 +16,18 @@ const options = [
 describe('Dropdown', () => {
   let wrapper: RenderResult
   let onSelectSpy: (value: string) => void
+
+  it.each(['control', 'menu'])('uses a themed background for the %s', (part) => {
+    const { container } = render(
+      <Dropdown initialIsOpen options={options} label="Dropdown label" />
+    )
+
+    expect(container.firstChild).toHaveStyleRule(
+      'background-color',
+      themeColor('neutral', 'white'),
+      { modifier: `.rn-dropdown__${part}` }
+    )
+  })
 
   describe('all props', () => {
     beforeEach(() => {

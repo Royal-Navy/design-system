@@ -1,12 +1,12 @@
 import {
-  color as getColor,
   fontSize,
+  themeColor,
   TypographySize,
 } from '@royalnavy/design-tokens'
 import logger from '../../utils/logger'
 
-const DEFAULT_HEADER_COLOR = getColor('neutral', '600')
-const DEFAULT_BODY_COLOR = getColor('neutral', '400')
+const DEFAULT_HEADER_COLOR = themeColor('neutral', '600')
+const DEFAULT_BODY_COLOR = themeColor('neutral', '400')
 
 const LINE_HEIGHT = '24px'
 const LINE_HEIGHT_L = '48px'

@@ -1,10 +1,10 @@
-import * as animationTokens from './tokens/light/animation.json'
-import * as breakpointsTokens from './tokens/light/breakpoints.json'
-import * as colorsTokens from './tokens/light/colors.json'
-import * as shadowsTokens from './tokens/light/shadows.json'
-import * as spacingTokens from './tokens/light/spacing.json'
-import * as typographyTokens from './tokens/light/typography.json'
-import * as zindexTokens from './tokens/light/zindex.json'
+import animationTokens from './tokens/light/animation.json'
+import breakpointsTokens from './tokens/light/breakpoints.json'
+import colorsTokens from './tokens/light/colors.json'
+import shadowsTokens from './tokens/light/shadows.json'
+import spacingTokens from './tokens/light/spacing.json'
+import typographyTokens from './tokens/light/typography.json'
+import zindexTokens from './tokens/light/zindex.json'
 
 // Only used via typeof, so the token shapes are inlined into the published types
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -20,7 +20,9 @@ const tokens = {
 
 export type Tokens = typeof tokens
 
-export type Theme = Tokens & { mode: string }
+export type ColorMode = 'light' | 'dark'
+
+export type Theme = Tokens & { mode: string; colorMode?: ColorMode }
 
 export type ThemeProps = { theme?: Theme }
 

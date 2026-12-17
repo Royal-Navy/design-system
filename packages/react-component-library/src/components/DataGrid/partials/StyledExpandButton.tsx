@@ -1,6 +1,9 @@
 import { styled } from 'styled-components'
 
+import { darkModeButtonReset } from '../../../styled-components'
+
 export const StyledExpandButton = styled.button`
+  ${darkModeButtonReset}
   padding: unset;
   border: unset;
   background: unset;

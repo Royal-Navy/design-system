@@ -3,6 +3,11 @@ const royalNavyConfig = require('@royalnavy/eslint-config-react')
 const playwrightPlugin = require('eslint-plugin-playwright')
 const storybookPlugin = require('eslint-plugin-storybook')
 
+const inheritedRestrictedSyntax = royalNavyConfig
+  .map(({ rules }) => rules?.['no-restricted-syntax'])
+  .filter(Array.isArray)
+  .at(-1)
+
 module.exports = [
   {
     ignores: [
@@ -21,6 +26,20 @@ module.exports = [
         tsconfigRootDir: __dirname,
         project: './tsconfig.eslint.json',
       },
+    },
+  },
+  {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    ignores: ['src/styled-components/GlobalStyle.tsx', '**/*.stories.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        ...(inheritedRestrictedSyntax ?? ['error']),
+        {
+          selector: "BinaryExpression > MemberExpression[property.name='mode']",
+          message:
+            'Use colorByMode() or darkModeColor(), or isDarkColorMode(theme) in client components, so dark styles stay behind unstable_colorModes.',
+        },
+      ],
     },
   },
   {

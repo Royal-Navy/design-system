@@ -1,6 +1,7 @@
 import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { colorByMode } from '@royalnavy/design-tokens'
 
 import { Alert, ALERT_VARIANT } from '.'
 
@@ -74,6 +75,19 @@ describe('Alert', () => {
         within(stateIcon).getByTestId(`icon-${variant}`)
       ).toBeInTheDocument()
     })
+  })
+
+  it('should use a lighter danger title in dark mode', () => {
+    render(
+      <Alert title="Title" variant={ALERT_VARIANT.DANGER}>
+        Description
+      </Alert>
+    )
+
+    expect(screen.getByRole('heading')).toHaveStyleRule(
+      'color',
+      colorByMode('danger', '800', '900')
+    )
   })
 
   describe('when all props are provided', () => {

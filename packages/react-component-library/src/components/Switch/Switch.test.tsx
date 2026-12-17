@@ -2,10 +2,12 @@ import React from 'react'
 
 import { render, RenderResult, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { color } from '@royalnavy/design-tokens'
+import { color, colorByMode, themeColor } from '@royalnavy/design-tokens'
+import { css } from 'styled-components'
 
 import { Switch, SwitchOption, SWITCH_OPTION_VARIANT } from '.'
 import { SwitchOptionVariantType } from './SwitchOption'
+import { StyledLegend } from './partials/StyledLegend'
 
 describe('Switch', () => {
   let wrapper: RenderResult
@@ -63,7 +65,7 @@ describe('Switch', () => {
     it('should set the value', () => {
       expect(wrapper.getByText('Option 3')).toHaveStyleRule(
         'background-color',
-        color('action', '600')
+        themeColor('action', '600')
       )
     })
 
@@ -75,7 +77,7 @@ describe('Switch', () => {
       it('should set the value', () => {
         expect(wrapper.getByText('Option 1')).toHaveStyleRule(
           'background-color',
-          color('action', '600')
+          themeColor('action', '600')
         )
       })
 
@@ -138,34 +140,59 @@ describe('Switch', () => {
     })
   })
 
+  it('should use a lighter invalid legend in dark mode', () => {
+    wrapper = render(
+      <Switch isInvalid label="Legend" name="switch-name">
+        <SwitchOption label="Option 1" value="1" />
+      </Switch>
+    )
+
+    expect(wrapper.getByTestId('switch-legend').parentElement).toHaveStyleRule(
+      'color',
+      colorByMode('danger', '800', '900'),
+      {
+        modifier: css`
+          ${StyledLegend}
+        `,
+      }
+    )
+  })
+
   describe.each<[SwitchOptionVariantType, string, string, string, string]>([
     [
+      SWITCH_OPTION_VARIANT.TERTIARY,
+      themeColor('neutral', 'white'),
+      colorByMode('action', '600', '400'),
+      themeColor('action', '500'),
+      themeColor('action', '100'),
+    ],
+    [
       SWITCH_OPTION_VARIANT.DANGER,
-      color('danger', '700'),
+      themeColor('danger', '700'),
       color('neutral', 'white'),
-      color('danger', '700'),
-      color('danger', '100'),
+      themeColor('danger', '700'),
+      themeColor('danger', '100'),
     ],
     [
       SWITCH_OPTION_VARIANT.SUCCESS,
-      color('success', '800'),
+      themeColor('success', '800'),
       color('neutral', 'white'),
-      color('success', '800'),
-      color('success', '100'),
+      colorByMode('success', '800', '900'),
+      themeColor('success', '100'),
     ],
     [
       SWITCH_OPTION_VARIANT.WARNING,
-      color('warning', '300'),
-      color('warning', '800'),
-      color('warning', '800'),
-      color('warning', '100'),
+      themeColor('warning', '300'),
+      themeColor('warning', '800'),
+      colorByMode('warning', '800', '700'),
+      themeColor('warning', '100'),
     ],
     [
       SWITCH_OPTION_VARIANT.NEUTRAL,
-      color('neutral', '500'),
+      colorByMode('neutral', '500', '200'),
       color('neutral', 'white'),
-      color('neutral', '500'),
-      color('neutral', '100'),
+      themeColor('neutral', '500'),
+      themeColor('neutral', '100'),
     ],
   ])(
     'when the selected option has the %s variant',
@@ -363,17 +390,17 @@ describe('Switch', () => {
 
       expect(option).toHaveStyleRule(
         'background-color',
-        color('neutral', '100')
+        themeColor('neutral', '100')
       )
       expect(option).not.toHaveStyleRule('opacity', '0.6')
     })
   })
 
   describe.each<[SwitchOptionVariantType, string]>([
-    [SWITCH_OPTION_VARIANT.DANGER, color('danger', '700')],
-    [SWITCH_OPTION_VARIANT.SUCCESS, color('success', '800')],
-    [SWITCH_OPTION_VARIANT.WARNING, color('warning', '300')],
-    [SWITCH_OPTION_VARIANT.NEUTRAL, color('neutral', '500')],
+    [SWITCH_OPTION_VARIANT.DANGER, themeColor('danger', '700')],
+    [SWITCH_OPTION_VARIANT.SUCCESS, themeColor('success', '800')],
+    [SWITCH_OPTION_VARIANT.WARNING, themeColor('warning', '300')],
+    [SWITCH_OPTION_VARIANT.NEUTRAL, colorByMode('neutral', '500', '200')],
   ])(
     'when the Switch is disabled with a %s option selected',
     (variant, background) => {
