@@ -93,6 +93,24 @@ describe('TablePagination', () => {
     expect(onPageChange).toHaveBeenLastCalledWith(expect.anything(), 0)
   })
 
+  it('shows the rows per page select by default', () => {
+    renderTablePagination()
+
+    expect(
+      screen.getByLabelText('Rows per page', { selector: 'input' })
+    ).toBeInTheDocument()
+  })
+
+  it('hides the rows per page select when showRowsPerPage is false', () => {
+    renderTablePagination({ showRowsPerPage: false })
+
+    expect(screen.queryByText('Rows per page:')).not.toBeInTheDocument()
+    expect(
+      screen.queryByLabelText('Rows per page', { selector: 'input' })
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('1–50 of 134')).toBeInTheDocument()
+  })
+
   it('calls onRowsPerPageChange with the selected option', async () => {
     const { onRowsPerPageChange } = renderTablePagination()
 

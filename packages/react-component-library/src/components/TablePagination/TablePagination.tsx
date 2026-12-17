@@ -39,6 +39,12 @@ export interface TablePaginationProps {
    */
   rowsPerPageOptions?: string[]
   /**
+   * Toggles whether the rows per page select is shown. Hide it where the page
+   * size is set by the layout, not the user. `onRowsPerPageChange` is then
+   * never called.
+   */
+  showRowsPerPage?: boolean
+  /**
    * Toggles whether the first and last page buttons are shown.
    */
   showFirstLastButtons?: boolean
@@ -52,6 +58,7 @@ export const TablePagination = ({
   rowsPerPage,
   rowsPerPageOptions = ROWS_PER_PAGE_OPTIONS,
   showFirstLastButtons = false,
+  showRowsPerPage = true,
   ...rest
 }: TablePaginationProps) => {
   const lastPage = Math.max(0, Math.ceil(count / rowsPerPage) - 1)
@@ -66,23 +73,25 @@ export const TablePagination = ({
 
   return (
     <StyledTablePagination data-testid="table-pagination" {...rest}>
-      <StyledRowsPerPage>
-        <span aria-hidden>Rows per page:</span>
-        <StyledSelect
-          hideClearButton
-          label="Rows per page"
-          size={COMPONENT_SIZE.SMALL}
-          value={rowsPerPage.toString()}
-          onChange={(value) => value && onRowsPerPageChange?.(Number(value))}
-          $maxLength={Math.max(...rowsPerPageOptions.map((o) => o.length))}
-        >
-          {rowsPerPageOptions.map((option) => (
-            <SelectOption key={option} value={option}>
-              {option}
-            </SelectOption>
-          ))}
-        </StyledSelect>
-      </StyledRowsPerPage>
+      {showRowsPerPage && (
+        <StyledRowsPerPage>
+          <span aria-hidden>Rows per page:</span>
+          <StyledSelect
+            hideClearButton
+            label="Rows per page"
+            size={COMPONENT_SIZE.SMALL}
+            value={rowsPerPage.toString()}
+            onChange={(value) => value && onRowsPerPageChange?.(Number(value))}
+            $maxLength={Math.max(...rowsPerPageOptions.map((o) => o.length))}
+          >
+            {rowsPerPageOptions.map((option) => (
+              <SelectOption key={option} value={option}>
+                {option}
+              </SelectOption>
+            ))}
+          </StyledSelect>
+        </StyledRowsPerPage>
+      )}
       <StyledRange aria-live="polite">
         {from}–{to} of {count}
       </StyledRange>
