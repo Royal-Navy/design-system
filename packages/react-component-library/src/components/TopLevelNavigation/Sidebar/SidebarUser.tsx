@@ -130,7 +130,7 @@ const SidebarAvatarWithItems = ({
     aria-label="User options"
     button={
       <StyledUserSheetButton
-        aria-label="Show user options"
+        aria-label={`Show user options for ${initials}`}
         data-testid="user-button"
         icon={
           <StyledUserAvatar data-testid="sidebar-avatar">

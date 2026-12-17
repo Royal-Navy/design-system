@@ -661,6 +661,12 @@ describe('Sidebar', () => {
     it('does not display the indicator dot', () => {
       expect(wrapper.queryByTestId('not-read')).not.toBeInTheDocument()
     })
+
+    it('does not include a count in the notification button name', () => {
+      expect(
+        wrapper.getByTestId('notification-button')
+      ).toHaveAccessibleName('Show notifications')
+    })
   })
 
   describe('when composed with notifications and the `hasUnreadNotification prop is set`', () => {
@@ -684,6 +690,12 @@ describe('Sidebar', () => {
           <main>Hello, World!</main>
         </SidebarWrapper>
       )
+    })
+
+    it('includes the count in the notification button name', () => {
+      expect(
+        wrapper.getByTestId('notification-button')
+      ).toHaveAccessibleName('Show 2 notifications')
     })
 
     describe('and sidebar is collapsed', () => {
