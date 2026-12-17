@@ -20,10 +20,10 @@ import { StyledTooltip } from './partials/StyledTooltip'
 import { useExternalId } from '../../hooks/useExternalId'
 import { useStatefulRef } from '../../hooks/useStatefulRef'
 import { StyledFloatingBox } from './partials/StyledFloatingBox'
-import { PopupPosition } from './SelectBaseProps'
 import { StyledInlineButtonsNoBorder } from '../InlineButtons/partials/StyledInlineButtons'
 import { ComponentSizeType } from '../Forms'
 import { VIRTUALISED_OPTIONS_HEIGHT_PROPERTY } from './constants'
+import { useOptionsPosition } from './hooks/useOptionsPosition'
 
 type ComboboxReturnValueType = UseComboboxReturnValue<SelectChildWithStringType>
 type SelectReturnValueType = UseSelectReturnValue<SelectChildWithStringType>
@@ -49,7 +49,6 @@ export interface SelectLayoutProps extends ComponentWithClass {
     | ReturnType<SelectReturnValueType['getToggleButtonProps']>
   tooltipText: string
   value?: string
-  popupPosition?: PopupPosition
   size: ComponentSizeType
   virtualisedOptionsHeight?: number
 }
@@ -88,7 +87,6 @@ export const SelectLayout = ({
   toggleButtonProps,
   tooltipText,
   value,
-  popupPosition = 'below',
   size,
   virtualisedOptionsHeight,
   ...rest
@@ -97,6 +95,8 @@ export const SelectLayout = ({
   const labelId = useExternalId('label')
   const [floatingBoxTarget, setFloatingBoxTarget] =
     useStatefulRef<HTMLInputElement>()
+  const { optionsRef, optionsStyles, popupPosition, targetRef } =
+    useOptionsPosition(isOpen)
   const { ref, ...inputPropsRest } = inputProps
 
   return (
@@ -106,7 +106,7 @@ export const SelectLayout = ({
         data-testid="select"
         aria-labelledby={labelId}
       >
-        <StyledTextInput data-testid="text-input-container">
+        <StyledTextInput ref={targetRef} data-testid="text-input-container">
           <StyledOuterWrapper
             $hasFocus={isOpen}
             $isDisabled={isDisabled}
@@ -168,10 +168,12 @@ export const SelectLayout = ({
           </StyledOuterWrapper>
         </StyledTextInput>
         <StyledOptionsWrapper
+          ref={optionsRef}
           data-testid="select-options-wrapper"
           $isVisible={isOpen}
           $position={popupPosition}
           $size={size}
+          style={optionsStyles}
         >
           <StyledOptions
             {...menuProps}

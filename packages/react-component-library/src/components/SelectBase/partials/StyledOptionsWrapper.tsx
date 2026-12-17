@@ -3,9 +3,8 @@ import { themeColor, zIndex } from '@royalnavy/design-tokens'
 
 import { BORDER_RADIUS, BORDER_WIDTH } from '../../../styled-components'
 import { COMPONENT_SIZE, ComponentSizeType } from '../../Forms'
+import { PopupPosition } from '../SelectBaseProps'
 import { TEXT_INPUT_INPUT_HEIGHT } from '../../TextInput/partials/StyledInput'
-
-type PopupPosition = 'above' | 'below'
 
 interface StyledOptionsWrapperProps {
   $isVisible: boolean
@@ -88,19 +87,10 @@ function getBoxShadow(position: PopupPosition, size: ComponentSizeType) {
 export const StyledOptionsWrapper = styled.div<StyledOptionsWrapperProps>`
   display: ${({ $isVisible }) => ($isVisible ? 'block' : 'none')};
   z-index: ${zIndex('dropdown', 1)};
-  position: absolute;
   overflow: visible;
-  width: 100%;
-
-  margin-bottom: 5px;
-
   ${({ $position, $size }) =>
     $position === 'above'
       ? css`
-          bottom: 100%;
-          top: auto;
-          margin-bottom: 0;
-          margin-top: 5px;
           border-radius: ${BORDER_RADIUS[$size]} ${BORDER_RADIUS[$size]} 0 0;
         `
       : css`

@@ -4,7 +4,6 @@ import React, { useRef, useCallback, useMemo } from 'react'
 import { useSelect, useMultipleSelection, UseSelectProps } from 'downshift'
 import isNil from 'lodash/isNil'
 
-import { mergeRefs } from '../../helpers'
 import {
   getSelectedItem,
   itemToString,
@@ -16,7 +15,6 @@ import { useMenuVisibility } from '../SelectBase/hooks/useMenuVisibility'
 import { useVirtualisedOptions } from '../SelectBase/hooks/useVirtualisedOptions'
 import { useSelectMenu } from './hooks/useSelectMenu'
 import { SelectOptionProps } from './SelectOption'
-import { useDropdownDirection } from './hooks/useDropdownDirection'
 import {
   isRemovalAction,
   isSelectionAction,
@@ -166,8 +164,6 @@ export const Select = (props: SelectProps) => {
     size,
   })
 
-  const { triggerRef, popupPosition } = useDropdownDirection(230, isOpen)
-
   const { onInputFocusHandler } = useMenuVisibility(isOpen, openMenu)
   const { onMenuKeyDownHandler } = useSelectMenu(inputRef)
 
@@ -207,7 +203,7 @@ export const Select = (props: SelectProps) => {
             event.preventDefault()
           },
         }),
-        ref: mergeRefs([inputRef, triggerRef]),
+        ref: inputRef,
         'aria-expanded': undefined,
       }}
       inputWrapperProps={multipleSelection.getDropdownProps()}
@@ -220,7 +216,6 @@ export const Select = (props: SelectProps) => {
       toggleButtonProps={getToggleButtonProps()}
       tooltipText={displayText}
       value={displayText}
-      popupPosition={popupPosition}
       size={size}
       virtualisedOptionsHeight={virtualisedHeight}
       {...{

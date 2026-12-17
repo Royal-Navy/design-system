@@ -134,14 +134,8 @@ describe('Select', () => {
 
       it('displays the dropdown below the textbox', () => {
         expect(wrapper.getByTestId('select-options-wrapper')).toHaveStyle({
-          position: 'absolute',
-          marginBottom: '999',
+          position: 'fixed',
         })
-
-        expect(wrapper.getByTestId('select-options-wrapper')).toHaveStyleRule(
-          'margin-bottom',
-          '5px'
-        )
       })
 
       describe('and the second item is clicked', () => {
@@ -365,10 +359,6 @@ describe('Select', () => {
       })
       it('should render the dropdown below the textbox', () => {
         const optionsWrapper = wrapper.getByTestId('select-options-wrapper')
-        expect(optionsWrapper).toHaveStyleRule('margin-bottom', '5px')
-        expect(optionsWrapper).toHaveStyleRule('top', undefined)
-        expect(optionsWrapper).toHaveStyleRule('bottom', undefined)
-
         const expectedTopPosition = `-${
           TEXT_INPUT_INPUT_HEIGHT[COMPONENT_SIZE.FORMS]
         }`
@@ -404,12 +394,15 @@ describe('Select', () => {
         )
       })
 
-      it('should render the dropdown above the textbox', () => {
-        const optionsWrapper = wrapper.getByTestId('select-options-wrapper')
-        expect(optionsWrapper).toHaveStyleRule('margin-bottom', '0')
-        expect(optionsWrapper).toHaveStyleRule('top', 'auto')
-        expect(optionsWrapper).toHaveStyleRule('bottom', '100%')
+      it('should render the dropdown above the textbox', async () => {
+        await waitFor(() =>
+          expect(wrapper.getByTestId('select-outer-wrapper')).toHaveStyleRule(
+            'border-radius',
+            '0 0 12px 12px'
+          )
+        )
 
+        const optionsWrapper = wrapper.getByTestId('select-options-wrapper')
         const expectedBottomPosition = `-${
           TEXT_INPUT_INPUT_HEIGHT[COMPONENT_SIZE.FORMS]
         }`
@@ -429,10 +422,6 @@ describe('Select', () => {
           {
             modifier: '::before',
           }
-        )
-        expect(wrapper.getByTestId('select-outer-wrapper')).toHaveStyleRule(
-          'border-radius',
-          '0 0 12px 12px'
         )
       })
     })
