@@ -57,6 +57,10 @@ interface FooterProps {
    */
   showFirstLastButtons?: boolean
   /**
+   * Whether to show the rows per page select in the standard pagination variant.
+   */
+  showRowsPerPage?: boolean
+  /**
    * Pagination style for the footer.
    */
   paginationVariant: DataGridPaginationVariant
@@ -73,6 +77,7 @@ export const Footer = ({
   footerLeftSlot,
   showRowsPerPageItemRange,
   showFirstLastButtons,
+  showRowsPerPage = true,
   paginationVariant,
 }: FooterProps) => {
   // For internal pagination, use dataLength directly
@@ -80,21 +85,28 @@ export const Footer = ({
   const totalItems = dataLength ?? pageCount * pagination.pageSize
 
   if (paginationVariant === DATA_GRID_PAGINATION_VARIANT.STANDARD) {
+    const tablePaginationProps = {
+      count: totalItems,
+      page: pagination.pageIndex,
+      rowsPerPage: pagination.pageSize,
+      showFirstLastButtons,
+      onPageChange: (event: React.MouseEvent, page: number) =>
+        onPaginationChange(event, page + 1, pageCount),
+    }
+
     return (
       <StyledFooter $isFullWidth={isFullWidth} $isStandard>
         {footerLeftSlot || <div />}
-        <TablePagination
-          count={totalItems}
-          page={pagination.pageIndex}
-          rowsPerPage={pagination.pageSize}
-          showFirstLastButtons={showFirstLastButtons}
-          onPageChange={(event, page) =>
-            onPaginationChange(event, page + 1, pageCount)
-          }
-          onRowsPerPageChange={(rowsPerPage) =>
-            onRowsPerPageChange(rowsPerPage.toString())
-          }
-        />
+        {showRowsPerPage ? (
+          <TablePagination
+            {...tablePaginationProps}
+            onRowsPerPageChange={(rowsPerPage) =>
+              onRowsPerPageChange(rowsPerPage.toString())
+            }
+          />
+        ) : (
+          <TablePagination {...tablePaginationProps} showRowsPerPage={false} />
+        )}
       </StyledFooter>
     )
   }

@@ -2132,6 +2132,20 @@ describe('DataGrid', () => {
       expect(screen.getByText('1–50 of 1000')).toBeInTheDocument()
     })
 
+    it('hides the rows per page select when showRowsPerPage is false', () => {
+      render(
+        <DataGrid
+          data={PAGINATED_DATA}
+          columns={columns}
+          paginationVariant={STANDARD}
+          showRowsPerPage={false}
+        />
+      )
+
+      expect(screen.queryByText('Rows per page:')).not.toBeInTheDocument()
+      expect(screen.getByText('1–50 of 1000')).toBeInTheDocument()
+    })
+
     it('resets to the first page when the rows per page is changed', async () => {
       render(
         <DataGrid

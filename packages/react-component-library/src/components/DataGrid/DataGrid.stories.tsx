@@ -977,7 +977,7 @@ StandardPagination.parameters = {
   docs: {
     description: {
       story:
-        'Setting `paginationVariant` to `standard` replaces the page number input with a rows per page select, the item range and previous and next buttons. Set `showFirstLastButtons` to also show first and last page buttons.',
+        'Setting `paginationVariant` to `standard` replaces the page number input with a rows per page select, the item range and previous and next buttons. Set `showFirstLastButtons` to also show first and last page buttons, or `showRowsPerPage` to `false` to hide the rows per page select.',
     },
   },
 }
