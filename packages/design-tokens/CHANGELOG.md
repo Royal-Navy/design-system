@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.71.0](https://github.com/Royal-Navy/design-system/compare/4.70.0...4.71.0) (2026-12-17)
+
+### Features
+
+- **DarkTheme:** Add an opt-in dark theme behind unstable_colorModes ([55aec64](https://github.com/Royal-Navy/design-system/commit/55aec648a6941aaedeed4dc5350b686e6a6e09f8))
+
 # [4.70.0](https://github.com/Royal-Navy/design-system/compare/4.69.1...4.70.0) (2026-12-16)
 
 **Note:** Version bump only for package @royalnavy/design-tokens

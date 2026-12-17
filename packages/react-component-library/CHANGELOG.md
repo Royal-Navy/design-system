@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.71.0](https://github.com/Royal-Navy/design-system/compare/4.70.0...4.71.0) (2026-12-17)
+
+### Bug Fixes
+
+- **DescriptionList:** Name the toggle button with its visible text ([46a20f1](https://github.com/Royal-Navy/design-system/commit/46a20f15778c6dbf65cb9702361297c174706db7))
+- **TopLevelNavigation:** Include visible text in button names ([c0f6937](https://github.com/Royal-Navy/design-system/commit/c0f6937eba32435f3b36dcfd1c4043ce88cc84e1))
+
+### Features
+
+- **DarkTheme:** Add an opt-in dark theme behind unstable_colorModes ([55aec64](https://github.com/Royal-Navy/design-system/commit/55aec648a6941aaedeed4dc5350b686e6a6e09f8))
+- **DataGrid:** Add showRowsPerPage to hide the pagination select ([aeaae26](https://github.com/Royal-Navy/design-system/commit/aeaae263b7c65609d5959bd48ac60d8c321b463a))
+- **TablePagination:** Add showRowsPerPage to hide the select ([a52f9d8](https://github.com/Royal-Navy/design-system/commit/a52f9d89fe3f8cbfc8531962568b522fb533bce5))
+- **TablePagination:** Reject rows per page props when select is hidden ([3a6ccb7](https://github.com/Royal-Navy/design-system/commit/3a6ccb78abf56e41558a6c657c3905b0a51a84d0))
+
 # [4.70.0](https://github.com/Royal-Navy/design-system/compare/4.69.1...4.70.0) (2026-12-16)
 
 ### Bug Fixes
