@@ -13,7 +13,7 @@ import { StyledRowsPerPage } from './partials/StyledRowsPerPage'
 import { StyledSelect } from './partials/StyledSelect'
 import { StyledTablePagination } from './partials/StyledTablePagination'
 
-export interface TablePaginationProps {
+interface TablePaginationBaseProps {
   /**
    * Total number of items within the paginated collection.
    */
@@ -23,10 +23,6 @@ export interface TablePaginationProps {
    */
   onPageChange: (event: React.MouseEvent, page: number) => void
   /**
-   * Optional handler invoked when the rows per page value changes.
-   */
-  onRowsPerPageChange?: (rowsPerPage: number) => void
-  /**
    * Zero-based index of the current page.
    */
   page: number
@@ -35,20 +31,44 @@ export interface TablePaginationProps {
    */
   rowsPerPage: number
   /**
-   * Options available in the rows per page select.
-   */
-  rowsPerPageOptions?: string[]
-  /**
-   * Toggles whether the rows per page select is shown. Hide it where the page
-   * size is set by the layout, not the user. `onRowsPerPageChange` is then
-   * never called.
-   */
-  showRowsPerPage?: boolean
-  /**
    * Toggles whether the first and last page buttons are shown.
    */
   showFirstLastButtons?: boolean
 }
+
+interface TablePaginationWithRowsPerPageProps {
+  /**
+   * Optional handler invoked when the rows per page value changes.
+   */
+  onRowsPerPageChange?: (rowsPerPage: number) => void
+  /**
+   * Options available in the rows per page select.
+   */
+  rowsPerPageOptions?: string[]
+  /**
+   * Toggles whether the rows per page select is shown.
+   */
+  showRowsPerPage?: true
+}
+
+interface TablePaginationWithoutRowsPerPageProps {
+  /**
+   * Not allowed while the rows per page select is hidden, as it is never called.
+   */
+  onRowsPerPageChange?: never
+  /**
+   * Not allowed while the rows per page select is hidden, as it has no options to show.
+   */
+  rowsPerPageOptions?: never
+  /**
+   * Hides the rows per page select, for where the page size is set by the
+   * layout, not the user.
+   */
+  showRowsPerPage: false
+}
+
+export type TablePaginationProps = TablePaginationBaseProps &
+  (TablePaginationWithRowsPerPageProps | TablePaginationWithoutRowsPerPageProps)
 
 export const TablePagination = ({
   count,
