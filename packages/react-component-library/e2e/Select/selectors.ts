@@ -4,6 +4,7 @@ export default {
   label: '[data-testid="select-label"]',
   listBox: '[role="listbox"]',
   option: '[data-testid="select-option"]',
+  optionsWrapper: '[data-testid="select-options-wrapper"]',
   outerWrapper: '[data-testid="select-outer-wrapper"]',
   toggleButton: '[data-testid="select-arrow-button"]',
   toggleIconWrapper:
