@@ -485,10 +485,10 @@ describe('Masthead', () => {
       expect(wrapper.getByText('AB')).toBeInTheDocument()
     })
 
-    it('should set the `aria-label` attribute on the search button to `Show search`', () => {
+    it('should include the initials in the `aria-label` attribute on the user button', () => {
       expect(wrapper.queryByTestId('user-button')).toHaveAttribute(
         'aria-label',
-        'Show user options'
+        'Show user options for AB'
       )
     })
 
@@ -502,7 +502,7 @@ describe('Masthead', () => {
     describe('and the avatar is clicked', () => {
       beforeEach(async () => {
         await userEvent.click(
-          screen.getByRole('button', { name: 'Show user options' })
+          screen.getByRole('button', { name: 'Show user options for AB' })
         )
       })
 

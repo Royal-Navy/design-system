@@ -85,11 +85,10 @@ describe('DescriptionList', () => {
       )
     })
 
-    it('should set `aria-label` on the button to `Show data`', () => {
-      expect(wrapper.getByTestId('description-list-header')).toHaveAttribute(
-        'aria-label',
-        'Show data'
-      )
+    it('should name the button with its visible text', () => {
+      expect(
+        wrapper.getByTestId('description-list-header')
+      ).toHaveAccessibleName(/^title\s*3$/)
     })
 
     it('should set `aria-owns` on the button to the ID of the sheet', () => {
@@ -140,13 +139,6 @@ describe('DescriptionList', () => {
         )
       })
 
-      it('should set `aria-label` on the button to `Hide data`', () => {
-        expect(wrapper.getByTestId('description-list-header')).toHaveAttribute(
-          'aria-label',
-          'Hide data'
-        )
-      })
-
       it('should show the items', () => {
         expect(wrapper.getAllByTestId('description-list-item')[0]).toBeVisible()
       })
@@ -168,13 +160,6 @@ describe('DescriptionList', () => {
       expect(wrapper.getByTestId('description-list-header')).toHaveAttribute(
         'aria-expanded',
         'true'
-      )
-    })
-
-    it('should set `aria-label` on the button to `Hide data`', () => {
-      expect(wrapper.getByTestId('description-list-header')).toHaveAttribute(
-        'aria-label',
-        'Hide data'
       )
     })
 
