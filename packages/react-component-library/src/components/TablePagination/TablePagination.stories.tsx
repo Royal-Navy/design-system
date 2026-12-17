@@ -23,9 +23,20 @@ const Template: StoryFn<typeof TablePagination> = ({
   count,
   rowsPerPage: initialRowsPerPage,
   showFirstLastButtons,
+  showRowsPerPage,
 }) => {
   const [page, setPage] = useState(0)
   const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage)
+
+  const rowsPerPageProps =
+    showRowsPerPage === false
+      ? { showRowsPerPage: false as const }
+      : {
+          onRowsPerPageChange: (value: number) => {
+            setRowsPerPage(value)
+            setPage(0)
+          },
+        }
 
   return (
     <Wrapper>
@@ -35,10 +46,7 @@ const Template: StoryFn<typeof TablePagination> = ({
         rowsPerPage={rowsPerPage}
         showFirstLastButtons={showFirstLastButtons}
         onPageChange={(_, newPage) => setPage(newPage)}
-        onRowsPerPageChange={(value) => {
-          setRowsPerPage(value)
-          setPage(0)
-        }}
+        {...rowsPerPageProps}
       />
     </Wrapper>
   )
@@ -56,4 +64,12 @@ WithFirstAndLastButtons.args = {
   count: 1340,
   rowsPerPage: 50,
   showFirstLastButtons: true,
+}
+
+export const WithoutRowsPerPage = Template.bind({})
+WithoutRowsPerPage.storyName = 'Without rows per page'
+WithoutRowsPerPage.args = {
+  count: 1340,
+  rowsPerPage: 50,
+  showRowsPerPage: false,
 }

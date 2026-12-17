@@ -13,7 +13,7 @@ import { StyledRowsPerPage } from './partials/StyledRowsPerPage'
 import { StyledSelect } from './partials/StyledSelect'
 import { StyledTablePagination } from './partials/StyledTablePagination'
 
-export interface TablePaginationProps {
+interface TablePaginationBaseProps {
   /**
    * Total number of items within the paginated collection.
    */
@@ -23,10 +23,6 @@ export interface TablePaginationProps {
    */
   onPageChange: (event: React.MouseEvent, page: number) => void
   /**
-   * Optional handler invoked when the rows per page value changes.
-   */
-  onRowsPerPageChange?: (rowsPerPage: number) => void
-  /**
    * Zero-based index of the current page.
    */
   page: number
@@ -35,14 +31,44 @@ export interface TablePaginationProps {
    */
   rowsPerPage: number
   /**
-   * Options available in the rows per page select.
-   */
-  rowsPerPageOptions?: string[]
-  /**
    * Toggles whether the first and last page buttons are shown.
    */
   showFirstLastButtons?: boolean
 }
+
+interface TablePaginationWithRowsPerPageProps {
+  /**
+   * Optional handler invoked when the rows per page value changes.
+   */
+  onRowsPerPageChange?: (rowsPerPage: number) => void
+  /**
+   * Options available in the rows per page select.
+   */
+  rowsPerPageOptions?: string[]
+  /**
+   * Toggles whether the rows per page select is shown.
+   */
+  showRowsPerPage?: true
+}
+
+interface TablePaginationWithoutRowsPerPageProps {
+  /**
+   * Not allowed while the rows per page select is hidden, as it is never called.
+   */
+  onRowsPerPageChange?: never
+  /**
+   * Not allowed while the rows per page select is hidden, as it has no options to show.
+   */
+  rowsPerPageOptions?: never
+  /**
+   * Hides the rows per page select, for where the page size is set by the
+   * layout, not the user.
+   */
+  showRowsPerPage: false
+}
+
+export type TablePaginationProps = TablePaginationBaseProps &
+  (TablePaginationWithRowsPerPageProps | TablePaginationWithoutRowsPerPageProps)
 
 export const TablePagination = ({
   count,
@@ -52,6 +78,7 @@ export const TablePagination = ({
   rowsPerPage,
   rowsPerPageOptions = ROWS_PER_PAGE_OPTIONS,
   showFirstLastButtons = false,
+  showRowsPerPage = true,
   ...rest
 }: TablePaginationProps) => {
   const lastPage = Math.max(0, Math.ceil(count / rowsPerPage) - 1)
@@ -66,23 +93,25 @@ export const TablePagination = ({
 
   return (
     <StyledTablePagination data-testid="table-pagination" {...rest}>
-      <StyledRowsPerPage>
-        <span aria-hidden>Rows per page:</span>
-        <StyledSelect
-          hideClearButton
-          label="Rows per page"
-          size={COMPONENT_SIZE.SMALL}
-          value={rowsPerPage.toString()}
-          onChange={(value) => value && onRowsPerPageChange?.(Number(value))}
-          $maxLength={Math.max(...rowsPerPageOptions.map((o) => o.length))}
-        >
-          {rowsPerPageOptions.map((option) => (
-            <SelectOption key={option} value={option}>
-              {option}
-            </SelectOption>
-          ))}
-        </StyledSelect>
-      </StyledRowsPerPage>
+      {showRowsPerPage && (
+        <StyledRowsPerPage>
+          <span aria-hidden>Rows per page:</span>
+          <StyledSelect
+            hideClearButton
+            label="Rows per page"
+            size={COMPONENT_SIZE.SMALL}
+            value={rowsPerPage.toString()}
+            onChange={(value) => value && onRowsPerPageChange?.(Number(value))}
+            $maxLength={Math.max(...rowsPerPageOptions.map((o) => o.length))}
+          >
+            {rowsPerPageOptions.map((option) => (
+              <SelectOption key={option} value={option}>
+                {option}
+              </SelectOption>
+            ))}
+          </StyledSelect>
+        </StyledRowsPerPage>
+      )}
       <StyledRange aria-live="polite">
         {from}–{to} of {count}
       </StyledRange>

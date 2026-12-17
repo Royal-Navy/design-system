@@ -169,6 +169,11 @@ export interface DataGridBaseProps<T extends object>
    */
   showFirstLastButtons?: boolean
   /**
+   * Whether to show the rows per page select.
+   * Only applies to the standard pagination variant. Defaults to true.
+   */
+  showRowsPerPage?: boolean
+  /**
    * Whether to reset the current page index when the data changes.
    * Defaults to true.
    */
@@ -347,6 +352,7 @@ export const DataGrid = <T extends object>(props: DataGridProps<T>) => {
     paginationVariant = DATA_GRID_PAGINATION_VARIANT.LEGACY,
     showRowsPerPageItemRange,
     showFirstLastButtons,
+    showRowsPerPage,
     totalCount,
     autoResetPageIndex,
     compact,
@@ -619,6 +625,7 @@ export const DataGrid = <T extends object>(props: DataGridProps<T>) => {
         footerLeftSlot={footerLeftSlot}
         showRowsPerPageItemRange={showRowsPerPageItemRange}
         showFirstLastButtons={showFirstLastButtons}
+        showRowsPerPage={showRowsPerPage}
         paginationVariant={paginationVariant}
       />
     </StyledDataGrid>

@@ -4,7 +4,9 @@ import React from 'react'
 
 import { TablePagination, TablePaginationProps } from './TablePagination'
 
-const renderTablePagination = (props: Partial<TablePaginationProps> = {}) => {
+type ShownProps = Extract<TablePaginationProps, { showRowsPerPage?: true }>
+
+const renderTablePagination = (props: Partial<ShownProps> = {}) => {
   const onPageChange = jest.fn()
   const onRowsPerPageChange = jest.fn()
 
@@ -91,6 +93,49 @@ describe('TablePagination', () => {
 
     await userEvent.click(screen.getByLabelText('First page'))
     expect(onPageChange).toHaveBeenLastCalledWith(expect.anything(), 0)
+  })
+
+  it('shows the rows per page select by default', () => {
+    renderTablePagination()
+
+    expect(
+      screen.getByLabelText('Rows per page', { selector: 'input' })
+    ).toBeInTheDocument()
+  })
+
+  it('hides the rows per page select when showRowsPerPage is false', () => {
+    render(
+      <TablePagination
+        count={134}
+        page={0}
+        rowsPerPage={50}
+        showRowsPerPage={false}
+        onPageChange={jest.fn()}
+      />
+    )
+
+    expect(screen.queryByText('Rows per page:')).not.toBeInTheDocument()
+    expect(
+      screen.queryByLabelText('Rows per page', { selector: 'input' })
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('1–50 of 134')).toBeInTheDocument()
+  })
+
+  it('does not accept rows per page props when the select is hidden', () => {
+    render(
+      // @ts-expect-error neither prop does anything while the select is hidden
+      <TablePagination
+        count={134}
+        page={0}
+        rowsPerPage={50}
+        showRowsPerPage={false}
+        onRowsPerPageChange={jest.fn()}
+        rowsPerPageOptions={['10']}
+        onPageChange={jest.fn()}
+      />
+    )
+
+    expect(screen.getByText('1–50 of 134')).toBeInTheDocument()
   })
 
   it('calls onRowsPerPageChange with the selected option', async () => {
