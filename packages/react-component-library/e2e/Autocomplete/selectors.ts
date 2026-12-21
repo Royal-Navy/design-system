@@ -5,6 +5,7 @@ export default {
   listBox: '[role="listbox"]',
   noResults: '[data-testid="autocomplete-no-results"]',
   option: '[data-testid="select-option"]',
+  optionsWrapper: '[data-testid="select-options-wrapper"]',
   outerWrapper: '[data-testid="select-outer-wrapper"]',
   toggleButton: '[data-testid="select-arrow-button"]',
   toggleIconWrapper:

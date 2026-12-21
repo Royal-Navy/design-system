@@ -123,6 +123,38 @@ Small.args = {
   size: COMPONENT_SIZE.SMALL,
 }
 
+const StyledBottomRightWrapper = styled.div`
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 2rem;
+`
+
+export const AutoPositioning: StoryFn<typeof Autocomplete> = (args) => (
+  <StyledBottomRightWrapper>
+    <Autocomplete {...args}>
+      <AutocompleteOption value="one">One</AutocompleteOption>
+      <AutocompleteOption value="two">Two</AutocompleteOption>
+      <AutocompleteOption value="three">Three</AutocompleteOption>
+      <AutocompleteOption value="four">Four</AutocompleteOption>
+    </Autocomplete>
+  </StyledBottomRightWrapper>
+)
+AutoPositioning.args = {
+  label: 'Auto-positioning Autocomplete',
+  initialIsOpen: true,
+}
+AutoPositioning.parameters = {
+  docs: {
+    description: {
+      story:
+        'The dropdown opens upwards when there is not enough space below it.',
+    },
+  },
+}
+
 export const ManyOptions: StoryFn<typeof Autocomplete> = (args) => (
   <StyledWrapper>
     <Autocomplete {...args}>
