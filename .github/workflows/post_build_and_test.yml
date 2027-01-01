@@ -43,7 +43,7 @@ jobs:
           git checkout --detach "$CHROMATIC_SHA"
 
       - name: Run Chromatic
-        uses: chromaui/action@v19.0.0
+        uses: chromaui/action@v19.0.3
         with:
           projectToken: ${{ secrets.CHROMATIC_TOKEN }}
           workingDir: packages/react-component-library
